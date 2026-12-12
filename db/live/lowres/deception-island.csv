@@ -24,3 +24,4 @@ date,src,n_passes,cls,level,dw_km2,bright_km2,dw_two_pass_km2,img
 2026-11-27,viirs+olci,4,A,L3,5.69,10,4.94,1
 2026-12-02,viirs,4,B,L2,3.38,0.38,0,1
 2026-12-07,olci,4,B,L1,0,0.62,0,
+2026-12-11,viirs,4,B,L1,0,0,0,
