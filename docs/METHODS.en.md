@@ -85,6 +85,7 @@ A pass with the sun lower than 15° raises no alert.
 At volcanoes where something always shows, such as reefs, shoals or a young island that is being eroded, a pass raises an alert only when it exceeds the zone's own past.
 
 In the low-resolution tier the areas of water of a different colour and of bright floating matter are measured in the daily image of each volcano, against the open ocean of the same image.
+In the current monitor, a day whose passes are mostly cloud raises no alert: when the cloud covers on average 70 % or more of the zone in the passes of the day, the day is not an alert and its images are not shown (the author's decision of 14 December 2026; the value may change).
 The bars in the lower panel of a timeline are these daily values; they have not been reviewed one by one, except the days the AI review of the current monitor has judged (below).
 
 ## Episodes
@@ -111,7 +112,8 @@ From 10 December 2026 the same model also judges the days of the low-resolution 
 The days of that lane from 11 August to 9 December 2026 were judged afterwards by Claude Sonnet 5.5 (Anthropic) with the same instructions and the same pictures; on the 89 of those days that both models judged, they agreed on 87 about whether a volcanic phenomenon was present.
 A low-resolution verdict concerns the volcano at the centre of the zone: a plume, ash, pumice or discoloured water that comes from another volcano is recorded as not volcanic, with the cause "activity of a neighbouring volcano" (the author's decision of 9 December 2026). The past days judged volcanic were judged again under this rule, and the 16 that it changed were replaced.
 Its verdict gives an episode its class and the status "AI-reviewed" until the author judges the episode; it never takes an alert away.
-At Ioto and Denham Caldera, where discoloured water is usual, an episode of the current monitor that the review calls volcanic or cannot judge is recurrent discolouration; it is likely volcanic only when the review calls it volcanic and one of its alerts reached the higher level L3 (three times the zone's alert threshold, or two signs at once) (the author's decision of 14 December 2026). The author's own verdicts are not changed by this rule.
+A day of the low-resolution lane on which the AI review keeps only a faint plume possible is "undetermined", not "airborne band": at 250 to 300 m a thin plume cannot be told from thin cloud (the author's decision of 14 December 2026).
+At Ioto, Denham Caldera, Nishinoshima, Kavachi and Krakatau, where discoloured water is usual, an episode of the current monitor that the review calls volcanic or cannot judge is recurrent discolouration; it is likely volcanic only when the review calls it volcanic and one of its alerts reached the higher level L3 (three times the zone's alert threshold, or two signs at once) (the author's decisions of 14 December 2026). The author's own verdicts are not changed by this rule.
 The candidates of the one-year look at the areas of tiers 3 and 4 were judged in the same way, from the same pictures, by Claude Sonnet 5.5 (Anthropic); the cases it could not rule out (a probability of a volcanic phenomenon of 0.2 or more) are listed for the author.
 
 The archives were searched twice in November 2026; the notes call the two runs the first and the second hindcast and refer to their reports.

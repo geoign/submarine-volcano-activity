@@ -375,6 +375,7 @@ function renderLowresDay(d) {
     ...row(t("v.pass.level"), d.level),
     ...row(t("v.pass.dw"), `${fmtNum(d.dw, 2)} km²`),
     ...(Number(d.dw_two_pass_km2) > 0 ? row(t("v.low.two"), `${fmtNum(d.dw_two_pass_km2, 2)} km²`) : []),
+    ...(d.cloud !== undefined && d.cloud !== "" ? row(t("v.low.cloud"), `${Math.round(Number(d.cloud) * 100)} %`) : []),
     ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
       classBadge(e.class, true))) : [])),
   el("p", { class: "notice", text: `${t("v.low.card")} ${t(d.larea === "polygon" ? "v.low.areaPolygon" : "v.low.areaCircle")}` }));

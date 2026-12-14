@@ -121,3 +121,16 @@ First publication.
 - The map's list, ordered by latest episode, shows for each area the most significant class of the
   episodes in the week before its latest episode ended, instead of the most significant class of
   the whole period.
+
+## 2026-12-14, second update
+
+- Nishinoshima, Kavachi and Krakatau join Ioto and Denham Caldera as volcanoes of usual discoloured
+  water (the author, 2026-12-14), with the same rule.
+- Low-resolution days mostly under cloud are no longer alerts (the author, 2026-12-14): a day whose
+  passes have on average 70 % or more of the zone under cloud has `level` L1 at most, its card is
+  not shown, and it does not count in episodes. The day tables have a new column `cloud`. The value
+  is the monitor's (`[levels] max_cloud_frac`) and may change.
+- A low-resolution day on which the AI review keeps only a faint plume possible is `undetermined`,
+  not `airborne` (the author, 2026-12-14): at 250 to 300 m a thin plume cannot be told from thin
+  cloud. This changes Ahyi's episode of 2026-08-14 and others; the author's verdicts and the
+  high-resolution passes keep `airborne`.

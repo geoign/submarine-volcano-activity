@@ -130,8 +130,11 @@ For the archive:
   places with a usual feature. Fukutoku-Oka-no-Ba is "persistent" there for frequent volcanic
   discoloured water; the rule that turns flagged episodes into `recurrent` uses the owner's list
   ("常時" in the source table) only. For the live part the list is the monitor's own (`[recurrent]`
-  of its zone settings: Ioto and Denham Caldera from 2026-12-14), and there an episode the review
-  calls volcanic is `likely` only when one of its alerts reached L3; change it in the monitor.
+  of its zone settings: Ioto, Denham Caldera, Nishinoshima, Kavachi and Krakatau from 2026-12-14),
+  and there an episode the review calls volcanic is `likely` only when one of its alerts reached L3;
+  change it in the monitor. The monitor also drops low-resolution days under cloud from the alerts
+  (`[levels] max_cloud_frac`, 0.7 from 2026-12-14) and reads an AI verdict of a plume alone on a
+  low-resolution day as `undetermined`; both are changed there, not here.
 - The crosswalk once placed the low-resolution zone of a volcano without a high-resolution zone
   in an area that did not exist (the volcano's id): 35 such zones and 8 episodes would have left the
   map. `tools/build_site.py` now places those by the volcano's position, and `tools/check_db.py`
