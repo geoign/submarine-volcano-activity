@@ -154,3 +154,16 @@ First publication.
   longer outweighs the days dismissed. Eight low-resolution episodes become `nonvolcanic` (cloud):
   Ahyi and Fukutoku-Oka-no-Ba from 2026-08, Anatahan, Chirinkotan, Denham Caldera, Nishinoshima of
   2026-12-03, Ritter Island and Whakaari. The high-resolution episodes are unchanged.
+
+## 2026-12-14, fifth update
+
+- Kavachi's low-resolution zone is a circle of 15 km instead of 30 km (the author, 2026-12-14): the
+  30 km circle took in a reef or shoal 22 km to the north-west and the coasts of the islands to the
+  north, which were flagged as discoloured water; Kavachi's own discoloured water reached 13 km at
+  most. Its days from 2026-08-11 were judged again and its cards drawn again with the smaller circle.
+  Nine alert days are no longer alerts (reef, coast, cloud); three became alerts (2026-08-29 and
+  09-20, cloud; 2026-11-04, discoloured water at the vent). The five alert days the author had judged
+  stay alerts. Kavachi's one low-resolution episode now runs from 2026-08-29 to 12-03
+  (W-kavachi_20260829, was W-kavachi_20260825) and stays "likely".
+- The area page gives the radius of a low-resolution zone judged on a smaller circle, and its cards
+  say so.

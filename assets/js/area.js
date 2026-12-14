@@ -66,7 +66,7 @@ async function load() {
     zones.push({ zone_id: z, volcano_id: "", tier: "highres", name: areaName(A), kind: t("a.zone.polygon"), lat: A.lat, lon: A.lon,
       radius_km: "", sensors: lz.sensors || "", part: "live" });
     if (lz.lowres) zones.push({ zone_id: `W-${z}`, volcano_id: "", tier: "lowres", name: areaName(A), kind: "", lat: A.lat, lon: A.lon,
-      radius_km: "30", sensors: "lowres", part: "live" });
+      radius_km: lz.lowres_area === "polygon" ? "" : String(lz.lowres_radius_km || 30), sensors: "lowres", part: "live" });
   }
   episodes = [
     ...legEps.filter((e) => episodeArea(e, zoneArea) === id && legacyEpisodeShown(all, e)).map((e) => ({ ...e, part: "legacy" })),
@@ -88,7 +88,8 @@ async function load() {
     Promise.all(A.live.map((z) => loadCSV(`${LIVE}passes/${z}.csv`, { optional: true }))),
     Promise.all(lowVols.map((v) => loadCSV(`${LEGACY}lowres/${v}.csv`, { optional: true }))),
     Promise.all(A.live.filter((z) => (LZ[z] || {}).lowres).map((z) => loadCSV(`${LIVE}lowres/${z}.csv`, { optional: true })
-      .then((rows) => rows.map((r) => ({ ...r, lzone: z, larea: (LZ[z] || {}).lowres_area || "circle" }))))),
+      .then((rows) => rows.map((r) => ({ ...r, lzone: z, larea: (LZ[z] || {}).lowres_area || "circle",
+        lradius: (LZ[z] || {}).lowres_radius_km || 30 }))))),
     loadCSV(LEGACY + "figures.csv", { optional: true }), loadCSV(LEGACY + "records/ring_waves.csv", { optional: true }),
     loadCSV(LEGACY + "records/airborne_bands.csv", { optional: true }), loadCSV(LEGACY + "jcg_observations.csv", { optional: true }),
   ]);
@@ -378,7 +379,8 @@ function renderLowresDay(d) {
     ...(d.cloud !== undefined && d.cloud !== "" ? row(t("v.low.cloud"), `${Math.round(Number(d.cloud) * 100)} %`) : []),
     ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
       classBadge(e.class, true))) : [])),
-  el("p", { class: "notice", text: `${t("v.low.card")} ${t(d.larea === "polygon" ? "v.low.areaPolygon" : "v.low.areaCircle")}` }));
+  el("p", { class: "notice", text: `${t("v.low.card")} ${d.larea === "polygon" ? t("v.low.areaPolygon")
+    : t(Number(d.lradius) === 30 ? "v.low.areaCircle" : "v.low.areaSmall", { r: d.lradius })}` }));
 }
 
 /** Scroll to the card of an episode; a dismissed one is listed first if the list hides them. */

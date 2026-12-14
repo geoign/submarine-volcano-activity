@@ -145,3 +145,10 @@ For the archive:
   in an area that did not exist (the volcano's id): 35 such zones and 8 episodes would have left the
   map. `tools/build_site.py` now places those by the volcano's position, and `tools/check_db.py`
   fails when a zone is placed in an unknown area or an archive episode is not counted.
+- A low-resolution zone is a 30 km circle, and a circle that takes in reefs or coasts far from the
+  volcano raises alerts on them. The monitor judges such a zone on its polygon (`[zone_shape]` of
+  its `config/wide.toml`: Titan Ridge) or on a smaller circle (`[zone_radius]`: Kavachi, 15 km from
+  2026-12-14, whose circle took in a reef 22 km to the north-west); `zones.json` gives
+  `lowres_area` or `lowres_radius_km`, and `assets/js/area.js` shows them. After a redraw of the
+  cards, raise `LOWRES_DRAWING` in `assets/js/common.js`, or caches keep the old picture. A day the
+  author judged stays an alert when the zone is judged again.
