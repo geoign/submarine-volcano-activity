@@ -8402,6 +8402,7 @@
    "lat": -8.999,
    "lon": 157.9739,
    "lowres": true,
+   "lowres_radius_km": 15.0,
    "name": "Kavachi",
    "note_en": "Anomalies detected away from the vent in the low-resolution images (VIIRS, OLCI) are not volcanic (the author, 2026-12-10).",
    "note_ja": "低解像度の画像 (VIIRS、OLCI) で火口から離れた場所に検知された異常は、火山性ではありません (作者、2026-12-10)。",
