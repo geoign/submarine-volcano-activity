@@ -85,7 +85,7 @@ whakaari-white-island,2015-09-17T21:59,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2015-09-26T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2015-10-03T21:59,L8,A,0.74,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2015-10-12T21:53,L8,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2015-10-19T21:59,L8,A,0.92,L2,dw,0.64,white,1.09,58,0,,0,0,whakaari-white-island_20151019,1
+whakaari-white-island,2015-10-19T21:59,L8,A,0.92,L1,,0.64,white,1.09,58,0,,0,0,,1
 whakaari-white-island,2015-10-28T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2015-11-04T21:59,L8,C,0.23,L0,,,,,,,,,,,0
 whakaari-white-island,2015-11-20T21:59,L8,C,0,L0,,,,,,,,,,,0
@@ -212,7 +212,7 @@ whakaari-white-island,2018-10-27T21:59,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2018-11-05T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2018-11-12T21:59,L8,C,0.02,L0,,,,,,,,,,,0
 whakaari-white-island,2018-11-21T21:53,L8,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2018-11-28T21:59,L8,A,0.92,L2,dw,0.822,white,0.96,52,0,,0,0,whakaari-white-island_20181128,1
+whakaari-white-island,2018-11-28T21:59,L8,A,0.92,L1,,0.822,white,0.96,52,0,,0,0,,1
 whakaari-white-island,2018-12-14T21:59,L8,C,0.07,L0,,,,,,,,,,,0
 whakaari-white-island,2018-12-17T22:16,S2B,A,0.91,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2018-12-22T22:16,S2A,C,0,L0,,,,,,,,,,,0
@@ -374,7 +374,7 @@ whakaari-white-island,2020-06-26T21:59,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2020-06-29T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2020-07-04T22:16,S2A,A,0.91,L1,,0.044,green,1.31,146,0,,0,0,,1
 whakaari-white-island,2020-07-05T21:53,L8,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2020-07-09T22:16,S2B,A,0.96,L2,dw,0.278,white,1.16,34,0,,0,0,whakaari-white-island_20200709,1
+whakaari-white-island,2020-07-09T22:16,S2B,A,0.96,L1,,0.278,white,1.16,34,0,,0,0,,1
 whakaari-white-island,2020-07-12T21:59,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2020-07-14T22:16,S2A,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2020-07-19T22:16,S2B,C,0,L0,,,,,,,,,,,0
@@ -415,7 +415,7 @@ whakaari-white-island,2020-11-17T22:00,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2020-11-21T22:16,S2A,B,0.32,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2020-11-26T22:16,S2B,A,0.93,L1,,0.026,green,1.56,127,0,,0,0,,1
 whakaari-white-island,2020-12-01T22:16,S2A,A,0.92,L1,,0,,,,0,,0,0,,1
-whakaari-white-island,2020-12-03T22:00,L8,A,0.92,L2,dw,0.793,white,1.06,76,0,,0,0,whakaari-white-island_20201203,1
+whakaari-white-island,2020-12-03T22:00,L8,A,0.92,L1,,0.793,white,1.06,76,0,,0,0,,1
 whakaari-white-island,2020-12-06T22:16,S2B,A,0.94,L1,,0.004,cyan,1.51,116,0,,0,0,,1
 whakaari-white-island,2020-12-11T22:16,S2A,B,0.33,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2020-12-12T21:54,L8,C,0,L0,,,,,,,,,,,0
@@ -517,7 +517,7 @@ whakaari-white-island,2021-11-01T22:16,S2B,B,0.47,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2021-11-04T22:00,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2021-11-06T22:16,S2A,A,0.76,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2021-11-08T21:54,L9,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2021-11-11T22:16,S2B,A,0.86,L3,dw+fl,0.054,green,0.76,43,0.123,,0,0,whakaari-white-island_20211111,1
+whakaari-white-island,2021-11-11T22:16,S2B,A,0.86,L2,fl,0.054,green,0.76,43,0.123,,0,0,whakaari-white-island_20211111,1
 whakaari-white-island,2021-11-16T22:16,S2A,C,0.03,L0,,,,,,,,,,,0
 whakaari-white-island,2021-11-18T21:59,L9,B,0.61,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2021-11-20T22:00,L8,C,0,L0,,,,,,,,,,,0
@@ -539,7 +539,7 @@ whakaari-white-island,2021-12-31T22:16,S2B,A,0.75,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-01-05T22:16,S2A,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2022-01-07T22:00,L8,A,0.77,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-01-10T22:16,S2B,A,0.95,L1,,0,,,,0,,0,0,,1
-whakaari-white-island,2022-01-15T22:00,L9,A,0.76,L2,dw,0.241,green,0.52,187,0,,0,0,whakaari-white-island_20220115,1
+whakaari-white-island,2022-01-15T22:00,L9,A,0.76,L1,,0.241,green,0.52,187,0,,0,0,,1
 whakaari-white-island,2022-01-15T22:16,S2A,A,0.91,L1,,0.039,green,0.35,62,0,,0,0,,1
 whakaari-white-island,2022-01-20T22:16,S2B,A,0.95,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-01-23T22:00,L8,C,0,L0,,,,,,,,,,,0
@@ -558,12 +558,12 @@ whakaari-white-island,2022-02-24T21:59,L8,A,0.87,L1,,0.022,green,1.4,285,0,,0,0,
 whakaari-white-island,2022-02-24T22:16,S2A,A,0.92,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-03-01T22:16,S2B,A,0.91,L1,,0.033,green,1.38,243,0,,0,0,,1
 whakaari-white-island,2022-03-04T21:59,L9,A,0.84,L1,,0,,,,0,,0,0,,1
-whakaari-white-island,2022-03-06T22:16,S2A,A,0.74,L2,dw,0.08,green,1.4,176,0,,0,0,whakaari-white-island_20220306,1
+whakaari-white-island,2022-03-06T22:16,S2A,A,0.74,L1,,0.08,green,1.4,176,0,,0,0,,1
 whakaari-white-island,2022-03-11T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2022-03-12T21:59,L8,C,0.01,L0,,,,,,,,,,,0
 whakaari-white-island,2022-03-16T22:16,S2A,B,0.31,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-03-20T21:59,L9,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2022-03-21T22:16,S2B,A,0.7,L2,dw,0.116,green,1.09,143,0,,0,0,whakaari-white-island_20220306,1
+whakaari-white-island,2022-03-21T22:16,S2B,A,0.7,L2,dw,0.116,green,1.09,143,0,,0,0,whakaari-white-island_20220321,1
 whakaari-white-island,2022-03-26T22:16,S2A,B,0.44,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-03-28T21:59,L8,A,0.91,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-03-31T22:16,S2B,A,0.8,L1,,0,,,,0,,0,0,,1
@@ -650,7 +650,7 @@ whakaari-white-island,2022-09-29T21:54,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2022-10-02T22:16,S2A,C,0.08,L0,,,,,,,,,,,0
 whakaari-white-island,2022-10-06T22:00,L8,A,0.92,L1,,0.199,white,0.96,49,0,,0,0,,1
 whakaari-white-island,2022-10-07T21:54,L9,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2022-10-07T22:16,S2B,A,0.81,L2,dw,0.058,green,1.33,146,0,,0,0,whakaari-white-island_20221007,1
+whakaari-white-island,2022-10-07T22:16,S2B,A,0.81,L1,,0.058,green,1.33,146,0,,0,0,,1
 whakaari-white-island,2022-10-12T22:16,S2A,C,0.01,L0,,,,,,,,,,,0
 whakaari-white-island,2022-10-14T22:00,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2022-10-17T22:16,S2B,A,0.77,L1,,0,,,,0,,0,0,,1
@@ -672,7 +672,7 @@ whakaari-white-island,2022-11-21T22:16,S2A,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2022-11-23T22:00,L8,B,0.6,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-11-24T21:54,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2022-11-26T22:16,S2B,B,0.54,L1,,0,,,,0,,0,0,,1
-whakaari-white-island,2022-12-01T22:00,L9,A,0.93,L2,dw,0.63,white,1.04,83,0,,0,0,whakaari-white-island_20221201,1
+whakaari-white-island,2022-12-01T22:00,L9,A,0.93,L1,,0.63,white,1.04,83,0,,0,0,,1
 whakaari-white-island,2022-12-01T22:16,S2A,A,0.95,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2022-12-02T21:54,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2022-12-06T22:16,S2B,C,0,L0,,,,,,,,,,,0
@@ -737,7 +737,7 @@ whakaari-white-island,2023-05-20T22:16,S2A,A,0.89,L2,dw,0.437,cyan,1.18,343,0,,0
 whakaari-white-island,2023-05-25T22:16,S2B,A,0.71,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2023-05-26T21:59,L9,A,0.87,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2023-05-27T21:52,L8,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2023-05-30T22:16,S2A,A,0.9,L2,dw,0.078,cyan,1.22,309,0,,0,0,whakaari-white-island_20230520,1
+whakaari-white-island,2023-05-30T22:16,S2A,A,0.9,L1,,0.078,cyan,1.22,309,0,,0,0,,1
 whakaari-white-island,2023-06-03T21:59,L8,A,0.92,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2023-06-04T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-06-04T22:16,S2B,C,0,L0,,,,,,,,,,,0
@@ -746,7 +746,7 @@ whakaari-white-island,2023-06-11T21:59,L9,A,0.8,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2023-06-12T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-06-14T22:16,S2B,A,0.95,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2023-06-19T21:59,L8,A,0.77,L1,,0.117,green,1.13,113,0,,0,0,,1
-whakaari-white-island,2023-06-19T22:16,S2A,A,0.76,L2,dw,0.13,green,1.31,127,0,,0,0,whakaari-white-island_20230520,1
+whakaari-white-island,2023-06-19T22:16,S2A,A,0.76,L2,dw,0.13,green,1.31,127,0,,0,0,whakaari-white-island_20230619,1
 whakaari-white-island,2023-06-20T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-06-24T22:16,S2B,A,0.81,L1,,0.034,green,1.42,190,0,,0,0,,1
 whakaari-white-island,2023-06-27T21:59,L9,A,0.92,L1,,0,,,,0,,0,0,,1
@@ -815,7 +815,7 @@ whakaari-white-island,2023-11-16T22:16,S2A,C,0.28,L0,,,,,,,,,,,0
 whakaari-white-island,2023-11-18T22:00,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-11-19T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-11-21T22:16,S2B,A,0.92,L1,,0,,,,0,,0,0,,1
-whakaari-white-island,2023-11-26T22:00,L8,A,0.87,L2,dw,0.907,white,1.09,72,0,,0,0,whakaari-white-island_20231126,1
+whakaari-white-island,2023-11-26T22:00,L8,A,0.87,L1,,0.907,white,1.09,72,0,,0,0,,1
 whakaari-white-island,2023-11-26T22:16,S2A,A,0.93,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2023-11-27T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-12-01T22:16,S2B,A,0.83,L1,,0,,,,0,,0,0,,1
@@ -832,7 +832,7 @@ whakaari-white-island,2023-12-26T22:16,S2A,A,0.92,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2023-12-28T22:00,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-12-29T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2023-12-31T22:16,S2B,A,0.95,L2,dw,0.28,green,1.1,103,0,,0,0,whakaari-white-island_20231231,1
-whakaari-white-island,2024-01-05T22:00,L9,A,0.71,L2,dw,0.392,green,0.57,244,0,,0,0,whakaari-white-island_20231231,1
+whakaari-white-island,2024-01-05T22:00,L9,A,0.71,L1,,0.392,green,0.57,244,0,,0,0,,1
 whakaari-white-island,2024-01-05T22:16,S2A,A,0.74,L2,dw,0.56,green,0.58,258,0,,0,0,whakaari-white-island_20231231,1
 whakaari-white-island,2024-01-10T22:16,S2B,A,0.92,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2024-01-13T21:59,L8,C,0.22,L0,,,,,,,,,,,0
@@ -874,7 +874,7 @@ whakaari-white-island,2024-04-03T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-04-04T22:16,S2A,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-04-09T22:16,S2B,B,0.49,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2024-04-10T21:59,L9,C,0.05,L0,,,,,,,,,,,0
-whakaari-white-island,2024-04-14T22:16,S2A,A,0.9,L2,dw,0.051,green,1.39,122,0,,0,0,whakaari-white-island_20240414,1
+whakaari-white-island,2024-04-14T22:16,S2A,A,0.9,L1,,0.051,green,1.39,122,0,,0,0,,1
 whakaari-white-island,2024-04-18T21:59,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-04-19T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-04-24T22:16,S2A,A,0.81,L1,,0.033,white,1.38,76,0,,0,0,,1
@@ -926,11 +926,11 @@ whakaari-white-island,2024-08-16T21:59,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-08-17T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-08-17T22:16,S2B,B,0.38,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2024-08-22T22:16,S2A,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2024-08-24T21:59,L8,B,0.45,L2,dw,0.532,green,0.95,3,0,,0,0,whakaari-white-island_20240824,1
+whakaari-white-island,2024-08-24T21:59,L8,B,0.45,L1,,0.532,green,0.95,3,0,,0,0,,1
 whakaari-white-island,2024-08-25T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-08-27T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-09-01T21:59,L9,B,0.5,L1,,0.048,cyan,1.32,20,0,,0,0,,1
-whakaari-white-island,2024-09-01T22:16,S2A,A,0.73,L2,dw,0.384,cyan,1.18,31,0,,0,0,whakaari-white-island_20240824,1
+whakaari-white-island,2024-09-01T22:16,S2A,A,0.73,L2,dw,0.384,cyan,1.18,31,0,,0,0,whakaari-white-island_20240901,1
 whakaari-white-island,2024-09-02T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-09-06T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-09-09T21:59,L8,C,0,L0,,,,,,,,,,,0
@@ -976,7 +976,7 @@ whakaari-white-island,2024-12-06T21:59,L9,B,0.65,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2024-12-07T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-12-10T22:16,S2A,A,0.94,L2,dw,0.355,green,1.17,71,0,,0,0,whakaari-white-island_20241210,1
 whakaari-white-island,2024-12-10T22:16,S2C,A,0.95,L2,dw,0.379,green,1.16,72,0,,0,0,whakaari-white-island_20241210,1
-whakaari-white-island,2024-12-14T21:59,L8,A,0.85,L2,dw,0.215,green,1.28,49,0,,0,0,whakaari-white-island_20241210,1
+whakaari-white-island,2024-12-14T21:59,L8,A,0.85,L1,,0.215,green,1.28,49,0,,0,0,,1
 whakaari-white-island,2024-12-15T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-12-15T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2024-12-20T22:16,S2A,C,0,L0,,,,,,,,,,,0
@@ -1099,7 +1099,7 @@ whakaari-white-island,2025-09-16T22:16,S2C,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2025-09-20T22:00,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2025-09-21T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2025-09-21T22:16,S2B,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2025-09-26T22:16,S2C,A,0.75,L2,dw,0.074,cyan,1.17,316,0,,0,0,whakaari-white-island_20250926,1
+whakaari-white-island,2025-09-26T22:16,S2C,A,0.75,L1,,0.074,cyan,1.17,316,0,,0,0,,1
 whakaari-white-island,2025-09-28T22:00,L8,A,0.91,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2025-09-29T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2025-10-01T22:16,S2B,C,0,L0,,,,,,,,,,,0
@@ -1188,7 +1188,7 @@ whakaari-white-island,2026-04-29T22:16,S2B,A,0.94,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2026-05-02T21:59,L9,A,0.81,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2026-05-03T21:53,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2026-05-04T22:16,S2C,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2026-05-09T22:16,S2B,B,0.65,L2,dw,0.128,green,1.39,175,0,,0,0,whakaari-white-island_20260419,1
+whakaari-white-island,2026-05-09T22:16,S2B,B,0.65,L1,,0.128,green,1.39,175,0,,0,0,,1
 whakaari-white-island,2026-05-10T21:59,L8,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2026-05-11T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2026-05-14T22:16,S2C,A,0.94,L1,,0,,,,0,,0,0,,1
@@ -1271,9 +1271,9 @@ whakaari-white-island,2026-11-03T21:53,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2026-11-05T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2026-11-10T22:00,L9,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2026-11-11T21:53,L8,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2026-11-18T22:00,L8,A,0.88,L2,dw,0.381,green,1.2,216,0,,0,0,whakaari-white-island_20261118,1
+whakaari-white-island,2026-11-18T22:00,L8,A,0.88,L1,,0.381,green,1.2,216,0,,0,0,,1
 whakaari-white-island,2026-11-19T21:53,L9,C,0,L0,,,,,,,,,,,0
-whakaari-white-island,2026-11-20T22:16,S2C,A,0.93,L2,dw,0.38,green,0.7,,0,,0,0,whakaari-white-island_20261118,1
+whakaari-white-island,2026-11-20T22:16,S2C,A,0.93,L2,dw,0.38,green,0.7,,0,,0,0,whakaari-white-island_20261120,1
 whakaari-white-island,2026-11-25T22:16,S2B,C,0,L0,,,,,,,,,,,0
 whakaari-white-island,2026-11-26T21:59,L9,A,0.86,L1,,0,,,,0,,0,0,,1
 whakaari-white-island,2026-11-27T21:53,L8,C,0,L0,,,,,,,,,,,0
