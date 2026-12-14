@@ -130,9 +130,13 @@ For the archive:
   places with a usual feature. Fukutoku-Oka-no-Ba is "persistent" there for frequent volcanic
   discoloured water; the rule that turns flagged episodes into `recurrent` uses the owner's list
   ("常時" in the source table) only. For the live part the list is the monitor's own (`[recurrent]`
-  of its zone settings: Ioto, Denham Caldera, Nishinoshima, Kavachi and Krakatau from 2026-12-14),
-  and there an episode the review calls volcanic is `likely` only when one of its alerts reached L3;
-  change it in the monitor. The monitor also drops low-resolution days under cloud from the alerts
+  of its zone settings: Ioto, Denham Caldera, Nishinoshima, Kavachi, Krakatau, Tofua, Home Reef,
+  Fonualei and Whakaari from 2026-12-14), and there an episode the review calls volcanic is `likely`
+  only when one of its alerts reached L3; change it in the monitor. The last four also have raised
+  first-stage thresholds (`[raised]`, 2.0: discoloured water and hot pixels), and their earlier
+  passes were judged again with them (`MODE=publish RELEVEL`); a raised zone's passes below the new
+  threshold are no longer alerts, so `tools/build_site.py` may show again an archive episode the live
+  record used to repeat. The monitor also drops low-resolution days under cloud from the alerts
   (`[levels] max_cloud_frac`, 0.7 from 2026-12-14) and reads an AI verdict of a plume alone on a
   low-resolution day as `undetermined`; both are changed there, not here.
 - The crosswalk once placed the low-resolution zone of a volcano without a high-resolution zone

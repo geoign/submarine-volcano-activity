@@ -134,3 +134,15 @@ First publication.
   not `airborne` (the author, 2026-12-14): at 250 to 300 m a thin plume cannot be told from thin
   cloud. This changes Ahyi's episode of 2026-08-14 and others; the author's verdicts and the
   high-resolution passes keep `airborne`.
+
+## 2026-12-14, third update
+
+- Tofua, Home Reef, Fonualei and Whakaari (White Island) join the volcanoes of usual discoloured
+  water (the author, 2026-12-14), with the same rule.
+- Their alert thresholds are raised (the author, 2026-12-14): the area of discoloured water must be
+  twice the threshold the zone's own record gives, and hot pixels count as a sign only above twice
+  their usual number there. Their passes from 2013 on were judged again with these thresholds, from
+  the measurements stored at the time; passes below them are no longer alerts. Their episodes go
+  from 159 to 93, and those classed likely volcanic from 95 to 9 (one of them the author's); the
+  episode of Home Reef's known eruption of 2022 stays known. The author's verdicts are kept with their passes;
+  two of those episodes start later and have a new id (tofua_20261112, whakaari-white-island_20261120).
