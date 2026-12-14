@@ -16,15 +16,26 @@ const MAP_CLASSES = CLASSES.filter((c) => c !== "nonvolcanic");
 const STATUSES = ["monitored", "screened", "not_monitored", "archive"];
 
 // Orders of the list. "recent" (the default) puts first the areas whose latest episode of the shown
-// classes ended last, so that what the monitor found in its latest runs comes to the top.
+// classes ended last, so that what the monitor found in its latest runs comes to the top. In that
+// order a row shows the area's latest state, not the most significant class of the whole period:
+// the most significant class of the episodes that reach into the RECENT_DAYS days before the
+// latest episode ended (the author, 2026-12-14).
+const RECENT_DAYS = 7;
 const rankOf = (r) => (r.s.top < 0 ? 99 : r.s.top);
+const recentOf = (r) => (r.s.recent < 0 ? 99 : r.s.recent);
 const byLast = (x, y) => (y.s.last > x.s.last ? 1 : y.s.last < x.s.last ? -1 : 0);
 const byName = (x, y) => areaName(x.a).localeCompare(areaName(y.a), LANG);
 const SORTS = {
   class: (x, y) => rankOf(x) - rankOf(y) || byLast(x, y) || byName(x, y),
-  recent: (x, y) => byLast(x, y) || rankOf(x) - rankOf(y) || byName(x, y),
+  recent: (x, y) => byLast(x, y) || recentOf(x) - recentOf(y) || byName(x, y),
   name: (x, y) => byName(x, y) || x.a.id.localeCompare(y.a.id),
 };
+
+function daysBefore(day, n) {
+  const d = new Date(day.slice(0, 10) + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
 const DEFAULT_SORT = "recent";
 const askedSort = new URLSearchParams(location.search).get("sort");
 
@@ -45,18 +56,27 @@ function periodStart() {
   return d.toISOString().slice(0, 10);
 }
 
-/** Episodes of an area that fall in the period and belong to a shown class. */
+/** Episodes of an area that fall in the period and belong to a shown class: their counts by class,
+ *  the most significant class (top), the end of the latest (last) and the most significant class
+ *  of those that reach into the RECENT_DAYS days before it (recent). */
 function summarise(a) {
   const from = periodStart();
   const counts = new Array(CLASSES.length).fill(0);
+  const kept = [];
   let top = -1, end = "";
   for (const [start, e, rank] of a.episodes) {
     if (e < from || !state.shown.has(CLASSES[rank])) continue;
     counts[rank]++;
+    kept.push([e, rank]);
     if (top < 0 || rank < top) top = rank;
     if (e > end) end = e;
   }
-  return { counts, top, last: end, n: counts.reduce((x, y) => x + y, 0) };
+  let recent = -1;
+  if (end) {
+    const since = daysBefore(end, RECENT_DAYS);
+    for (const [e, rank] of kept) if (e >= since && (recent < 0 || rank < recent)) recent = rank;
+  }
+  return { counts, top, recent, last: end, n: counts.reduce((x, y) => x + y, 0) };
 }
 
 function matches(a) {
@@ -158,10 +178,13 @@ function drawList() {
   rows.sort(SORTS[state.sort]);
   document.getElementById("list-count").textContent = t("map.list.head", { n: withEpisodes.length, total: data.areas.length });
   if (!rows.length) box.append(el("p", { class: "notice", style: "padding:.6rem .8rem", text: t("map.list.empty") }));
-  // Sorted by date, the day of the latest episode decides the order, so it is shown in full.
-  const when = (day) => (state.sort === "recent" ? day : day.slice(0, 7));
+  // Sorted by date, the day of the latest episode decides the order, so it is shown in full, and
+  // the class is that of the latest week (summarise).
+  const recent = state.sort === "recent";
+  const when = (day) => (recent ? day : day.slice(0, 7));
   for (const { a, s } of rows.slice(0, 400)) {
-    const cls = s.top >= 0 ? CLASSES[s.top] : null;
+    const rank = recent ? s.recent : s.top;
+    const cls = rank >= 0 ? CLASSES[rank] : null;
     const alt = areaAlt(a);
     box.append(el("a", { class: "row", href: `area.html?id=${encodeURIComponent(a.id)}` },
       el("i", { class: `dot ${cls || "none"}` }),

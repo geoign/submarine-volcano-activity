@@ -110,3 +110,14 @@ First publication.
 - Titan Ridge's low-resolution days are judged on its polygon instead of the 30 km circle, which took
   in the reefs 20 to 30 km to its south (the author, 2026-12-10). Its alert days from 2026-08-11 fell
   from 63 to 9, all in 2026-08-11 to 08-26; the days after that were the reefs.
+
+## 2026-12-14
+
+- Ioto and Denham Caldera, where discoloured water is usual, are recurrent discolouration in the
+  live part too (the author, 2026-12-14): an episode the AI review calls volcanic or cannot judge is
+  `recurrent` (basis `rule`), and `likely` only when the review calls it volcanic and one of its
+  alerts reached L3. The author's verdicts stay. The rule is the monitor's (its list `[recurrent]`);
+  the live tables carry it from the monitor's next publication on.
+- The map's list, ordered by latest episode, shows for each area the most significant class of the
+  episodes in the week before its latest episode ended, instead of the most significant class of
+  the whole period.
