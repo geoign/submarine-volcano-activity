@@ -146,3 +146,11 @@ First publication.
   from 159 to 93, and those classed likely volcanic from 95 to 9 (one of them the author's); the
   episode of Home Reef's known eruption of 2022 stays known. The author's verdicts are kept with their passes;
   two of those episodes start later and have a new id (tofua_20261112, whakaari-white-island_20261120).
+
+## 2026-12-14, fourth update
+
+- A low-resolution episode is `undetermined` only when none of its days is decided (the author,
+  2026-12-14): a day that decides nothing, a faint plume or a picture the author found unusable, no
+  longer outweighs the days dismissed. Eight low-resolution episodes become `nonvolcanic` (cloud):
+  Ahyi and Fukutoku-Oka-no-Ba from 2026-08, Anatahan, Chirinkotan, Denham Caldera, Nishinoshima of
+  2026-12-03, Ritter Island and Whakaari. The high-resolution episodes are unchanged.

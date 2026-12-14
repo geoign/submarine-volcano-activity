@@ -137,8 +137,10 @@ For the archive:
   passes were judged again with them (`MODE=publish RELEVEL`); a raised zone's passes below the new
   threshold are no longer alerts, so `tools/build_site.py` may show again an archive episode the live
   record used to repeat. The monitor also drops low-resolution days under cloud from the alerts
-  (`[levels] max_cloud_frac`, 0.7 from 2026-12-14) and reads an AI verdict of a plume alone on a
-  low-resolution day as `undetermined`; both are changed there, not here.
+  (`[levels] max_cloud_frac`, 0.7 from 2026-12-14), reads an AI verdict of a plume alone on a
+  low-resolution day as `undetermined`, and ranks such a day (or one the author found unusable)
+  below the dismissed days of a low-resolution episode (`LOWRES_RANK`); all are changed there, not
+  here.
 - The crosswalk once placed the low-resolution zone of a volcano without a high-resolution zone
   in an area that did not exist (the volcano's id): 35 such zones and 8 episodes would have left the
   map. `tools/build_site.py` now places those by the volcano's position, and `tools/check_db.py`
