@@ -99,3 +99,4 @@ date,src,n_passes,cls,level,dw_km2,bright_km2,dw_two_pass_km2,cloud,img
 2026-12-11,olci,3,B,L1,0,0,0,0.55,
 2026-12-13,viirs+olci,3,A,L1,0,0,0,0.02,
 2026-12-14,viirs,2,B,L1,0.38,0,0,0.31,
+2026-12-15,olci,3,A,L1,0,0,0,0.59,
