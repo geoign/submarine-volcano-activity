@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-19T00:11Z",
- "last_run": "20261219_0830",
+ "generated": "2026-12-20T00:08Z",
+ "last_run": "20261220_0830",
  "first_pass": "2013-04-03",
- "last_pass": "2026-12-18",
+ "last_pass": "2026-12-19",
  "zones": 674,
- "passes": 205844,
- "quicklooks": 95027,
- "episodes": 2439,
+ "passes": 205874,
+ "quicklooks": 95041,
+ "episodes": 2441,
  "episodes_by_class": {
   "airborne": 1,
   "known": 17,
@@ -15,8 +15,8 @@
   "possible": 107,
   "recurrent": 132,
   "undetermined": 10,
-  "unreviewed": 11
+  "unreviewed": 13
  },
- "runs": 17,
+ "runs": 18,
  "image_base": "https://gis.ikgm.net/submvolc"
 }
