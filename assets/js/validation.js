@@ -1,6 +1,7 @@
 // Independent snapshot. A missing supplement must never block the regular area page.
 import { DB, LANG, el, clear, add, onLang, renderChrome, loadCSV, loadJSON, quicklookURL, showError } from "./common.js?v=20";
 import { aliases, normalized, areaName } from "./data.js?v=20";
+import { areas as four, reviewCard } from "./four.js?v=1";
 
 const root = DB + "validation/";
 const $ = (key) => document.getElementById(key);
@@ -31,7 +32,14 @@ function historyBlock() {
 function overview(rows, scores, areas, names) {
   const previous = $("directory").querySelector("input")?.value || "";
   document.title = title() + " · " + document.title.split(" · ").pop();
-  add(clear($("history")), historyBlock());
+  add(clear($("history")), text("h2", bi("Historical reviews", "遡及調査")),
+    el("div", {class:"card"},
+      el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
+      text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
+        "LandsatとSentinel-2の延べ10,407通過から一次候補149件を判読しました。新規83件で火山起源を確認できたものはありません。"), "summary"),
+      el("div", {class:"jumps"}, Object.keys(four).map(id => link("retrospective.html?area=" + id + "#records", bi(...four[id].name)))),
+      link("retrospective.html#" + four.niuatahi.example, bi("Niuatahi · observer decision on the 1 May 2025 image", "Niuatahi · 2025年5月1日の画像に対する裁定"))),
+    historyBlock());
   const study = $("scores").querySelector("select")?.value || new URLSearchParams(location.search).get("study");
   const box = clear($("scores"));
   const groups = [
@@ -82,8 +90,8 @@ function overview(rows, scores, areas, names) {
   };
   query.oninput = update;
   add(directory, text("h2", bi("Review by area", "区域別の判読記録")),
-    text("p", bi("The 24 pilot tests, 228 audited cases, 50 rechecks and 15 focused observations cover 280 distinct passes in 101 areas. The fid-649 inventory is separate.",
-      "試行24件、照合228件、再判読50件、重点調査15件は、重複を除くと101区域の280通過です。fid-649の遡及目録は別集計です。"), "summary"),
+    text("p", bi("The 24 pilot tests, 228 audited cases, 50 rechecks and 15 focused observations cover 280 distinct passes in 101 areas. Historical inventories are separate.",
+    "試行24件、照合228件、再判読50件、重点調査15件は、重複を除くと101区域の280通過です。遡及調査は別集計です。"), "summary"),
     el("div", { class: "filters" }, query), list);
   update();
   const downloads = [
@@ -93,6 +101,9 @@ function overview(rows, scores, areas, names) {
     ["focused", "Water and ring waves", "変色と同心円状の波紋"],
     ["scores", "Comparison counts", "比較の集計"],
     ["fid-649", "fid-649 inventory", "fid-649 画像目録"],
+    ["four/candidates", "Four areas · candidates and decisions", "4区域の候補と裁定"],
+    ["four/annual", "Four areas · annual coverage", "4区域の年別集計"],
+    ["four/passes", "Four areas · all passes", "4区域の全通過"],
   ];
   add(clear($("downloads")), text("h2", bi("Tables", "検証データ")),
     el("ul", {}, downloads.map(([key, en, ja]) => el("li", {}, link(root + key + ".csv", bi(en, ja) + " · CSV")))),
@@ -137,6 +148,8 @@ function area(id, rows, readings, focus, meta) {
   section.hidden = false;
   add(section, text("h2", title() + " · 2026-12-30"));
   if (id === "fid-649") section.append(historyBlock());
+  if (Object.hasOwn(four, id)) section.append(reviewCard(id));
+  if (!rows.length) return;
   if (id === "kita-ioto") section.append(text("p", bi(
     "At Funka Asane the note for 4 April 2016 describes rings. Discoloured water was tentatively reported on 15 May 2016 and 1 May 2023. On both dates, Opus and Neon pointed to the centre of the zone and Codex to the coast. The original note does not locate the feature.",
     "噴火浅根の2016年4月4日の記録は同心円状の波紋です。変色水の候補は2016年5月15日と2023年5月1日です。両日ともOpusとNeonは区域中央、Codexは島の海岸を指摘しました。原記録から位置は確定できません。"), "summary"));
@@ -179,7 +192,7 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    if (!rows.length) return;
+    if (!rows.length && !Object.hasOwn(four, id)) return;
     const [readings, focus, meta] = await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]);
     const draw = () => area(id, rows, readings, focus, meta);
     draw();

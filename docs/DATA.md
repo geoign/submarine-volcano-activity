@@ -340,7 +340,7 @@ with its own review.
 
 ## Supplementary image reviews (2026-12-30)
 
-The six files under `db/validation/` are a dated snapshot. An observation may appear in more than
+The six CSV files directly under `db/validation/` are a dated snapshot. An observation may appear in more than
 one study. Do not add the rows to the episode totals or use them as a list of confirmed events.
 The review notes remain at episode level. The reference labels here are an interpretation for
 scoring a particular pass, without changing the original record.
@@ -386,3 +386,55 @@ readings はAIの回答、focused は変色と波紋の重点照合、scores は
 判読しましたが、過去の案件の見出しが入る環境でした。3組で後から補われた確率値は採点に
 使っていません。fid-649 の screen は一次照合の結果です。resolution は基準画像と個別に
 確認した5枚に限ります。空欄は陰性を意味しません。
+
+### Four-area retrospective
+
+The [30 December 2026 review](../retrospective.html) in `db/validation/four/` is a separate
+snapshot of Hunga SE, Niuatahi, Moekeshiwan and Kyurokujima. Its entries can overlap other
+studies. No episode is added, reclassified or marked reviewed by this study.
+
+* `passes.csv` covers 10,407 distinct area, spacecraft and overpass combinations. Link
+  `pass_id` only within this study. Times are UTC, at the available precision. Multiple
+  tiles form one pass. The inventory combines daytime Landsat Collection 2 and Sentinel-2
+  records with the monitor ledgers. `catalogue` codes are GEE (Earth Engine), PC (Planetary
+  Computer), E84 (Earth Search) and ledger (34 records without an image). Product IDs,
+  views and reasons use a vertical bar as separator. Missing data remain blank.
+* `screen` distinguishes 3,026 existing decisions, 7,379 newly screened passes and two
+  repeats (Hunga SE, 22 and 27 February 2019, a timing difference in the earlier record).
+  `source` identifies the selected first-stage decision. Candidates in either earlier
+  footprint were retained. New screens used the present polygon, local thresholds by area
+  and sensor family excluding the pass itself, and no stored persistent bright-water mask.
+  These screens cannot reconstruct every setting of the historical monitor.
+* Visibility A/B passes the viewing threshold, C has too little visible sea and Q is excluded
+  for quality. Fractions are on a 0–1 scale. `reason` uses the alert codes above. Areas,
+  bearings and distances refer to automatic detection, which may differ from the feature
+  under review. The 97 processed passes without valid pixels are included in the inventory.
+* `candidates.csv` has one row per flagged pass. Of 149, 66 were already flagged and 68
+  were added at L2/L3. Supplementary levels S2/S3 added eight Sentinel-2 top-of-atmosphere
+  screens with a dark-water adjustment and seven Landsat MSS screens using green, red and
+  near infrared. MSS has no blue or shortwave infrared band and its display is false colour.
+  These levels are separate from the satellite product (`L2`, `MSS`, `S2SR`, `S2TOA`).
+* Codex (GPT-6.3 Astra) read A (standard) and B (alternate contrast) in different orders
+  without previous verdicts. C is an additional reading for 135 passes. Each records
+  `match` (strength of a visible feature), `visibility` and `cause` (model interpretation).
+  These readings of the same scene are correlated. D compares atmospheric correction and
+  wide provides geographic context. The images are at
+  `<image base>/fig/retrospective-20261230/<view>/<pass_id>.jpg`.
+* `initial` is the synthesis before adjudication. Use `final` for counts. The codes refer
+  to offshore patches (open), coastal features (bay), broad colour changes (front), bands
+  near reefs (reef), unresolved cases (hold), no clear anomaly in view (negative) and
+  unreadable scenes (blocked). They do not identify a volcanic source. Notes cover selected
+  observations. Only the [Niuatahi decision](../retrospective.html#niuatahi_20250501_S2B_86)
+  has an `observer_jst` date and feature coordinates in decimal degrees. The observer
+  attributed patch A to sunlit haze, changing hold to negative.
+* `annual.csv` includes years with no records. `processed` includes both new and repeated
+  screens. `zero_valid` is a subset of those passes. Existing, standard and supplementary
+  are disjoint candidate counts. Landsat and Sentinel-2 counts are for reviewed passes only.
+
+#### 4区域の遡及調査
+
+区域・衛星・通過ごとに1行、時刻はUTCです。passes は全通過、candidates は一次候補、
+annual は年別集計です。この調査内では pass_id で照合できます。L2・L3は通常の一次検出、
+S2・S3は補助検出です。A・Bは判読図、Cは追加精査、Dは大気補正の比較、wide は広域図です。
+initial は裁定前、final は最終判定です。observer_jst は今回の観測者裁定日で、該当するのは
+Niuatahiの1件です。空欄や判読困難は陰性に含めません。通常監視の事例とは別に集計します。
