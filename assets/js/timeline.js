@@ -1,7 +1,7 @@
 // Timeline of one volcano on a canvas: episodes, high-resolution passes, low-resolution days.
 // Each panel has its own single y scale; the x axis (time) is shared.
 
-import { cssVar, t, classLabel, fmtNum, phenomena, RANK, satName } from "./common.js";
+import { cssVar, t, classLabel, fmtNum, phenomena, RANK, satName } from "./common.js?v=20";
 
 const DAY = 86400000;
 const MEASURED = 0.05;   // km2: the base threshold; smaller candidates are not drawn

@@ -1,6 +1,6 @@
 // Independent snapshot. A missing supplement must never block the regular area page.
-import { DB, LANG, el, clear, add, onLang, renderChrome, loadCSV, loadJSON, quicklookURL, showError } from "./common.js";
-import { areaName } from "./data.js";
+import { DB, LANG, el, clear, add, onLang, renderChrome, loadCSV, loadJSON, quicklookURL, showError } from "./common.js?v=20";
+import { aliases, normalized, areaName } from "./data.js?v=20";
 
 const root = DB + "validation/";
 const $ = (key) => document.getElementById(key);
@@ -28,9 +28,11 @@ function historyBlock() {
     link(root + "fid-649.csv", bi("Image inventory and review outcomes (CSV)", "画像目録と判定（CSV）")));
 }
 
-function overview(rows, scores, areas) {
+function overview(rows, scores, areas, names) {
+  const previous = $("directory").querySelector("input")?.value || "";
   document.title = title() + " · " + document.title.split(" · ").pop();
   add(clear($("history")), historyBlock());
+  const study = $("scores").querySelector("select")?.value || new URLSearchParams(location.search).get("study");
   const box = clear($("scores"));
   const groups = [
     ["main", bi("Original · 145", "主比較 145件")],
@@ -42,12 +44,17 @@ function overview(rows, scores, areas) {
     groups.map(([key, name]) => el("option", { value: key, text: name })));
   const results = el("div", { "aria-live": "polite" });
   const draw = () => {
+    const current = new URL(location.href);
+    if (select.value === "main") current.searchParams.delete("study");
+    else current.searchParams.set("study",select.value);
+    if (current.href !== location.href) history.replaceState(history.state,"",current);
     const items = scores.filter((x) => x.scope === select.value || x.variant === select.value);
     add(clear(results), table([bi("Model", "モデル"), bi("Agreement", "一致率"), bi("Detected", "候補検出"),
       bi("False positives", "誤検出"), bi("Unusable", "判読不能")], items.map((x) =>
       [x.model, x.matches + "/" + x.n + " (" + (100 * x.matches / x.n).toFixed(1) + "%)",
         x.detected + "/" + x.candidates, x.false_positive + "/" + x.controls, x.unusable])));
   };
+  if (groups.some(([key]) => key === study)) select.value = study;
   select.onchange = draw;
   add(box, el("div", { class: "filters" }, select), results);
   draw();
@@ -60,11 +67,16 @@ function overview(rows, scores, areas) {
   const entries = areas.filter((a) => counts.has(a.id)).sort((a, b) => areaName(a).localeCompare(areaName(b), LANG));
   const query = el("input", { type: "search", placeholder: bi("Name, area ID, date or test ID", "区域名・区域ID・日付・試験ID"),
     "aria-label": bi("Find an area", "区域の検索") });
+  query.value = previous;
   const list = el("div", { style: "max-height: 26rem; overflow: auto" });
   const update = () => {
-    const q = query.value.trim().toLowerCase();
-    const ids = new Set(rows.filter((r) => [r.id, r.zone_id, r.time, r.pass_id].some((v) => v.toLowerCase().includes(q))).map((r) => r.area_id));
-    const found = entries.filter((a) => ids.has(a.id) || [a.id, a.name, a.name_ja].join(" ").toLowerCase().includes(q));
+    const q = normalized(query.value);
+    const ids = new Set(rows.filter((r) => [r.id, r.zone_id, r.time, r.pass_id].some((v) => normalized(v).includes(q))).map((r) => r.area_id));
+    const found = entries.filter((a) => ids.has(a.id) || [a.id, a.name, a.name_ja, ...(names.get(a.id) || [])].some(v => normalized(v || "").includes(q)));
+    if (!found.length) {
+      clear(list).append(text("p", bi("No matching areas.", "条件に合う区域がありません。"), "notice"));
+      return;
+    }
     add(clear(list), table([bi("Area", "区域"), "ID", bi("Distinct passes", "区域ごとの通過数")],
       found.map((a) => [link(url(a.id), areaName(a)), a.id, counts.get(a.id).size])));
   };
@@ -74,7 +86,7 @@ function overview(rows, scores, areas) {
       "試行24件、照合228件、再判読50件、重点調査15件は、重複を除くと101区域の280通過です。fid-649の遡及目録は別集計です。"), "summary"),
     el("div", { class: "filters" }, query), list);
   update();
-  const names = [
+  const downloads = [
     ["observations", "Tests and reference labels", "試験と観測別の採点基準"],
     ["dates", "Dates in the review notes", "原記録の日付と該当通過"],
     ["readings", "Model readings", "モデル別の回答"],
@@ -83,7 +95,7 @@ function overview(rows, scores, areas) {
     ["fid-649", "fid-649 inventory", "fid-649 画像目録"],
   ];
   add(clear($("downloads")), text("h2", bi("Tables", "検証データ")),
-    el("ul", {}, names.map(([key, en, ja]) => el("li", {}, link(root + key + ".csv", bi(en, ja) + " · CSV")))),
+    el("ul", {}, downloads.map(([key, en, ja]) => el("li", {}, link(root + key + ".csv", bi(en, ja) + " · CSV")))),
     link("https://github.com/geoign/submarine-volcano-activity/blob/main/docs/DATA.md", bi("Data dictionary", "データ項目の説明")));
 }
 
@@ -157,10 +169,12 @@ function area(id, rows, readings, focus, meta) {
 
 async function start() {
   if ($("validation-page")) {
-    renderChrome("");
+    renderChrome("validation");
     const [rows, scores, index] = await Promise.all([csv("observations"), csv("scores"), loadJSON(DB + "index.json")]);
-    const draw = () => overview(rows, scores, index.areas);
+    const names = await aliases().catch(() => new Map());
+    const draw = () => overview(rows, scores, index.areas, names);
     draw();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     onLang(draw);
   } else {
     const id = new URLSearchParams(location.search).get("id");

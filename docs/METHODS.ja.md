@@ -201,7 +201,7 @@ Tier 3 と 4 の区域を 1 年分調べたときの候補は、同じ図をも�
 - 現行の監視は、Sentinel-2 (Copernicus Sentinel のデータ 2026 年を加工) と Landsat 8・9 (USGS) を Google Earth Engine 上で読み、雲の判定に Google の Cloud Score+、海岸線に ESA WorldCover と Copernicus DEM (GLO-30) を使っています。
 - Tier 3 と 4 の区域の 1 年分の調査は、Sentinel-2 (Copernicus Sentinel のデータ 2025〜2026 年を加工) を Element 84 の Earth Search から製品自身の雲のマスクとともに読み、Landsat 8・9 (USGS) を Google Earth Engine 上で読みました。
 - 監視の区域は作者のものです。頂部の高さは GEBCO 2025 Grid (GEBCO Compilation Group 2025) か、作者が船の測深をまとめた CSTB から読みました。
-- 地図の陸地は Natural Earth、地図の表示には Leaflet を使っています。
+- 地図の陸地と海底地形は Natural Earth、地図の表示には Leaflet を使っています。海の濃淡は広域の水深の目安です。海底地形の出典は https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/
 
 ## 利用条件と引用
 

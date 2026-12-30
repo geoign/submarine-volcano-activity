@@ -3,7 +3,7 @@
 // system writes after each scheduled run (db/live/). The live part is joined here, so that it can
 // change twice a week without a rebuild of the index.
 
-import { DB, LANG, loadJSON, loadCSV, t } from "./common.js";
+import { DB, LANG, loadJSON, loadCSV, t } from "./common.js?v=20";
 
 export const LIVE = DB + "live/";
 export const LEGACY = DB + "legacy/";
@@ -124,4 +124,23 @@ export function methodText(z) {
     from: z.period_start || "", to: z.period_end || "",
     images: t("images." + (images || "unknown")), model: MODELS[z.review] || z.review || "",
   });
+}
+
+// The public area may have absorbed a volcano with a different historical name.
+export async function aliases() {
+  const [{rows}, vols] = await Promise.all([loadCrosswalk(), loadCSV(LEGACY + "volcanoes.csv")]);
+  const names = new Map(vols.map(v => [v.volcano_id, [v.name, v.name_ja, v.gvp_number]]));
+  const index = new Map();
+  for (const r of rows) {
+    if (!index.has(r.area_id)) index.set(r.area_id, new Set());
+    const terms = [r.volcano_id, r.zone_id, ...(names.get(r.volcano_id) || [])];
+    for (const word of terms) if (word) index.get(r.area_id).add(word);
+  }
+  return index;
+}
+
+export function normalized(value) {
+  return value.normalize("NFKC").toLowerCase()
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))
+    .replace(/[\s・]+/g, "");
 }

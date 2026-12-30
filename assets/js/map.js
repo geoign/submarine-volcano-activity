@@ -1,10 +1,10 @@
-// Map page: the author's areas of interest as polygons, each with a point coloured by the most
-// significant class of its episodes (archive and live) in the chosen period; a list beside it.
+// A single filtered, ordered set of areas drives both the map and the list.
 
 import {
-  CLASSES, LANG, t, el, clear, renderChrome, loadJSON, onLang, onTheme, cssVar, countryName, classLabel, showError,
-} from "./common.js";
-import { loadAreas, areaName, areaAlt, lastDay, screenedText } from "./data.js";
+  CLASSES, LANG, bi, icon, quicklookURL, t, el, clear, renderChrome, loadJSON, onLang, onTheme, cssVar, countryName, classLabel, showError,
+} from "./common.js?v=20";
+import { $, query, fromQuery, encoded, remember, wireFilters, choices, classChoices, filterCount } from "./filters.js?v=20";
+import { aliases, normalized, loadAreas, areaName, areaAlt, lastDay, screenedText } from "./data.js?v=20";
 
 renderChrome("map");
 
@@ -12,7 +12,6 @@ const L = window.L;
 // The map runs from 35°W eastwards to 325°E so that the Pacific is whole and the cut lies in the Atlantic.
 const WEST = -35;
 const RADIUS = [7.5, 7, 6.5, 5.5, 5.5, 4.5, 4, 4.5];
-const MAP_CLASSES = CLASSES.filter((c) => c !== "nonvolcanic");
 const STATUSES = ["monitored", "screened", "not_monitored", "archive"];
 
 // Orders of the list. "recent" (the default) puts first the areas whose latest episode of the shown
@@ -36,15 +35,31 @@ function daysBefore(day, n) {
   d.setUTCDate(d.getUTCDate() - n);
   return d.toISOString().slice(0, 10);
 }
-const DEFAULT_SORT = "recent";
-const askedSort = new URLSearchParams(location.search).get("sort");
 
+const major = CLASSES.slice(0, 4);
+const presets = { main:major, records:CLASSES, areas:CLASSES };
+const scope = Object.hasOwn(presets, query.get("scope")) ? query.get("scope") : "main";
 const state = {
-  period: "all", search: "", shown: new Set(MAP_CLASSES.filter((c) => c !== "unreviewed")),
-  status: new Set(["monitored", "screened", "not_monitored", "archive"]),
-  sort: Object.hasOwn(SORTS, askedSort) ? askedSort : DEFAULT_SORT,
+  period:["1y","5y"].includes(query.get("period")) ? query.get("period") : "all",
+  search:query.get("q") || "", scope,
+  shown:fromQuery("classes", CLASSES, presets[scope]), status:fromQuery("status", STATUSES, STATUSES),
+  sort:Object.hasOwn(SORTS, query.get("sort")) ? query.get("sort") : "recent",
 };
-let data, map, markers = [], landLayers = [], polyLayer = null, aoi = null, last = "";
+let data, map, polyLayer, aoi, last, names, rows = [];
+const markers = new Map();
+const labels = [];
+const rank = s => state.sort === "recent" ? s.recent : s.top;
+function link(a, s) {
+  const url = new URLSearchParams({id:a.id});
+  if (s?.n) {
+    // The summaries contain no episode IDs. Match the same dates and class on the detail page.
+    const {start,end} = s.latest[rank(s)];
+    url.set("start",start);
+    url.set("end",end);
+    url.set("class",CLASSES[rank(s)]);
+  }
+  return "area.html?" + url;
+}
 
 const shiftLon = (lon) => (lon < WEST ? lon + 360 : lon);
 const statusOf = (a) => (a.status === "excluded" ? "not_monitored" : a.status);
@@ -62,12 +77,13 @@ function periodStart() {
 function summarise(a) {
   const from = periodStart();
   const counts = new Array(CLASSES.length).fill(0);
-  const kept = [];
+  const kept = [], latest = [];
   let top = -1, end = "";
   for (const [start, e, rank] of a.episodes) {
     if (e < from || !state.shown.has(CLASSES[rank])) continue;
     counts[rank]++;
     kept.push([e, rank]);
+    if (!latest[rank] || e > latest[rank].end) latest[rank] = {start,end:e};
     if (top < 0 || rank < top) top = rank;
     if (e > end) end = e;
   }
@@ -76,14 +92,14 @@ function summarise(a) {
     const since = daysBefore(end, RECENT_DAYS);
     for (const [e, rank] of kept) if (e >= since && (recent < 0 || rank < recent)) recent = rank;
   }
-  return { counts, top, recent, last: end, n: counts.reduce((x, y) => x + y, 0) };
+  return { counts, top, recent, latest, last: end, n: counts.reduce((x, y) => x + y, 0) };
 }
 
 function matches(a) {
-  const q = state.search.trim().toLowerCase();
+  const q = normalized(state.search);
   if (!q) return true;
-  return [a.name, a.name_ja, a.country, countryName(a.country), a.id, a.gvp, ...(a.legacy || [])]
-    .some((s) => (s || "").toLowerCase().includes(q));
+  return [a.name, a.name_ja, a.country, countryName(a.country || ""), a.id, a.gvp, ...(a.legacy || []), ...(names.get(a.id) || [])]
+    .some(s => normalized(String(s || "")).includes(q));
 }
 
 function statusText(a) {
@@ -105,155 +121,206 @@ function popupContent(a, s) {
   } else {
     box.append(el("p", { class: "meta", text: t("map.noepisode") }));
   }
-  box.append(el("a", { href: `area.html?id=${encodeURIComponent(a.id)}`, text: t("map.open") }));
+  box.append(el("a", { href: link(a,s), text: t("map.open") }));
   return box;
 }
 
-function drawLand(polys) {
-  for (const layer of landLayers) layer.remove();
-  landLayers = [];
-  const style = { stroke: false, fillColor: cssVar("--land"), fillOpacity: 1, interactive: false };
-  for (const shift of [0, 360]) {
-    const rings = polys.map((poly) => poly.map((ring) => ring.map(([x, y]) => [y, x + shift])));
-    landLayers.push(L.polygon(rings, style).addTo(map));
-  }
-  const lines = [];
-  for (let lon = WEST + 5; lon <= WEST + 360; lon += 30) lines.push([[-80, lon], [80, lon]]);
-  for (let lat = -60; lat <= 60; lat += 30) lines.push([[lat, WEST], [lat, WEST + 360]]);
-  landLayers.push(L.polyline(lines, { color: cssVar("--graticule"), weight: 1, interactive: false }).addTo(map));
-  landLayers.forEach((l) => l.bringToBack());
+function drawBase() {
+  // Full-world Web Mercator; paint both copies across the antimeridian.
+  for (const dx of [0, 360]) L.imageOverlay("assets/ocean.webp",
+    [[-85.05112878, -180 + dx], [85.05112878, 180 + dx]], {pane:"tilePane",interactive:false}).addTo(map);
+  const grid = [];
+  for (let x = -30; x <= 325; x += 30) grid.push([[-81,x],[81,x]]);
+  for (let y = -60; y <= 60; y += 30) grid.push([[y,WEST],[y,WEST+360]]);
+  L.polyline(grid,{color:"#d3edf8",weight:0.7,opacity:0.15,interactive:false}).addTo(map);
+  map.createPane("names").style.zIndex = 350;
 }
 
-/** The polygons, drawn from zoom 5 on; monitored areas with a darker outline. */
+function placeNames() {
+  for (const m of labels.splice(0)) m.remove();
+  if (map.getZoom() > 3.9 || map.getSize().x < 500) return;
+  for (const [y,x,en,ja] of [
+    [49,81,"ASIA","アジア"],[48,257,"NORTH AMERICA","北アメリカ"],[-14,302,"S. AMERICA","南アメリカ"],
+    [-25,134,"AUSTRALIA","オーストラリア"],[7,18,"AFRICA","アフリカ"],
+    [9,205,"PACIFIC OCEAN","太平洋"],[-17,75,"INDIAN OCEAN","インド洋"],
+  ]) {
+    labels.push(L.marker([y,x],{pane:"names",interactive:false,keyboard:false,
+      icon:L.divIcon({className:"geo",html:bi(en,ja),iconSize:[122,20]})}).addTo(map));
+  }
+}
+
 function drawPolygons() {
-  if (polyLayer) { polyLayer.remove(); polyLayer = null; }
+  if (polyLayer) polyLayer.remove();
   if (!aoi || map.getZoom() < 5) return;
-  const ink = cssVar("--ink"), muted = cssVar("--muted");
+  const visible = new Set(rows.map(r => r.a.id));
   polyLayer = L.layerGroup().addTo(map);
   for (const f of aoi.features) {
     const a = data.byId.get(f.properties.id);
-    if (!a || !state.status.has(statusOf(a))) continue;
+    if (!a || !visible.has(a.id)) continue;
     const mon = a.status === "monitored";
-    const rings = f.geometry.coordinates.map((ring) => ring.map(([x, y]) => [y, shiftLon(x)]));
-    const p = L.polygon(rings, { color: mon ? ink : muted, weight: mon ? 1.4 : 0.8, opacity: mon ? 0.85 : 0.6,
-      fill: true, fillOpacity: 0.04, dashArray: mon ? null : "3 3" }).addTo(polyLayer);
-    p.bindTooltip(() => el("span", { text: `${areaName(a)} · ${statusText(a)}` }), { sticky: true });
-    p.on("click", () => { location.href = `area.html?id=${encodeURIComponent(a.id)}`; });
+    const rings = f.geometry.coordinates.map(ring => ring.map(([x,y]) => [y, shiftLon(x)]));
+    const p = L.polygon(rings, { color:"#defbff", weight:mon ? 1.5 : 1, opacity:0.85,
+      fillOpacity:0.08,dashArray:mon ? null : "3 3" }).addTo(polyLayer);
+    p.bindTooltip(() => el("span", { text:areaName(a) + " · " + statusText(a) }), {sticky:true});
+    p.on("click", () => { location.href = link(a,rows.find(r => r.a.id === a.id)?.s); });
+    p.bringToBack();
   }
-  polyLayer.eachLayer((l) => l.bringToBack());
-  landLayers.forEach((l) => l.bringToBack());
 }
 
 function drawMarkers() {
-  for (const m of markers) m.remove();
-  markers = [];
-  const surface = cssVar("--surface");
-  const rows = data.areas.filter((a) => state.status.has(statusOf(a))).map((a) => ({ a, s: summarise(a) }))
-    // An area that was never looked at and has no record would only clutter the map: its polygon is enough.
-    // A screened area (Tier 3-4, looked at once over a year) keeps its point: nothing found is a result.
-    .filter(({ a, s }) => s.n || a.status === "monitored" || a.status === "screened" || a.status === "archive" || a.episodes.length);
-  rows.sort((x, y) => (y.s.top < 0 ? 99 : y.s.top) - (x.s.top < 0 ? 99 : x.s.top));
-  for (const { a, s } of rows) {
-    const hit = matches(a);
-    const cls = s.top >= 0 ? CLASSES[s.top] : null;
-    const opt = cls
-      ? { radius: RADIUS[s.top], fillColor: cssVar(`--c-${cls}`), fillOpacity: 1, color: cls === "unreviewed" ? cssVar("--muted") : surface, weight: 2 }
-      : { radius: a.status === "monitored" ? 3.5 : 2.5, fillColor: surface, fillOpacity: 0.9,
-        color: a.status === "monitored" ? cssVar("--ink") : cssVar("--muted"), weight: 1 };
-    if (!hit) Object.assign(opt, { fillOpacity: 0.12, opacity: 0.2 });
-    const m = L.circleMarker([a.lat, shiftLon(a.lon)], opt).addTo(map);
-    // A node, not a string: Leaflet would insert a string as HTML.
-    m.bindTooltip(() => el("span", { text: `${areaName(a)} · ${cls ? classLabel(cls, true) : t("class.none")}` }), { direction: "top", offset: [0, -4] });
-    m.bindPopup(() => popupContent(a, summarise(a)), { maxWidth: 280 });
-    markers.push(m);
+  for (const m of markers.values()) m.remove();
+  markers.clear();
+  const colours = CLASSES.map(c => cssVar("--c-" + c));
+  // The first item in the list stays clickable when two markers overlap.
+  for (const {a,s} of [...rows].reverse()) {
+    const idx = rank(s), key = CLASSES[idx];
+    const m = L.circleMarker([a.lat, shiftLon(a.lon)], {
+      radius:RADIUS[idx] || 3.4, fillColor:colours[idx] || "#254859", fillOpacity:1,
+      color:"#fcfcfb", weight:idx < 0 ? 1 : 1.6,
+    }).addTo(map);
+    m.bindTooltip(() => el("span", {text:areaName(a) + " · " + (key ? classLabel(key) : t("class.none"))}),
+      {direction:"top",offset:[0,-5]});
+    m.bindPopup(() => popupContent(a,s), {maxWidth:280});
+    markers.set(a.id,m);
   }
 }
 
 function drawList() {
-  const box = clear(document.getElementById("list"));
-  const q = state.search.trim();
-  let rows = data.areas.filter((a) => state.status.has(statusOf(a))).map((a) => ({ a, s: summarise(a) })).filter(({ a }) => matches(a));
-  const withEpisodes = rows.filter((r) => r.s.n);
-  if (!q) rows = withEpisodes;
-  rows.sort(SORTS[state.sort]);
-  document.getElementById("list-count").textContent = t("map.list.head", { n: withEpisodes.length, total: data.areas.length });
-  if (!rows.length) box.append(el("p", { class: "notice", style: "padding:.6rem .8rem", text: t("map.list.empty") }));
-  // Sorted by date, the day of the latest episode decides the order, so it is shown in full, and
-  // the class is that of the latest week (summarise).
-  const recent = state.sort === "recent";
-  const when = (day) => (recent ? day : day.slice(0, 7));
-  for (const { a, s } of rows.slice(0, 400)) {
-    const rank = recent ? s.recent : s.top;
-    const cls = rank >= 0 ? CLASSES[rank] : null;
-    const alt = areaAlt(a);
-    box.append(el("a", { class: "row", href: `area.html?id=${encodeURIComponent(a.id)}` },
-      el("i", { class: `dot ${cls || "none"}` }),
-      el("span", {},
-        el("span", { class: "name", text: areaName(a) }), alt ? el("span", { class: "meta", text: " " + alt }) : null,
-        el("div", { class: "meta", text: [statusText(a), a.country ? countryName(a.country) : "",
-          s.n ? `${classLabel(cls, true)} · ${s.n === 1 ? t("map.count.episode1") : t("map.count.episodes", { n: s.n })}` : ""].filter(Boolean).join(" · ") })),
-      el("span", { class: "when", text: s.last ? when(s.last) : "" })));
+  const list = clear($("list"));
+  $("list-count").textContent = bi(rows.length + (rows.length === 1 ? " area" : " areas"), rows.length + " 区域");
+  if (!rows.length) list.append(el("p",{class:"notice"}, t("map.list.empty"), " ",
+    el("button",{class:"text-btn",onclick:reset,text:bi("Clear filters","条件を解除")})));
+  for (const {a,s} of rows) {
+    const key = CLASSES[rank(s)];
+    const m = markers.get(a.id);
+    const highlight = () => { m.setRadius(10); if (map.getBounds().contains(m.getLatLng())) m.openTooltip(); };
+    const leave = () => { m.setRadius(RADIUS[rank(s)] || 3.4); m.closeTooltip(); };
+    const nameAlias = names.get(a.id);
+    const q = normalized(state.search);
+    const alias = q && !normalized(areaName(a)).includes(q) && [...(nameAlias || [])].find(n => normalized(n).includes(q));
+    list.append(el("a",{class:"row",href:link(a,s),onmouseenter:highlight,onmouseleave:leave,onfocus:highlight,onblur:leave},
+      el("i",{class:"dot " + (key || "none")}),
+      el("div",{},el("span",{class:"name",text:areaName(a)}),
+        alias ? el("span",{class:"meta", text:" · " + alias}) : null,
+        el("div",{class:"meta",text:[countryName(a.country || ""), key ? classLabel(key) : bi("No matching episode","該当する事例なし")].filter(Boolean).join(" · ")})),
+      el("time",{class:"when",text:s.last}),icon("next")));
   }
+  list.scrollTop = 0;
 }
 
-function drawChips() {
-  const box = clear(document.getElementById("classes"));
-  for (const c of MAP_CLASSES) {
-    box.append(el("button", {
-      type: "button", class: "chip", "aria-pressed": String(state.shown.has(c)),
-      onclick: () => { state.shown.has(c) ? state.shown.delete(c) : state.shown.add(c); redraw(); },
-    }, el("i", { class: `dot ${c}` }), classLabel(c)));
-  }
-  const counts = Object.fromEntries(STATUSES.map((s) => [s, data.areas.filter((a) => statusOf(a) === s).length]));
-  clear(document.getElementById("statuses")).append(...STATUSES.map((s) => el("button", {
-    type: "button", class: "chip", "aria-pressed": String(state.status.has(s)),
-    onclick: () => { state.status.has(s) ? state.status.delete(s) : state.status.add(s); redraw(); },
-  }, t(`map.status.${s}`, { n: counts[s] }))));
+function controls() {
+  const custom = encoded(state.shown, presets[state.scope]);
+  const status = encoded(state.status, STATUSES);
+  remember({sort:state.sort === "recent" ? null : state.sort, q:state.search,
+    period:state.period === "all" ? null : state.period, scope:state.scope === "main" ? null : state.scope, classes:custom, status});
+  filterCount(Number(!!custom) + Number(!!status), custom || status || state.search || state.sort !== "recent"
+    || state.period !== "all" || state.scope !== "main");
+  $("latest").textContent = last;
+  $("sort").value = state.sort;
+  for (const b of $("period").children) b.setAttribute("aria-pressed",String(b.dataset.period === state.period));
+  const select = clear($("scope"));
+  for (const [v,en,ja] of [["main","Key episodes","主な観測事例"],["records","All episodes","全判定の事例"],
+    ["areas","All areas","全区域（事例なしも含む）"]]) select.append(el("option",{value:v,text:bi(en,ja)}));
+  if (custom) select.append(el("option",{value:"custom",disabled:true,text:bi("Custom classes","区分を指定中")}));
+  select.value = custom ? "custom" : state.scope;
+  classChoices(state.shown, () => { state.scope = "records"; redraw(); });
+  choices("statuses", STATUSES, state.status, redraw, s => t("map.status." + s, {n:data.areas.filter(a => statusOf(a) === s).length}));
+  const legend = clear($("key"));
+  for (const c of CLASSES) if (state.shown.has(c)) legend.append(el("span",{},el("i",{class:"dot " + c}),classLabel(c)));
+  if (rows.some(r => !r.s.n)) legend.append(el("span",{},el("i",{class:"dot none"}),bi("No matching episode","該当する事例なし")));
+  $("meaning").textContent = bi("The date is the last day of the latest matching episode. ","日付は条件に合う最新の事例の最終日です。") +
+    (state.sort === "recent" ? bi("The colour shows the highest-ranked class from seven days before that date through the date itself. Open the area for the corresponding episode and its representative image, if available.",
+      "点の色はその日から7日前までに終了した事例のうち、凡例の先頭に最も近い区分を示します。区域を開くと、その区分の事例を選択し、代表画像があれば表示します。") :
+      bi("The colour shows the highest-ranked class in the selected period.","点の色は期間内の事例のうち、凡例の先頭に最も近い区分を示します。"));
 }
 
-function redraw() { drawChips(); drawPolygons(); drawMarkers(); drawList(); }
+function redraw() {
+  const searchAreas = state.search.trim() && state.scope === "main" && !encoded(state.shown, major) && state.period === "all";
+  rows = data.areas.filter(a => state.status.has(statusOf(a)) && matches(a))
+    .map(a => ({a,s:summarise(a)})).filter(r => r.s.n || searchAreas || state.scope === "areas").sort(SORTS[state.sort]);
+  const exact = rows.findIndex(({a}) => a.id.toLowerCase() === normalized(state.search));
+  if (exact > 0) rows.unshift(...rows.splice(exact,1));
+  controls();
+  drawPolygons();
+  drawMarkers();
+  drawList();
+}
+
+function world() { map.setView([8,145],map.getMinZoom(),{animate:false}); }
+function focusResults() {
+  if (!state.search.trim() || !rows.length) return world();
+  const exact = markers.get(normalized(state.search));
+  if (exact) return map.setView(exact.getLatLng(),5,{animate:false});
+  map.fitBounds([...markers.values()].map(m => m.getLatLng()),{padding:[48,60],maxZoom:5,animate:false});
+}
+function reset() {
+  Object.assign(state,{period:"all",search:"",scope:"main",shown:new Set(major),status:new Set(STATUSES),sort:"recent"});
+  $("search").value = "";
+  redraw();
+  world();
+}
+
+function examples() {
+  const cards = clear($("examples"));
+  for (const [id,ep,zone,time,sat,part] of [
+    ["fid-649","fid-649_20260530","fid-649","2026-05-30T00:34","L9","live"],
+    ["home-reef","GVP243080-A_20220909","GVP243080-A","2022-09-14T22:00","S2B","legacy"],
+    ["fukutoku-volcanic-complex","fukutoku-volcanic-complex_20210817","fukutoku-volcanic-complex","2021-10-20T01:00","L8","live"],
+  ]) {
+    const a = data.byId.get(id);
+    if (!a) continue;
+    const img = el("img",{loading:"lazy",alt:"",src:quicklookURL(data.meta.image_base,{zone_id:zone,time,sat,part}),
+      onerror:() => img.replaceWith(icon("image"))});
+    cards.append(el("a",{href:link(a) + "&ep=" + ep},
+      el("div",{class:"crop"},img),
+      el("div",{},el("strong",{text:areaName(a)}),el("div",{class:"meta",text:time.slice(0,10) + "  ·  " +
+        (sat === "S2B" ? "Sentinel-2B" : "Landsat " + sat[1])})),icon("arrow")));
+  }
+}
 
 async function main() {
-  data = await loadAreas();
-  last = lastDay(data.meta, data.liveMeta) || new Date().toISOString().slice(0, 10);
-  const land = await loadJSON("assets/land.json");
+  [data,names] = await Promise.all([loadAreas(), aliases().catch(() => new Map())]);
+  last = lastDay(data.meta, data.liveMeta) || new Date().toISOString().slice(0,10);
   map = L.map("map", {
-    renderer: L.canvas({ tolerance: 8, padding: 0.5 }), zoomSnap: 0.25, zoomDelta: 0.5, maxZoom: 11,
-    maxBounds: [[-82, WEST], [82, WEST + 360]], maxBoundsViscosity: 1, attributionControl: true, worldCopyJump: false,
+    renderer:L.canvas({tolerance:4,padding:0.2}),zoomSnap:0.01,zoomDelta:0.75,maxZoom:11,
+    maxBounds:[[-85,WEST],[85,WEST+360]], maxBoundsViscosity:1, zoomControl:false, scrollWheelZoom:false,
   });
-  map.attributionControl.setPrefix(false).addAttribution(t("map.attrib"));
-  const fit = () => map.setMinZoom(Math.max(0.5, Math.log2(map.getSize().x / 256) - 0.02));
-  map.setView([8, 150], 2);
+  map.attributionControl.setPrefix(false).addAttribution('<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/">Natural Earth</a>');
+  L.control.zoom({position:"topright"}).addTo(map);
+  function fit() {
+    const size = map.getSize();
+    const atWorld = !map.getZoom() || map.getZoom() <= map.getMinZoom() + 0.02;
+    map.setMinZoom(Math.ceil(Math.log2(Math.max(size.x,size.y) / 256)*100)/100);
+    if (atWorld) world();
+  }
   fit();
-  if (map.getZoom() < map.getMinZoom()) map.setZoom(map.getMinZoom());
-  map.on("resize", fit);
-  drawLand(land);
+  drawBase();
+  placeNames();
+  $("search").value = state.search;
   redraw();
-  let wasNear = false;
-  map.on("zoomend", () => { const near = map.getZoom() >= 5; if (near !== wasNear) { wasNear = near; drawPolygons(); } });
-  loadJSON("db/aoi.geojson").then((g) => { aoi = g; drawPolygons(); }).catch(() => {});
-
-  document.getElementById("period").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-period]");
-    if (!b) return;
-    state.period = b.dataset.period;
-    for (const x of b.parentNode.children) x.setAttribute("aria-pressed", String(x === b));
-    redraw();
-  });
-  document.getElementById("search").addEventListener("input", (e) => { state.search = e.target.value; drawMarkers(); drawList(); });
-  const sort = document.getElementById("sort");
-  sort.value = state.sort;
-  sort.addEventListener("change", () => {
-    state.sort = sort.value;
-    // Kept in the address, so that a bookmark opens the list in the same order.
-    const params = new URLSearchParams(location.search);
-    if (state.sort === DEFAULT_SORT) params.delete("sort"); else params.set("sort", state.sort);
-    const qs = params.toString();
-    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
-    drawList();
-  });
-  onLang(redraw);
-  onTheme(() => { drawLand(land); drawPolygons(); drawMarkers(); });
+  if (state.search) focusResults();
+  examples();
+  map.on("resize",fit);
+  map.on("zoomend",() => { placeNames(); drawPolygons(); });
+  loadJSON("db/aoi.geojson").then(g => {aoi = g; drawPolygons();}).catch(() => {});
+  $("places").onclick = e => {
+    const place = e.target.closest("button")?.dataset.place;
+    if (place === "world") world();
+    if (place === "jp") map.fitBounds([[20,121],[46,153]], {padding:[16,30]});
+    if (place === "pac") map.fitBounds([[-34,128],[37,238]], {padding:[12,24]});
+  };
+  $("period").onclick = e => {
+    const b = e.target.closest("button");
+    if (b) { state.period = b.dataset.period; redraw(); }
+  };
+  $("search").oninput = e => { state.search = e.target.value; redraw(); focusResults(); };
+  $("scope").onchange = e => {
+    state.scope = e.target.value; state.shown = new Set(presets[state.scope]); redraw(); focusResults();
+  };
+  $("sort").onchange = e => { state.sort = e.target.value; redraw(); };
+  wireFilters(reset);
+  onLang(() => {redraw(); placeNames(); examples();});
+  onTheme(redraw);
 }
 
-main().catch((err) => showError(document.getElementById("list"), err));
+main().catch(err => showError($("list"),err));

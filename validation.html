@@ -6,14 +6,21 @@
 <title>Image review and validation · Submarine Volcano Activity Database</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="stylesheet" href="assets/css/atlas.css?v=1">
 </head>
 <body>
 <main class="wrap" id="validation-page">
   <h1><span data-lang-block="en">Image review and validation</span><span data-lang-block="ja">衛星画像の再判読と検証</span></h1>
   <p class="lead" data-lang-block="en">30 December 2026 · A separate review of selected observations. Dates refer to acquisitions in UTC. The results do not change the original episode classes or add alerts.</p>
   <p class="lead" data-lang-block="ja">2026年12月30日 · 選定した画像を対象に、撮影日と現象を照合しました。撮影日時はUTCです。既存の事例分類と警報件数は変更していません。</p>
+  <nav class="jumps" aria-label="Sections">
+    <a href="#history"><span data-lang-block="en">Historical review</span><span data-lang-block="ja">遡及調査</span></a>
+    <a href="#comparison"><span data-lang-block="en">Model comparison</span><span data-lang-block="ja">モデル比較</span></a>
+    <a href="#directory"><span data-lang-block="en">By area</span><span data-lang-block="ja">区域別の記録</span></a>
+    <a href="#downloads"><span data-lang-block="en">Download CSV</span><span data-lang-block="ja">CSVの取得</span></a>
+  </nav>
   <section id="history"></section>
-  <section>
+  <section id="comparison">
     <h2><span data-lang-block="en">Agreement with the review record</span><span data-lang-block="ja">観測者の記録との一致度</span></h2>
     <p class="summary" data-lang-block="en">Of 228 original tests, 145 could be scored by date and phenomenon. Another 30 had weaker attribution and 53 were left unscored. The separate 50-observation test used 25 dates mentioned in the notes and 25 controls, with the same anonymous images for all three models. Five of the 25 candidates were tentative.</p>
     <p class="summary" data-lang-block="ja">元の228件を、観測日と現象を対応付けた145件、根拠が弱い拡張集計用の30件、保留53件に分けました。別の試験では、記録に挙がった別日25件と陰性対照25件を匿名化し、3モデルに同じ画像を提示しました。候補のうち5件は弱い所見です。</p>
@@ -30,6 +37,6 @@
   <section id="downloads"></section>
   <noscript><a href="db/validation/observations.csv">CSV</a></noscript>
 </main>
-<script type="module" src="assets/js/validation.js?v=1"></script>
+<script type="module" src="assets/js/validation.js?v=2"></script>
 </body>
 </html>

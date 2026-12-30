@@ -1,6 +1,6 @@
 // Shared by every page: language, header and footer, data loading, small formatters.
 
-import { STRINGS, COUNTRY_JA } from "./i18n.js";
+import { STRINGS, COUNTRY_JA } from "./i18n.js?v=20";
 
 export const CLASSES = ["known", "likely", "possible", "recurrent", "airborne", "undetermined", "nonvolcanic", "unreviewed"];
 export const RANK = Object.fromEntries(CLASSES.map((c, i) => [c, i]));
@@ -42,6 +42,9 @@ export function onLang(fn) { langListeners.push(fn); }
 export function setLang(lang) {
   LANG = lang;
   store("lang", lang);
+  const url = new URL(location.href);
+  url.searchParams.set("lang", lang);
+  history.replaceState(history.state, "", url);
   document.documentElement.dataset.lang = lang;
   document.documentElement.lang = lang;
   applyI18n(document);
@@ -97,29 +100,60 @@ export function add(node, ...children) {
   return node;
 }
 
-const ICON = '<svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1c5cab"/><path d="M4 22c3-2 5-2 8 0s5 2 8 0 5-2 8 0v6H4z" fill="#86b6ef"/><path d="M10 21l4.5-9h3L22 21z" fill="#f0efec"/><circle cx="16" cy="8" r="2.2" fill="#f0946a"/></svg>';
+// Line icons are fixed paths only. No strings from the database enter SVG markup.
+const paths = {
+  map: "M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17",
+  episodes: "M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5",
+  validation: "M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z M8.5 11.5l2.5 2.6 5-5.1",
+  about: "M12 21q-4-3-10-2V4q6-1 10 2 4-3 10-2v15q-6-1-10 2V6",
+  globe: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20",
+  moon: "M21 14A9 9 0 0 1 10 3a9.5 9.5 0 1 0 11 11z",
+  search: "M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5",
+  filters: "M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+  arrow: "M5 12h14m-6-6 6 6-6 6", next: "M9 6l6 6-6 6",
+  clock: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2",
+  image: "M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5M17 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0",
+};
+export function icon(key) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  for (const [k, v] of Object.entries({viewBox:"0 0 24 24", class:"ui-icon", "aria-hidden":"true",
+    fill:"none", stroke:"currentColor", "stroke-width":1.8, "stroke-linecap":"round", "stroke-linejoin":"round"})) svg.setAttribute(k,v);
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", paths[key]);
+  svg.append(path);
+  return svg;
+}
+
+export const bi = (en, ja) => LANG === "ja" ? ja : en;
 
 export function renderChrome(active) {
   const header = el("header", { class: "site-header" });
-  const brand = el("a", { class: "brand", href: "index.html" });
-  brand.innerHTML = ICON;
-  brand.append(el("span", { dataset: { i18n: "site.title" } }), el("span", { class: "beta", dataset: { i18n: "site.beta" } }));
+  const brand = el("a", { class: "brand", href: "index.html", dataset: {i18nLabel:"site.title"} },
+    el("img", { src:"assets/icon.svg", width:38, height:38, alt:"" }),
+    el("span", { dataset: { i18n: "site.short" } }), el("span", { class: "beta", dataset: { i18n: "site.beta" } }));
   const nav = el("nav", { "aria-label": "Site" },
-    ...[["map", "index.html"], ["episodes", "episodes.html"], ["about", "about.html"]].map(([key, href]) =>
-      el("a", { href, "aria-current": key === active ? "page" : null, dataset: { i18n: `nav.${key}` } })));
+    ...["map","episodes","validation","about"].map(key =>
+      el("a", { href: (key === "map" ? "index" : key) + ".html", "aria-current": key === active ? "page" : null },
+        icon(key), el("span", {dataset:{i18n:"nav." + key}}))));
   const tools = el("div", { class: "tools" },
-    el("button", { type: "button", dataset: { i18n: "nav.lang" }, onclick: () => setLang(LANG === "ja" ? "en" : "ja") }),
+    el("button", { type:"button", id:"language", onclick: () => setLang(LANG === "ja" ? "en" : "ja") },
+      icon("globe"), el("span", {dataset:{i18n:"nav.lang"}})),
     el("button", {
-      type: "button", dataset: { i18n: "nav.theme" },
+      type: "button", id:"theme", dataset: { i18nLabel: "nav.theme" },
       onclick: () => {
         const next = isDark() ? "light" : "dark";
         document.documentElement.dataset.theme = next;
         store("theme", next);
         themeListeners.forEach((fn) => fn());
       },
-    }));
+    }, icon("moon")));
   header.append(brand, nav, tools);
-  document.body.prepend(header);
+  for (const node of document.querySelectorAll("[data-icon]")) node.prepend(icon(node.dataset.icon));
+  const main = document.querySelector("main");
+  if (!main.id) main.id = "content";
+  const skip = el("a", {class:"skip", href:"#"+main.id, dataset:{i18n:"skip"}});
+  document.body.prepend(skip, header);
   const footer = el("footer", { class: "site-footer" },
     el("div", { dataset: { i18n: "footer.text" } }), el("div", { dataset: { i18n: "footer.beta" } }),
     el("div", { id: "footer-updated" }));

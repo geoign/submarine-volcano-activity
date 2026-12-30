@@ -4,17 +4,18 @@
 // records, zones.
 
 import {
-  CLASSES, RANK, DB, LANG, t, el, clear, add, renderChrome, loadJSON, loadCSV, onLang, onTheme, applyI18n, cssVar,
+  CLASSES, RANK, DB, LANG, bi, t, el, clear, add, renderChrome, loadJSON, loadCSV, onLang, onTheme, applyI18n, cssVar,
   countryName, classLabel, classBadge, phenomena, fmtNum, fmtInt, fmtLatLon, dateRange, noteText,
   quicklookURL, lowresURL, satName, showError,
-} from "./common.js";
-import { Timeline, ms, DAY } from "./timeline.js";
-import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY, screenedText, methodText } from "./data.js";
+} from "./common.js?v=20";
+import { Timeline, ms, DAY } from "./timeline.js?v=20";
+import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY, screenedText, methodText } from "./data.js?v=20";
 
-renderChrome("");
+renderChrome("map");
 
 const id = new URLSearchParams(location.search).get("id") || "";
-const wantEpisode = new URLSearchParams(location.search).get("ep") || "";
+const params = new URLSearchParams(location.search);
+const wantEpisode = params.get("ep") || (location.hash.startsWith("#ep-") ? location.hash.slice(4) : "");
 const $ = (x) => document.getElementById(x);
 const S = { zone: "", showDismissed: false, listDismissed: false, selected: null, target: wantEpisode };
 let A, R, feature, meta, liveMeta, legacyVols, zones, episodes, passes, lowres, periods, figures, ring, bands, reports, chart, passByKey, last;
@@ -40,7 +41,12 @@ async function load() {
     // An id of the archive (a volcano or a zone) leads to the area it lies in.
     const { zoneArea } = await loadCrosswalk();
     const to = zoneArea.get(`${id}-A`) || zoneArea.get(id) || zoneArea.get(`W-${id}`);
-    if (to && all.byId.has(to)) { location.replace(`area.html?id=${encodeURIComponent(to)}${wantEpisode ? `&ep=${encodeURIComponent(wantEpisode)}` : ""}`); return false; }
+    if (to && all.byId.has(to)) {
+      const url = new URL(location.href);
+      url.searchParams.set("id",to);
+      location.replace(url);
+      return false;
+    }
     throw Object.assign(new Error(t("v.notfound")), { plain: true });
   }
   const LZ = all.liveZones.zones || {};
@@ -160,9 +166,15 @@ function renderHead() {
     el("div", { class: "value" }, value), sub ? el("div", { class: "sub", text: sub }) : null);
   const top = topClass();
   const fact = (k, v) => (v === "" || v === null || v === undefined ? null : el("span", {}, `${t(k)}: `, el("b", {}, v)));
+  const expanded = $("area-facts")?.open || false;
+  const details = el("details",{id:"area-facts",open:expanded},
+    el("summary",{text:bi("Area profile, coverage and review notes","区域の詳細・観測範囲・調査メモ")}));
   add(clear($("head")),
-    el("div", { class: "vhead" }, el("h1", { text: areaName(A) }), alt ? el("span", { class: "alt", text: alt }) : null,
-      top ? classBadge(top) : null),
+    el("div", { class:"vhead" }, el("h1",{text:areaName(A)}), alt ? el("span",{class:"alt",text:alt}) : null),
+    el("div",{class:"location",text:[A.country ? countryName(A.country) : "", fmtLatLon(A.lat,A.lon),statusText()].filter(Boolean).join("   ·   ")}),
+    details);
+  add(details,
+    top ? el("p",{},bi("Highest-ranked class on record · ","全期間で最上位の判定区分　"),classBadge(top)) : null,
     el("div", { class: "facts" },
       fact("a.facts.status", statusText()),
       A.excluded ? fact("a.facts.excluded", A.excluded) : null,
@@ -322,9 +334,37 @@ function renderStrip() {
   if (cur) box.scrollLeft = cur.offsetLeft - box.clientWidth / 2 + 60;
 }
 
+// Keep the author's episode-level interpretation distinct from pass-level measurements.
+function episodeNote(p) {
+  const box = clear($("image-context"));
+  const e = p && (chart.byEpisode.get(p.episode_id) || (p.kind !== "lowres" && episodes.find(x => x.peak === obsId(p))));
+  if (!e) return;
+  box.append(el("a",{class:"episode-link",href:"#ep-" + e.episode_id,onclick:event => {
+    event.preventDefault();
+    revealEpisode(e);
+  }}, classBadge(e.class),el("span",{text:dateRange(e.start,e.end)})));
+  const owner = noteText(e,"owner");
+  const note = owner.text ? owner : noteText(e,"note");
+  if (note.text) {
+    const label = owner.text ? bi("Observer’s note on the episode","観測者の所見（事例全体）") : bi("Episode note","事例の所見");
+    const target = el("p",{class:"review",lang:note.fallback ? bi("ja","en") : null,text:note.text});
+    if (note.text.length > 160) box.append(el("details",{},el("summary",{text:label}),target));
+    else box.append(el("strong",{text:label}),target);
+  }
+  if (e.start !== e.end && note.text) box.append(el("p",{class:"notice",text:bi(
+    "This note covers a range of dates. It may refer to another image in the episode.",
+    "複数日にわたる事例です。所見は表示中の画像と別の日を指すことがあります。")}));
+  if (e.class === "known") box.append(el("p",{class:"notice",text:bi(
+    "This class records a date match with a catalogue or site event. The image alone does not confirm an eruption.",
+    "噴火表または本サイトの事例と期間が重なる区分です。この画像だけで噴火は確定できません。")}));
+}
+
 function renderPass() {
   const p = S.selected, info = clear($("pass-info")), img = $("ql"), open = $("ql-open");
+  episodeNote(p);
+  $("image-date").textContent = p ? (p.kind === "lowres" ? p.date : p.time.slice(0,10)) + " UTC" : "";
   if (!p) {
+    document.querySelector("#viewer-section .halves").hidden = true;
     img.hidden = true; open.hidden = true;
     info.append(el("p", { class: "notice", text: t("v.image.none") }));
     return;
@@ -355,7 +395,7 @@ function renderPass() {
     ...(has(p.th_px) ? row(t("v.pass.th"), p.th_px) : []),
     ...(has(p.ap_km2) ? row(t("v.pass.ap"), `${fmtNum(p.ap_km2, 2)} km²`) : []),
     ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
-      classBadge(e.class, true))) : [])));
+      classBadge(e.class))) : [])));
 }
 
 /** The card of a low-resolution day in the viewer, with what the screening measured on it. */
@@ -378,7 +418,7 @@ function renderLowresDay(d) {
     ...(Number(d.dw_two_pass_km2) > 0 ? row(t("v.low.two"), `${fmtNum(d.dw_two_pass_km2, 2)} km²`) : []),
     ...(d.cloud !== undefined && d.cloud !== "" ? row(t("v.low.cloud"), `${Math.round(Number(d.cloud) * 100)} %`) : []),
     ...(e ? row(t("v.pass.episode"), el("a", { href: `#ep-${e.episode_id}`, onclick: (ev) => { ev.preventDefault(); revealEpisode(e); } },
-      classBadge(e.class, true))) : [])),
+      classBadge(e.class))) : [])),
   el("p", { class: "notice", text: `${t("v.low.card")} ${d.larea === "polygon" ? t("v.low.areaPolygon")
     : t(Number(d.lradius) === 30 ? "v.low.areaCircle" : "v.low.areaSmall", { r: d.lradius })}` }));
 }
@@ -389,10 +429,12 @@ function revealEpisode(e) {
   if (e.class === "nonvolcanic") S.listDismissed = true;
   renderEpisodes();
   const node = document.getElementById(`ep-${e.episode_id}`);
+  if (node) history.replaceState(history.state,"","#" + node.id);
   if (node) node.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 function select(p, opts) {
+  $("no-frame").hidden = true;
   S.selected = p;
   chart.select(p, opts);
   renderPass();
@@ -445,9 +487,15 @@ function setupTimeline() {
 
   // What to show first: the episode asked for, else the latest significant one.
   const order = (e) => [RANK[e.class] <= 2 ? 0 : e.class === "nonvolcanic" ? 2 : 1, -e.t1];
-  const pick = episodes.find((e) => e.episode_id === wantEpisode)
-    || [...episodes].sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1])[0];
-  if (wantEpisode && pick) showEpisode(pick, false);
+  const requested = episodes.find(e => "#ep-" + e.episode_id === location.hash)
+    || episodes.find(e => e.episode_id === wantEpisode) ||
+    episodes.find(e => e.start === params.get("start") && e.end === params.get("end") && e.class === params.get("class"));
+  const pick = requested || [...episodes].sort((a,b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1])[0];
+  if (requested) {
+    S.target = requested.episode_id;
+    showEpisode(requested, false);
+    renderEpisodes();
+  }
   else {
     const p = pick && frameOf(pick);
     if (p) select(p); else { const v = viewable(); if (v.length) select(v[v.length - 1]); else renderStrip(); }
@@ -467,7 +515,22 @@ function showEpisode(e, scroll = true) {
   chart.setRange(e.t0 - pad, e.t1 + pad + DAY);
   const p = frameOf(e);
   if (p) select(p);
-  if (scroll) $("timeline-section").scrollIntoView({ behavior: "smooth", block: "start" });
+  else {
+    S.selected = null;
+    renderPass();
+    $("no-frame").hidden = false;
+    $("no-frame").href = "#ep-" + e.episode_id;
+  }
+  if (scroll) {
+    const url = new URL(location.href);
+    for (const k of ["start","end","class"]) url.searchParams.delete(k);
+    url.searchParams.set("ep",e.episode_id);
+    url.hash = "";
+    history.replaceState(history.state,"",url);
+    S.target = e.episode_id;
+    renderEpisodes();
+    $(p ? "viewer-section" : "no-frame").scrollIntoView({behavior:"smooth",block:"start"});
+  }
 }
 
 /** The image that stands for an episode: its peak pass, or for a low-resolution episode its peak day
@@ -629,10 +692,28 @@ function renderAll() {
   if (chart) { renderLegend(); renderPass(); chart.draw(); const z = $("zone").options[0]; if (z) z.textContent = t("v.zone.all"); }
 }
 
+function sectionLinks() {
+  const items = [
+    ["viewer-section","Image","衛星画像"],["timeline-section","Timeline","観測履歴"],
+    ["episodes-section","Episodes","観測事例"],["validation","Validation","判読の検証"],
+    ["map-section","Area map","区域図"],["figures-section","Figures","図版"],
+    ["jcg-section","Coast Guard","海保記録"],["records-section","Records","記録"],
+    ["zones-section","Data","データ"],
+  ];
+  clear($("sections")).append(...items.filter(([key]) => !$(key).hidden).map(([key,en,ja]) =>
+    el("a",{href:"#"+key,text:bi(en,ja)})));
+}
+
 load().then((ok) => {
   if (ok === false) return;
   renderAll();
   setupTimeline();
-  onLang(renderAll);
-  onTheme(() => chart && chart.draw());
+  sectionLinks();
+  new MutationObserver(sectionLinks).observe($("validation"),{attributes:true,attributeFilter:["hidden"]});
+  onLang(() => {renderAll(); sectionLinks();});
+  onTheme(() => {renderMap(); if (chart) chart.draw();});
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && !target.hidden) requestAnimationFrame(() => target.scrollIntoView());
+  }
 }).catch((err) => showError($("head"), err));

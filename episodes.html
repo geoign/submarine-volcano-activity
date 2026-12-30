@@ -6,15 +6,22 @@
 <title>Episodes · Submarine Volcano Activity Database</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="stylesheet" href="assets/css/atlas.css?v=1">
 </head>
 <body data-title="nav.episodes">
 <main class="wrap">
   <h1 data-i18n="nav.episodes"></h1>
-  <p class="lead" data-i18n="e.lead"></p>
-  <div class="filters" role="group" aria-label="Filters">
-    <input type="search" id="q" data-i18n-placeholder="e.search" data-i18n-label="e.search">
-    <label><span data-i18n="e.years"></span>
-      <select id="y0" data-i18n-label="e.from"></select> – <select id="y1" data-i18n-label="e.to"></select></label>
+  <p class="lead"><span data-lang-block="en">Each row groups related detections. Choose an area to see the observation and its images. Non-volcanic cases are hidden by default.</span><span data-lang-block="ja">一連の検出を1件にまとめています。区域名から画像と観測履歴を開けます。初期表示では非火山性の事例を除いています。</span></p>
+  <div class="toolbar">
+    <label class="find" data-icon="search"><input type="search" id="q" data-i18n-placeholder="e.search" data-i18n-label="e.search"></label>
+    <div class="years"><select id="y0" data-i18n-label="e.from"></select> – <select id="y1" data-i18n-label="e.to"></select></div>
+    <select id="phen" data-i18n-label="e.col.phenomena"></select>
+    <button id="more" class="btn" data-icon="filters" aria-controls="advanced" aria-expanded="false"><span data-lang-block="en">Filters</span><span data-lang-block="ja">絞り込み</span><span id="extra" hidden></span></button>
+    <button id="reset" class="btn reset"><span data-lang-block="en">Reset</span><span data-lang-block="ja">リセット</span></button>
+  </div>
+  <div id="advanced" hidden>
+    <fieldset><legend data-i18n="map.classes"></legend><button class="text-btn" id="toggle-all"></button><div class="choices" id="classes"></div></fieldset>
+    <div class="filters">
     <label><span data-i18n="e.tier"></span>
       <select id="tier">
         <option value="" data-i18n="e.tier.all"></option>
@@ -34,18 +41,21 @@
         <option value="live" data-i18n="part.live"></option>
         <option value="legacy" data-i18n="part.legacy"></option>
       </select></label>
+    </div>
   </div>
-  <div class="filters"><div class="chips" id="classes" role="group" data-i18n-label="map.classes"></div></div>
+  <div id="active-conditions"></div>
+  <div class="mobile-order"><span data-i18n="map.sort"></span><select id="mobile-sort" data-i18n-label="map.sort"></select><button id="direction" class="btn"></button></div>
   <div class="pager">
-    <strong id="count"></strong>
-    <button type="button" class="btn" id="prev">‹</button>
+    <strong id="count" aria-live="polite"></strong>
+    <button type="button" class="btn" id="prev" data-i18n-label="v.prev">‹</button>
     <span id="page"></span>
-    <button type="button" class="btn" id="next">›</button>
+    <button type="button" class="btn" id="next" data-i18n-label="v.next">›</button>
     <button type="button" class="btn" id="download" data-i18n="e.download"></button>
   </div>
   <div class="table-wrap"><table class="data" id="table"></table></div>
+  <div id="bottom-pager" class="pager" hidden></div>
   <noscript><p class="error">This page needs JavaScript. The table is <a href="db/legacy/episodes.csv">db/legacy/episodes.csv</a> and <a href="db/live/episodes.csv">db/live/episodes.csv</a>.</p></noscript>
 </main>
-<script type="module" src="assets/js/episodes.js?v=13"></script>
+<script type="module" src="assets/js/episodes.js?v=14"></script>
 </body>
 </html>

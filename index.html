@@ -8,42 +8,72 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="stylesheet" href="assets/css/atlas.css?v=1">
 </head>
 <body data-title="nav.map">
 <main class="wrap">
-  <h1 data-i18n="site.title">Submarine Volcano Activity Database</h1>
-  <p class="lead" data-i18n="map.lead"></p>
-  <p class="notice"><a href="validation.html"><span data-lang-block="en">Image review and validation</span><span data-lang-block="ja">衛星画像の再判読と検証</span></a> · 2026-12-30</p>
-
-  <div class="filters" role="group" aria-label="Filters">
-    <div class="seg" id="period" role="group" data-i18n-label="map.period">
-      <button type="button" data-period="all" aria-pressed="true" data-i18n="map.period.all"></button>
-      <button type="button" data-period="5y" aria-pressed="false" data-i18n="map.period.5y"></button>
-      <button type="button" data-period="1y" aria-pressed="false" data-i18n="map.period.1y"></button>
+  <div class="intro">
+    <div>
+      <h1><span data-lang-block="en">Submarine volcano map</span><span data-lang-block="ja">海底火山マップ</span></h1>
+      <p class="lead"><span data-lang-block="en">Choose an area to explore satellite images of discoloured water, floating material and other phenomena.</span><span data-lang-block="ja">地図の点や一覧から区域を選ぶと、変色水や浮遊物などの衛星画像と観測履歴を確認できます。</span></p>
     </div>
-    <input type="search" id="search" data-i18n-placeholder="map.search" data-i18n-label="map.search">
-    <div class="chips" id="classes" role="group" data-i18n-label="map.classes"></div>
-    <div class="chips" id="statuses" role="group" data-i18n-label="map.statuses"></div>
+    <div class="asof" data-icon="clock"><span data-lang-block="en">Latest observation</span><span data-lang-block="ja">最新の観測日</span><strong id="latest"></strong> UTC</div>
   </div>
-
+  <div class="toolbar">
+    <label class="find" data-icon="search"><input type="search" id="search" data-i18n-placeholder="map.search" data-i18n-label="map.search"></label>
+    <div class="seg" id="period" role="group" data-i18n-label="map.period">
+      <button data-period="1y" data-i18n="map.period.1y"></button>
+      <button data-period="5y" data-i18n="map.period.5y"></button>
+      <button data-period="all" data-i18n="map.period.all"></button>
+    </div>
+    <select id="scope" data-i18n-label="map.classes"></select>
+    <button id="more" class="btn" data-icon="filters" aria-controls="advanced" aria-expanded="false"><span data-lang-block="en">Filters</span><span data-lang-block="ja">絞り込み</span><span id="extra" hidden></span></button>
+    <button id="reset" class="btn reset"><span data-lang-block="en">Reset</span><span data-lang-block="ja">リセット</span></button>
+  </div>
+  <div id="advanced" hidden>
+    <fieldset><legend data-i18n="map.classes"></legend><button class="text-btn" id="toggle-all"></button><div class="choices" id="classes"></div></fieldset>
+    <fieldset><legend data-i18n="map.statuses"></legend><div class="choices" id="statuses"></div></fieldset>
+  </div>
   <div class="map-layout">
-    <div id="map" role="application" aria-label="Map of the areas"></div>
+    <div class="atlas">
+      <div class="ocean">
+        <div id="map" role="application" data-i18n-label="nav.map"></div>
+        <div id="places">
+          <button data-place="world" data-icon="globe"><span data-lang-block="en">World</span><span data-lang-block="ja">世界</span></button>
+          <button data-place="jp"><span data-lang-block="en">Japan</span><span data-lang-block="ja">日本周辺</span></button>
+          <button data-place="pac"><span data-lang-block="en">Pacific</span><span data-lang-block="ja">太平洋</span></button>
+        </div>
+      </div>
+      <div id="key"></div>
+    </div>
     <div class="vlist">
       <div class="vlist-head">
-        <span id="list-count" aria-live="polite"></span>
-        <label><span data-i18n="map.sort"></span>
-          <select id="sort">
-            <option value="recent" data-i18n="map.sort.recent"></option>
-            <option value="class" data-i18n="map.sort.class"></option>
-            <option value="name" data-i18n="map.sort.name"></option>
-          </select></label>
+        <strong id="list-count" aria-live="polite"></strong>
+        <select id="sort" data-i18n-label="map.sort">
+          <option value="recent" data-i18n="map.sort.recent"></option>
+          <option value="class" data-i18n="map.sort.class"></option>
+          <option value="name" data-i18n="map.sort.name"></option>
+        </select>
       </div>
-      <div id="list"></div>
+      <div id="list"><p class="notice" data-i18n="loading"></p></div>
     </div>
   </div>
+  <details class="howto"><summary><span data-lang-block="en">What do the colours and dates mean?</span><span data-lang-block="ja">点の色と日付の見方</span></summary>
+    <p id="meaning"></p>
+    <p><span data-lang-block="en">A documented period is a date match with a catalogue or site event. It does not confirm an eruption in the image. Ocean shading shows approximate depth at regional scales.</span><span data-lang-block="ja">「既知の噴火期間」は噴火表や本サイトの事例との期間の重なりを示します。画像で噴火を確認したという意味ではありません。海の濃淡は広域の水深の目安です。</span></p>
+    <p><span data-lang-block="en">Dates are in UTC. Classes refer to past observations. This research database does not provide real-time hazard warnings.</span><span data-lang-block="ja">日付はUTCです。判定は過去の観測に基づきます。この研究用データベースはリアルタイムの警報を提供していません。</span> <a href="about.html" data-i18n="nav.about"></a></p>
+  </details>
+  <section class="gallery">
+    <div class="section-head">
+      <h2 data-icon="image"><span data-lang-block="en">Explore satellite images</span><span data-lang-block="ja">衛星画像から見る観測事例</span></h2>
+      <a href="episodes.html"><span data-lang-block="en">All episodes</span><span data-lang-block="ja">一覧へ</span><span data-icon="arrow"></span></a>
+    </div>
+    <div id="examples"></div>
+    <p class="notice"><span data-lang-block="en">Selected examples, independent of the map filters. True-colour imagery from USGS Landsat and Copernicus Sentinel-2.</span><span data-lang-block="ja">絞り込み条件にかかわらず表示する代表例です。自然色画像の出典はUSGS LandsatとCopernicus Sentinel-2です。</span></p>
+  </section>
   <noscript><p class="error">This page needs JavaScript. The data are plain CSV files under <a href="db/">db/</a>.</p></noscript>
 </main>
 <script src="assets/vendor/leaflet/leaflet.js"></script>
-<script type="module" src="assets/js/map.js?v=16"></script>
+<script type="module" src="assets/js/map.js?v=17"></script>
 </body>
 </html>

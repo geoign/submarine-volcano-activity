@@ -6,10 +6,12 @@
 <meta name="robots" content="noindex">
 <script type="module">
 // The pages are now by area. An old link to a volcano goes to the area its main zone lies in.
-const id = new URLSearchParams(location.search).get("id") || "";
+const query = new URLSearchParams(location.search);
+const id = query.get("id") || "";
 fetch("db/crosswalk.csv").then((r) => r.text()).then((text) => {
   const row = text.split("\n").map((l) => l.split(",")).find((c) => c[1] === `${id}-A` || c[2] === id);
-  location.replace(row ? `area.html?id=${encodeURIComponent(row[3])}` : "index.html");
+  if (row) query.set("id", row[3]);
+  location.replace((row ? "area.html?" : "index.html?") + query + location.hash);
 }).catch(() => location.replace("index.html"));
 </script>
 </head>
