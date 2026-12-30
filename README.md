@@ -21,6 +21,7 @@ the help of AI (Claude, by Anthropic), and most records have not been checked by
 | `db/aoi.geojson`, `db/areas.csv`, `db/crosswalk.csv`, `db/index.json`, `db/meta.json` | The areas of interest and the index of the site |
 | `db/legacy/` | The archive of the first monitoring system (frozen) |
 | `db/live/` | The record of the current monitor, written by it after each run |
+| [`db/validation/`](db/validation/) | [Supplementary reviews](https://geoign.github.io/submarine-volcano-activity/validation.html) by observation, including the separate fid-649 inventory |
 | `index.html`, `area.html`, `episodes.html`, `about.html`, `assets/` | The site that shows it (static, no build step). `volcano.html?id=<volcano_id>` leads to the area of an archive's volcano |
 | `curation/` | Hand-made inputs of the build: class overrides, volcano summaries, translations of the review notes, Japanese names, figure captions, names of the areas, crosswalk overrides |
 | `docs/` | Methods (English and Japanese) and the data dictionary |

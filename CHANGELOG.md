@@ -167,3 +167,9 @@ First publication.
   (W-kavachi_20260829, was W-kavachi_20260825) and stays "likely".
 - The area page gives the radius of a low-resolution zone judged on a smaller circle, and its cards
   say so.
+
+## 2026-12-30
+
+Added a separate validation dataset, linked from the map and 101 area pages. It records the
+alignment of review dates and phenomena, a focused check of water and waves, model comparisons,
+and the separate historical search at fid-649. Existing human reviews and episode classes are unchanged.

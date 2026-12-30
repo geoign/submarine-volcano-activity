@@ -1,0 +1,183 @@
+// Independent snapshot. A missing supplement must never block the regular area page.
+import { DB, LANG, el, clear, add, onLang, renderChrome, loadCSV, loadJSON, quicklookURL, showError } from "./common.js";
+import { areaName } from "./data.js";
+
+const root = DB + "validation/";
+const $ = (key) => document.getElementById(key);
+const bi = (en, ja) => LANG === "ja" ? ja : en;
+const text = (tag, s, cls) => el(tag, { class: cls, text: s });
+const link = (href, label) => el("a", { href, text: label });
+const csv = (file) => loadCSV(root + file + ".csv");
+const url = (id) => "area.html?id=" + encodeURIComponent(id) + "#validation";
+const title = () => bi("Image review and validation", "衛星画像の再判読と検証");
+function table(head, rows) {
+  const tr = (row, tag) => el("tr", {}, row.map((x) => el(tag, {}, x)));
+  return el("div", { class: "table-wrap" }, el("table", { class: "data" },
+    el("thead", {}, tr(head, "th")), el("tbody", {}, rows.map((r) => tr(r, "td")))));
+}
+
+function historyBlock() {
+  return el("div", { class: "card" },
+    el("h3", {}, link(url("fid-649"), "fid-649"), " · 1972-09-08 – 2026-12-25"),
+    text("p", bi(
+      "Of 2,519 images on 2,264 days, the only apparent anomaly retained after review was discoloured water on 30 May 2026 (Landsat 9). The feature on 8 November 1986 was scan striping. The review does not establish an eruption.",
+      "2,264日分の2,519枚を調べ、変色水の異常とみられたのは2026年5月30日（Landsat 9）のみでした。1986年11月8日は走査縞です。噴火の有無は確定できません。"), "summary"),
+    text("p", bi(
+      "Visibility was insufficient in 1,870 images and partial in 439. Dates without a usable view remain unresolved.",
+      "1,870枚は判読不能、439枚は一部のみ判読できました。海面の見えない期間の状況は不明です。"), "notice"),
+    link(root + "fid-649.csv", bi("Image inventory and review outcomes (CSV)", "画像目録と判定（CSV）")));
+}
+
+function overview(rows, scores, areas) {
+  document.title = title() + " · " + document.title.split(" · ").pop();
+  add(clear($("history")), historyBlock());
+  const box = clear($("scores"));
+  const groups = [
+    ["main", bi("Original · 145", "主比較 145件")],
+    ["extended", bi("Extended · 175", "拡張 175件")],
+    ["standard", bi("Recheck · 50", "再判読 50件")],
+    ["adjusted", bi("Adjusted · 50", "表示調整後 50件")],
+  ];
+  const select = el("select", { "aria-label": bi("Study", "試験") },
+    groups.map(([key, name]) => el("option", { value: key, text: name })));
+  const results = el("div", { "aria-live": "polite" });
+  const draw = () => {
+    const items = scores.filter((x) => x.scope === select.value || x.variant === select.value);
+    add(clear(results), table([bi("Model", "モデル"), bi("Agreement", "一致率"), bi("Detected", "候補検出"),
+      bi("False positives", "誤検出"), bi("Unusable", "判読不能")], items.map((x) =>
+      [x.model, x.matches + "/" + x.n + " (" + (100 * x.matches / x.n).toFixed(1) + "%)",
+        x.detected + "/" + x.candidates, x.false_positive + "/" + x.controls, x.unusable])));
+  };
+  select.onchange = draw;
+  add(box, el("div", { class: "filters" }, select), results);
+  draw();
+  const directory = clear($("directory"));
+  const counts = new Map();
+  for (const item of rows) {
+    if (!counts.has(item.area_id)) counts.set(item.area_id, new Set());
+    counts.get(item.area_id).add(item.pass_id);
+  }
+  const entries = areas.filter((a) => counts.has(a.id)).sort((a, b) => areaName(a).localeCompare(areaName(b), LANG));
+  const query = el("input", { type: "search", placeholder: bi("Name, area ID, date or test ID", "区域名・区域ID・日付・試験ID"),
+    "aria-label": bi("Find an area", "区域の検索") });
+  const list = el("div", { style: "max-height: 26rem; overflow: auto" });
+  const update = () => {
+    const q = query.value.trim().toLowerCase();
+    const ids = new Set(rows.filter((r) => [r.id, r.zone_id, r.time, r.pass_id].some((v) => v.toLowerCase().includes(q))).map((r) => r.area_id));
+    const found = entries.filter((a) => ids.has(a.id) || [a.id, a.name, a.name_ja].join(" ").toLowerCase().includes(q));
+    add(clear(list), table([bi("Area", "区域"), "ID", bi("Distinct passes", "区域ごとの通過数")],
+      found.map((a) => [link(url(a.id), areaName(a)), a.id, counts.get(a.id).size])));
+  };
+  query.oninput = update;
+  add(directory, text("h2", bi("Review by area", "区域別の判読記録")),
+    text("p", bi("The 24 pilot tests, 228 audited cases, 50 rechecks and 15 focused observations cover 280 distinct passes in 101 areas. The fid-649 inventory is separate.",
+      "試行24件、照合228件、再判読50件、重点調査15件は、重複を除くと101区域の280通過です。fid-649の遡及目録は別集計です。"), "summary"),
+    el("div", { class: "filters" }, query), list);
+  update();
+  const names = [
+    ["observations", "Tests and reference labels", "試験と観測別の採点基準"],
+    ["dates", "Dates in the review notes", "原記録の日付と該当通過"],
+    ["readings", "Model readings", "モデル別の回答"],
+    ["focused", "Water and ring waves", "変色と同心円状の波紋"],
+    ["scores", "Comparison counts", "比較の集計"],
+    ["fid-649", "fid-649 inventory", "fid-649 画像目録"],
+  ];
+  add(clear($("downloads")), text("h2", bi("Tables", "検証データ")),
+    el("ul", {}, names.map(([key, en, ja]) => el("li", {}, link(root + key + ".csv", bi(en, ja) + " · CSV")))),
+    link("https://github.com/geoign/submarine-volcano-activity/blob/main/docs/DATA.md", bi("Data dictionary", "データ項目の説明")));
+}
+
+const terms = {
+  candidate: ["Candidate", "候補"], negative: ["Negative", "陰性"], deferred: ["Deferred", "保留"],
+  extended_only: ["Extended only", "拡張のみ"], weak: ["Tentative", "弱い所見"],
+  pilot: ["Pilot", "試行"], audit: ["Original", "旧試験"], recheck: ["Recheck", "再判読"], focused: ["Focused", "重点調査"],
+  discoloured_water: ["Discoloured water", "変色水"], plume: ["Plume", "噴煙"], thermal: ["Thermal", "熱異常"],
+  floating_matter: ["Floating matter", "漂流物"], airborne_band: ["Airborne band", "大気中の帯"], new_land: ["New land", "新陸地"],
+  volcanic_possible: ["Possibly volcanic", "火山性の可能性"], volcanic_likely: ["Likely volcanic", "火山性の可能性が高い"],
+  non_volcanic: ["Non-volcanic", "非火山性"], unusable: ["Unusable", "判読不能"], adjusted: ["Adjusted", "表示調整後"],
+  strong: ["Clear", "明瞭"], possible: ["Possible", "候補"], none: ["None", "なし"],
+  negative_correction: ["Corrected for date", "対象日を補正"], other_day: ["Note refers to another date", "別日の記述"],
+  wave_only: ["Ring waves only", "波紋のみ"], airborne: ["Airborne band", "大気中の帯"],
+};
+const term = (s) => terms[s] ? bi(...terms[s]) : s;
+const events = (s) => s.split(" ").map(term).join(" · ");
+function reference(row) {
+  return [term(row.reference), events(row.phenomena), terms[row.scope] ? term(row.scope) : "",
+    terms[row.reason] ? term(row.reason) : ""].filter(Boolean).join(" · ") || "—";
+}
+function answer(row, readings, focus) {
+  if (row.study === "focused") {
+    const f = focus.find((x) => x.id === row.id);
+    if (!f) return "—";
+    const detail = [bi("Water (visible / enhanced)", "変色（可視／強調）") + " " + term(f.codex_visible) + " / " + term(f.codex_enhanced),
+      bi("Rings", "波紋") + " " + term(f.codex_waves)];
+    if (f.neon_water) detail.push("Neon · " + bi("Water", "変色") + " " + term(f.neon_water));
+    if (f.neon_waves) detail.push("Neon · " + bi("Rings", "波紋") + " " + term(f.neon_waves));
+    return "Codex · " + detail.join(" · ");
+  }
+  const results = readings.filter((x) => x.id === row.id);
+  return el("details", {}, el("summary", { text: bi("Model readings", "モデル別判読") }),
+    results.map((x) => text("p", [x.model, x.variant === "adjusted" ? term(x.variant) : "", term(x.verdict), events(x.phenomena)].filter(Boolean).join(" · "), "notice")));
+}
+
+function area(id, rows, readings, focus, meta) {
+  const section = clear($("validation"));
+  section.hidden = false;
+  add(section, text("h2", title() + " · 2026-12-30"));
+  if (id === "fid-649") section.append(historyBlock());
+  if (id === "kita-ioto") section.append(text("p", bi(
+    "At Funka Asane the note for 4 April 2016 describes rings. Discoloured water was tentatively reported on 15 May 2016 and 1 May 2023. On both dates, Opus and Neon pointed to the centre of the zone and Codex to the coast. The original note does not locate the feature.",
+    "噴火浅根の2016年4月4日の記録は同心円状の波紋です。変色水の候補は2016年5月15日と2023年5月1日です。両日ともOpusとNeonは区域中央、Codexは島の海岸を指摘しました。原記録から位置は確定できません。"), "summary"));
+  if (id === "yokoatejima") section.append(text("p", bi(
+    "The observation of discoloured water off the south coast of Yokoate-jima refers to 11 July 2018. The original test used 23 July. On rechecking 11 July all three models identified possible discoloured water.",
+    "横当島南岸の変色水の記録は2018年7月11日です。元の判読対象は7月23日でした。7月11日の再判読では3モデルとも変色水の候補を指摘しました。"), "summary"));
+  if (id === "tofua") section.append(text("p", bi(
+    "The review on 12 November 2026 mentions a possible plume and explicitly rules out discoloured water. A thermal interpretation alone did not count as a match.",
+    "2026年11月12日の所見は噴煙の可能性で、変色水は否定されています。熱異常だけを挙げた回答は一致に含めていません。"), "summary"));
+  const groups = new Map();
+  for (const row of rows.slice().sort((a, b) => b.time.localeCompare(a.time))) {
+    if (!groups.has(row.pass_id)) groups.set(row.pass_id, []);
+    groups.get(row.pass_id).push(row);
+  }
+  const lines = Array.from(groups.values(), (tests) => {
+    const p = tests[0];
+    const date = p.time.replace("T", " ");
+    const details = tests.map((x) => el("div", {},
+      el("b", { text: x.id + " · " + term(x.study) }), x.parent ? " (" + x.parent + ")" : "",
+      text("div", reference(x)), answer(x, readings, focus)));
+    return [el("span", { class: "nowrap" }, p.img === "1" ? link(quicklookURL(meta.image_base, p), date) : date),
+      p.sat + " · " + p.level, el("div", {}, details)];
+  });
+  add(section, text("p", bi(
+    "The table groups tests by pass. Dates link to the archive quicklook. Reference labels apply to the test image only. AI readings are separate from the original human reviews and episode classes.",
+    "同じ通過の試験をまとめました。日時から保存画像を開けます。採点基準は判読対象の画像に限ります。AIの回答と観測者の原判定・事例分類は別に記録しています。"), "notice"),
+    table([bi("Acquisition", "撮影日時") + " UTC", bi("Sensor", "衛星"), bi("Test and reference", "試験と採点基準")], lines),
+    el("p", {}, link("validation.html", bi("All areas, methods and CSV files", "区域一覧・比較方法・CSV"))));
+}
+
+async function start() {
+  if ($("validation-page")) {
+    renderChrome("");
+    const [rows, scores, index] = await Promise.all([csv("observations"), csv("scores"), loadJSON(DB + "index.json")]);
+    const draw = () => overview(rows, scores, index.areas);
+    draw();
+    onLang(draw);
+  } else {
+    const id = new URLSearchParams(location.search).get("id");
+    const rows = (await csv("observations")).filter((x) => x.area_id === id);
+    if (!rows.length) return;
+    const [readings, focus, meta] = await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]);
+    const draw = () => area(id, rows, readings, focus, meta);
+    draw();
+    onLang(draw);
+    if (location.hash === "#validation") {
+      const scroll = () => $("validation").scrollIntoView();
+      if (document.readyState === "complete") scroll();
+      else window.addEventListener("load", scroll, { once: true });
+    }
+  }
+}
+start().catch((error) => {
+  if ($("validation-page")) showError($("scores"), error);
+  else console.warn("Supplement unavailable", error);
+});

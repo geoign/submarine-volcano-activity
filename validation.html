@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image review and validation · Submarine Volcano Activity Database</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
+</head>
+<body>
+<main class="wrap" id="validation-page">
+  <h1><span data-lang-block="en">Image review and validation</span><span data-lang-block="ja">衛星画像の再判読と検証</span></h1>
+  <p class="lead" data-lang-block="en">30 December 2026 · A separate review of selected observations. Dates refer to acquisitions in UTC. The results do not change the original episode classes or add alerts.</p>
+  <p class="lead" data-lang-block="ja">2026年12月30日 · 選定した画像を対象に、撮影日と現象を照合しました。撮影日時はUTCです。既存の事例分類と警報件数は変更していません。</p>
+  <section id="history"></section>
+  <section>
+    <h2><span data-lang-block="en">Agreement with the review record</span><span data-lang-block="ja">観測者の記録との一致度</span></h2>
+    <p class="summary" data-lang-block="en">Of 228 original tests, 145 could be scored by date and phenomenon. Another 30 had weaker attribution and 53 were left unscored. The separate 50-observation test used 25 dates mentioned in the notes and 25 controls, with the same anonymous images for all three models. Five of the 25 candidates were tentative.</p>
+    <p class="summary" data-lang-block="ja">元の228件を、観測日と現象を対応付けた145件、根拠が弱い拡張集計用の30件、保留53件に分けました。別の試験では、記録に挙がった別日25件と陰性対照25件を匿名化し、3モデルに同じ画像を提示しました。候補のうち5件は弱い所見です。</p>
+    <div id="scores"></div>
+    <p class="summary" data-lang-block="en">A match requires a volcanic interpretation with at least one recorded phenomenon, or an explicit non-volcanic verdict for a control. Unusable images count as disagreements. The extended set includes one positive without a specified phenomenon. The adjusted scores replace five overexposed views. These selected samples do not measure sensitivity across the monitoring network.</p>
+    <p class="summary" data-lang-block="ja">候補は火山性を疑い、記録された現象を一つ以上指摘したとき、対照は非火山性と回答したときに一致としました。判読不能は不一致です。拡張集計の陽性1件は現象名の記載がありません。表示調整後は白飛びの多い5枚の回答を差し替えました。監視全域の検出率は推定できません。</p>
+    <details>
+      <summary><span data-lang-block="en">Selection and limitations</span><span data-lang-block="ja">選定と判読の制約</span></summary>
+      <p class="summary" data-lang-block="en">The earlier tests differed in eruption-period information and some outlines. In the new test, 19 candidate dates were absent from the original input and six had only been shown for context. The first stage rated 22 candidates L1, but no controls were L1. The test cannot estimate false positives at L1. Location was not scored. The two studies overlap and should not be pooled.</p>
+      <p class="summary" data-lang-block="ja">旧試験は活動期間情報や一部の輪郭表示が異なります。別日の候補は元の判読で19件が未提示、6件が比較用でした。候補の22件は一次判定がL1ですが、対照にL1がなく、L1での誤検出率は評価できません。位置は採点していません。両試験には重複があり合算できません。</p>
+    </details>
+  </section>
+  <section id="directory"></section>
+  <section id="downloads"></section>
+  <noscript><a href="db/validation/observations.csv">CSV</a></noscript>
+</main>
+<script type="module" src="assets/js/validation.js?v=1"></script>
+</body>
+</html>

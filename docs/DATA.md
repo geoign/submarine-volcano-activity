@@ -337,3 +337,52 @@ area's polygon as the outline and a scale bar under each panel.
 The live record begins on 2026-11-06, as far back as the first run searched (24 days for Landsat). It overlaps the end of
 the archive (to 2026-11-28); the same scene can appear in both, under different zone ids, each
 with its own review.
+
+## Supplementary image reviews (2026-12-30)
+
+The six files under `db/validation/` are a dated snapshot. An observation may appear in more than
+one study. Do not add the rows to the episode totals or use them as a list of confirmed events.
+The review notes remain at episode level. The reference labels here are an interpretation for
+scoring a particular pass, without changing the original record.
+
+* `observations.csv` joins to the original pass by part, zone_id, time (UTC minute) and satellite.
+  The 24 pilot tests (T), 228 archived tests (V), 50 rechecks (B) and 15 focused observations (W)
+  cover 280 distinct pass_id values. The id identifies the test and parent links to a V case.
+  For the V rows, scope is main (145), extended_only (30), or deferred (53). A blank reference
+  is unscored. Negative means that the feature was not accepted as volcanic for this image, even
+  if visibility was limited. A candidate may be tentative or recurrent. A label for a single
+  detection can come from its episode verdict without a written comment.
+* `dates.csv` relates dated mentions in 53 cases to 104 passes on 96 case dates. The field
+  role distinguishes the original target, context images and absent images. Multiple satellites
+  on a date are retained. A mention can be an exception, an uncertain observation or a comparison.
+  It does not by itself assign a verdict to each satellite. The field test links to a B case.
+* `readings.csv` contains categorical model outputs. For the adjusted recheck, replace the standard
+  rows for five images with the adjusted rows and keep the other 45. The images selected for this
+  check had over half their visible pixels at or above 242/255 in all three channels. Water is a
+  visual assessment irrespective of cause. A blank means the question was not asked.
+* `focused.csv` separates visual water and ring-wave assessments. Empty cells mean no assessment.
+  The supplementary observations were selected after inspecting the original review.
+* `scores.csv` gives counts. Divide matches by n, detected by candidates, and false_positive by
+  controls. A volcanic answer must match a recorded phenomenon where specified. No position
+  match was required. Unusable answers do not match either reference. For controls they are
+  counted in unusable_negative, separately from false_positive. The samples were selected for
+  review. Differences in prior context, drawing and model settings limit comparisons. The later
+  Claude test used separate contexts which could include topic headings in a memory index.
+  Three batches had probability fields added after the initial response. Probabilities are not
+  used in these scores.
+* `fid-649.csv` is a separate inventory of Landsat and Sentinel-2 imagery, including coverage
+  before the monitoring system began. The products column lists Earth Engine product identifiers.
+  The screen field preserves the image screening before adjudication, including 19 flagged images.
+  The resolution field is populated only for the reference image and five individually resolved
+  comparisons. No outcome is inferred for the many images obscured by cloud or other artefacts.
+
+### 衛星画像の再判読（2026年12月30日）
+
+検証表は既存の事例と分けて管理します。観測日時はUTCです。observations の id は試験、
+pass_id は区域と通過の組、parent は元の照合IDです。dates は原記録の日付と、当該画像が
+対象・比較用・未提示のどれだったかを示します。複数の衛星が同日に観測した場合も残しています。
+readings はAIの回答、focused は変色と波紋の重点照合、scores は観測者の記録との一致度です。
+判定の根拠が不足した行には正解を補っていません。追加試験のClaudeは組ごとに独立して
+判読しましたが、過去の案件の見出しが入る環境でした。3組で後から補われた確率値は採点に
+使っていません。fid-649 の screen は一次照合の結果です。resolution は基準画像と個別に
+確認した5枚に限ります。空欄は陰性を意味しません。
