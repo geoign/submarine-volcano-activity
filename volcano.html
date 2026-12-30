@@ -9,9 +9,16 @@
 const query = new URLSearchParams(location.search);
 const id = query.get("id") || "";
 fetch("db/crosswalk.csv").then((r) => r.text()).then((text) => {
-  const row = text.split("\n").map((l) => l.split(",")).find((c) => c[1] === `${id}-A` || c[2] === id);
+  const rows = text.trim().split(/\r?\n/).slice(1).map(line => line.split(","));
+  const linked = query.get("ep") || (location.hash.startsWith("#ep-") ? location.hash.slice(4) : "");
+  const zone = linked.split("_")[0].replace(/-LS$/, "");
+  const source = rows.filter(c => c[0] === "legacy" && c[2] === id);
+  // A volcano can span several areas. File order is not an indication of the main zone.
+  const row = source.find(c => c[1] === zone) || source.find(c => c[1] === id + "-A")
+    || source.find(c => c[1] === "W-" + id) || source[0] || rows.find(c => c[1] === id);
   if (row) query.set("id", row[3]);
-  location.replace((row ? "area.html?" : "index.html?") + query + location.hash);
+  const known = row || rows.some(c => c[3] === id);
+  location.replace((known ? "area.html?" : "index.html?") + query + location.hash);
 }).catch(() => location.replace("index.html"));
 </script>
 </head>

@@ -39,8 +39,10 @@ async function load() {
   A = all.byId.get(id);
   if (!A) {
     // An id of the archive (a volcano or a zone) leads to the area it lies in.
-    const { zoneArea } = await loadCrosswalk();
-    const to = zoneArea.get(`${id}-A`) || zoneArea.get(id) || zoneArea.get(`W-${id}`);
+    const { zoneArea, rows } = await loadCrosswalk();
+    const zone = wantEpisode.split("_")[0].replace(/-LS$/, "");
+    const specific = rows.find(r => r.source === "legacy" && r.volcano_id === id && r.zone_id === zone);
+    const to = specific?.area_id || zoneArea.get(id + "-A") || zoneArea.get(id) || zoneArea.get("W-" + id);
     if (to && all.byId.has(to)) {
       const url = new URL(location.href);
       url.searchParams.set("id",to);
