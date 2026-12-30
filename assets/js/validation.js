@@ -9,6 +9,7 @@ const bi = (en, ja) => LANG === "ja" ? ja : en;
 const text = (tag, s, cls) => el(tag, { class: cls, text: s });
 const link = (href, label) => el("a", { href, text: label });
 const csv = (file) => loadCSV(root + file + ".csv");
+const december = "survey-2026-12.html";
 const url = (id) => "area.html?id=" + encodeURIComponent(id) + "#validation";
 const title = () => bi("Image review and validation", "衛星画像の再判読と検証");
 function table(head, rows) {
@@ -33,6 +34,14 @@ function overview(rows, scores, areas, names) {
   const previous = $("directory").querySelector("input")?.value || "";
   document.title = title() + " · " + document.title.split(" · ").pop();
   add(clear($("history")), text("h2", bi("Historical reviews", "遡及調査")),
+    el("div", {class:"card", id:"december-2026"},
+      el("h3", {}, link(december,bi("1–29 December 2026 · Tier 3 and 4", "2026年12月1～29日 · Tier 3・4の調査"))),
+      text("p", bi("75 candidates from 5,303 passes. The observer recorded discoloured water on two dates, both of uncertain origin. Four other readings remain tentative.",
+        "5,303通過のうち75件を判読しました。観測者は2件を変色水と裁定し、火山性は不明としました。ほか4件を変色水候補として記録しています。"),"summary"),
+      el("div",{class:"jumps"},link(december+"#isla-darwin_20261229_S2B_40","Isla Darwin · 12/29"),
+        link(december+"#balintang_20261217_S2B_3","Balintang · 12/17"),
+        link(december+"?result=water#records",bi("Four tentative observations","変色水候補4件")),
+        link(december+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card"},
       el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
       text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
@@ -104,6 +113,8 @@ function overview(rows, scores, areas, names) {
     ["four/candidates", "Four areas · candidates and decisions", "4区域の候補と裁定"],
     ["four/annual", "Four areas · annual coverage", "4区域の年別集計"],
     ["four/passes", "Four areas · all passes", "4区域の全通過"],
+    ["2026-12/candidates", "December 2026 · readings and decisions", "2026年12月の判読と裁定"],
+    ["2026-12/passes", "December 2026 · all passes", "2026年12月の全通過"],
   ];
   add(clear($("downloads")), text("h2", bi("Tables", "検証データ")),
     el("ul", {}, downloads.map(([key, en, ja]) => el("li", {}, link(root + key + ".csv", bi(en, ja) + " · CSV")))),
@@ -143,10 +154,22 @@ function answer(row, readings, focus) {
     results.map((x) => text("p", [x.model, x.variant === "adjusted" ? term(x.variant) : "", term(x.verdict), events(x.phenomena)].filter(Boolean).join(" · "), "notice")));
 }
 
-function area(id, rows, readings, focus, meta) {
+function area(id, rows, readings, focus, meta, survey) {
   const section = clear($("validation"));
   section.hidden = false;
-  add(section, text("h2", title() + " · 2026-12-30"));
+  add(section, text("h2", title()));
+  if (survey) {
+    const s = survey;
+    const info = Number(s.passes) ? bi(s.passes+" passes · "+s.visible+" with visibility A/B · "+s.reviewed+" reviewed",
+      s.passes+"通過 · 視認A・B "+s.visible+"件 · 判読"+s.reviewed+"件") :
+      bi("No matching product in this catalogue.", "この目録に該当する製品はありません。");
+    add(section,el("div",{class:"card",id:"survey-december"},
+      el("h3",{},link(december+"?area="+encodeURIComponent(id)+"#records",bi("1–29 December 2026 · Tier "+s.tier,"2026年12月1～29日 · Tier "+s.tier))),
+      text("p",info,"summary"),
+      Number(s.observer)>0 && text("p",bi("Observer decision · Discoloured water of uncertain origin","観測者裁定 · 変色水、火山性不明"),"summary"),
+      Number(s.water_candidates)>0 && text("p",bi("Tentative water observations · ","変色水候補 · ")+s.water_candidates,"summary"),
+      link(december+"?area="+encodeURIComponent(id)+"#records",bi("View survey record","調査記録を見る"))));
+  }
   if (id === "fid-649") section.append(historyBlock());
   if (Object.hasOwn(four, id)) section.append(reviewCard(id));
   if (!rows.length) return;
@@ -192,9 +215,10 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    if (!rows.length && !Object.hasOwn(four, id)) return;
-    const [readings, focus, meta] = await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]);
-    const draw = () => area(id, rows, readings, focus, meta);
+    const survey = (await csv("2026-12/areas").catch(() => [])).find(r => r.area_id === id);
+    if (!survey && !rows.length && !Object.hasOwn(four, id)) return;
+    const [readings, focus, meta] = rows.length ? await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]) : [];
+    const draw = () => area(id, rows, readings, focus, meta, survey);
     draw();
     onLang(draw);
     if (location.hash === "#validation") {

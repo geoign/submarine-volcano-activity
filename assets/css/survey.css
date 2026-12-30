@@ -1,0 +1,26 @@
+#review .survey-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:16px 0 }
+#review .survey-grid h3 { margin:0 0 5px }
+#review .survey-grid .card { margin:0; overflow-wrap:anywhere }
+#review .survey-grid strong { display:block; font-size:1.1em; margin-bottom:5px }
+#review .survey-grid .links { margin:10px 0 0 }
+#review .survey-ctrl { margin:12px 0; display:flex; flex-wrap:wrap }
+#review .survey-ctrl select { max-width:min(255px,100%) }
+#review .survey-ctrl input { flex:1; min-width:155px }
+#review .filters .pressed, #review .layers button[aria-pressed=true] { background:var(--link); color:var(--surface) }
+#review .layers { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 }
+#review .layers button { color:var(--link); border:1px solid var(--border); background:var(--surface); border-radius:6px; padding:6px 10px; cursor:pointer }
+#review .entry,#review #records,#review #files {scroll-margin-top:75px}
+#review .entry h3 {overflow-wrap:anywhere}
+#review .entry .evidence>div { min-width:0 }
+#review .entry .notice {font-size:.9rem}
+#review .download { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:10px }
+#review .download a {padding:12px; border:1px solid var(--border); border-radius:7px; background:var(--surface)}
+#review .survey-line { border-bottom:1px solid var(--border); padding:10px 0; margin:8px 0 15px }
+#review .survey-line a { margin-inline-start:1em; display:inline-block; white-space:nowrap }
+#review .metric { display:block; font-size:.92rem; color:var(--ink-2); margin:6px 0 }
+@media(max-width:800px){
+ #review .survey-grid {grid-template-columns:1fr;gap:8px}
+ #review .survey-ctrl {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+ #review .survey-ctrl select,#review .survey-ctrl input { max-width:100%; min-width:0 }
+ #review .survey-ctrl input {grid-column:1/-1}
+}

@@ -438,3 +438,55 @@ annual は年別集計です。この調査内では pass_id で照合できま�
 S2・S3は補助検出です。A・Bは判読図、Cは追加精査、Dは大気補正の比較、wide は広域図です。
 initial は裁定前、final は最終判定です。observer_jst は今回の観測者裁定日で、該当するのは
 Niuatahiの1件です。空欄や判読困難は陰性に含めません。通常監視の事例とは別に集計します。
+
+## Tier 3 and 4 survey, 1–29 December 2026
+
+[`db/validation/2026-12/`](../db/validation/2026-12/) is a frozen supplement, published on
+31 December 2026. It covers 626 areas after excluding eight areas studied separately.
+The catalogue stops on 29 December UTC. Products added later are outside the snapshot.
+These results do not change automated monitoring, live episodes or archive reviews.
+
+* `passes.csv` records 5,303 passes. The join key `pass_id` combines area, UTC date,
+  spacecraft and orbit (path for Landsat). One image can cover multiple areas.
+  `products` lists Earth Engine product IDs separated by a vertical bar. `batch`
+  numbers the three survey runs. `visibility` is the screening class, A or B for usable
+  coverage, C for insufficient coverage and Q for quality exclusion. The corresponding
+  percentages are stored as fractions. `exclusion` gives the quality filter.
+  L0 and LQ denote insufficient visibility and quality exclusion, L1 a pass below threshold.
+  L2 and L3 are candidate levels. Screening used fixed thresholds without historical
+  background estimates. `reason` uses dw for water colour and fl for floating material.
+  Areas in km² measure flagged pixels at `pixel_m` spacing, not confirmed phenomena.
+* `areas.csv` includes areas with zero products and `days.csv` includes each of the 29 days.
+  `visible` counts A/B passes. `observer` and `water_candidates` count separate outcomes.
+* `candidates.csv` contains all 75 L2/L3 observations. A and B are separate Codex
+  readings and C is an additional inspection for 53, including all 24 Landsat candidates.
+  Each reading records `match` (none, possible, strong or unusable), visibility and
+  suggested cause. Letters here identify readings, independently of screening visibility.
+  `review` synthesises the evidence before any observer decision. The bilingual notes
+  summarise the image evidence. `final` is owner for the two dated observer decisions,
+  water for possible discoloured water, coast for pale coastal water, shoal for shallows
+  or surf, negative for no clear anomaly, and blocked for inadequate visibility.
+  Only an explicit decision changes hold to owner. Both carry `observer_jst` and
+  `observer_decision`. Water colour alone does not establish volcanic origin.
+* `images.csv` maps each pass and view to an image URL, byte count and SHA-256.
+  A/B/C correspond to the readings. D compares surface and top-of-atmosphere reflectance.
+  Other views include close-ups, detection masks and comparisons with other flagged dates.
+  An image can have more than one link. Credit USGS for Landsat. Contains modified
+  Copernicus Sentinel data (2026). Imagery via Google Earth Engine.
+* `ata-north.csv` compares four manually selected 400 m squares on 1 and 21 December.
+  A and B are outside the northern limit, C and D inside. Locations are centre coordinates
+  in degrees. SR and TOA are surface and top-of-atmosphere reflectances. Values give
+  medians of bands or pixel differences, with the 95th percentile of B8 also recorded.
+  The filtered sample uses SR B8 below 0.02. The count of flagged 40 m cells out of
+  100 applies to 1 December only. Cloud shadows may accentuate the observed colour difference.
+
+### 2026年12月1～29日の調査
+
+別途調査した8区域を除いたTier 3・4の626区域が対象です。観測日はUTC、裁定日は日本時間です。
+区域、日付、衛星、軌道が同じ撮影を1通過と数えます。passes は全通過、areas は区域別、
+days は日別の集計です。固定閾値を使い、候補面積は検出画素の面積です。
+L0は視認不足、LQは品質除外、L1は候補なし、L2・L3は判読対象です。
+candidates の A・B は通常図と別階調の判読、C は追加精査です。review は裁定前の総合所見、
+final は裁定を反映した結果です。裁定はその観測だけに適用し、判読不能と陰性を分けました。
+images は画像と観測の対応表、ata-north は阿多カルデラ北側の測定値です。
+30・31日と目録作成後の追加製品は含みません。通常監視の事例集計とは独立した記録です。

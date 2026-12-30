@@ -23,6 +23,7 @@ the help of AI (Claude, by Anthropic), and most records have not been checked by
 | `db/live/` | The record of the current monitor, written by it after each run |
 | [`db/validation/`](db/validation/) | [Supplementary reviews](https://geoign.github.io/submarine-volcano-activity/validation.html) by observation, including the separate fid-649 inventory |
 | [`db/validation/four/`](db/validation/four/) | [Four-area retrospective](https://geoign.github.io/submarine-volcano-activity/retrospective.html) · 10,407 passes, 149 reviewed candidates, one observer decision |
+| [`db/validation/2026-12/`](db/validation/2026-12/) | [Tier 3 and 4 survey, 1–29 December 2026](https://geoign.github.io/submarine-volcano-activity/survey-2026-12.html) · 5,303 passes, 75 reviewed candidates, two dated observer decisions |
 | `index.html`, `area.html`, `episodes.html`, `about.html`, `assets/` | The site that shows it (static, no build step). `volcano.html?id=<volcano_id>` leads to the area of an archive's volcano |
 | `curation/` | Hand-made inputs of the build: class overrides, volcano summaries, translations of the review notes, Japanese names, figure captions, names of the areas, crosswalk overrides |
 | `docs/` | Methods (English and Japanese) and the data dictionary |
