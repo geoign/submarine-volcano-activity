@@ -490,3 +490,41 @@ candidates の A・B は通常図と別階調の判読、C は追加精査です
 final は裁定を反映した結果です。裁定はその観測だけに適用し、判読不能と陰性を分けました。
 images は画像と観測の対応表、ata-north は阿多カルデラ北側の測定値です。
 30・31日と目録作成後の追加製品は含みません。通常監視の事例集計とは独立した記録です。
+
+### November 2026 · `db/validation/2026-11/`
+
+The [November survey](../survey-2026-11.html) uses the same 626 areas as December.
+`passes.csv` counts one pass per area, UTC day, satellite and orbit. The catalogue
+includes 6,134 passes. Screening came from the monitoring ledger for 5,539
+(`screening=ledger`) and fixed thresholds for 595 additional Landsat passes
+(`fixed`). Do not interpret a difference in monthly flag rates as a change in activity.
+The 1,006 ledger-only L0/LQ rows are outside this catalogue. Empty cells mean no
+value was supplied. `pixel_m` gives the basic review grid on candidates and the
+screening grid on other fixed-threshold passes. `areas.csv` and `days.csv` summarize
+coverage. `observer` counts adjudicated passes, including the haze exclusion.
+
+`candidates.csv` covers all 43 L2/L3 flags. `reading_set` distinguishes 30 prior
+reviews (reuse), five previously flagged passes (existing) and eight additional
+flags (new). `review`, `note_en` and `note_ja` preserve the interpretation before
+the observer decision. The observer dates are JST. `final=owner` denotes pumice and
+discoloured water from the Pelorus Reef eruption. `final=haze` excludes sunlit haze.
+The three records in one `eruption_group` represent two `observation_group` values.
+Ata and fid-405 share a Sentinel-2B product on 22 November. The 20 November
+Landsat scene shows discoloured water inside fid-442 and pumice beyond its boundary.
+The locations of the observations do not establish new eruption sites.
+
+`images.csv` associates 207 views with 200 JPEG files. `compare_ids` can include
+other dates outside November. `fid-442.csv` contains median top-of-atmosphere
+reflectances for the flagged and other selected water pixels inside the area, a
+hand-selected 21-pixel segment of the raft and parallel samples 240 m north and south.
+Coordinates for the three line samples are their midpoints in decimal degrees.
+
+### 2026年11月の調査
+
+12月と同じ626区域を対象とし、UTCの日付・区域・衛星・軌道で通過を数えました。
+既存台帳に対応する5,539通過に、固定閾値で判定した595通過を加えています。
+台帳だけにある1,006通過は集計外です。判定方法が異なるため月別の検出率は単純に比較できません。
+判読と観測者の裁定は別に記録しました。裁定4件のうち3件はペロラス礁の同じ噴火を
+20日と22日に捉えたものです。20日の変色水はfid-442内、軽石ラフトは区域外に写ります。
+22日のトンガのAtaとfid-405は同じ画像です。11日のfid-192はもやとして除外しました。
+`images.csv` は画像の対応表、`fid-442.csv` は20日の海域と軽石ラフト付近の反射率の中央値です。
