@@ -10,6 +10,7 @@ const layers = {
   compare:["Other dates","別日比較"], north:["North coast","北岸拡大"], shore:["Coastal detail","海岸の比較"],
   points:["Locations A–D","測定点A～D"], series:["10 m comparison","10 m比較"], locations:["Sample sites","測定位置"],
   heat:["Thermal infrared","熱赤外"], comparison:["Other dates","別日比較"], diagnosis:["Closer look","追加精査"],
+  ql:["Original detection","公開時の検出図"],
   overlap:["Scene overlap","隣接シーン"], strand:["Pumice detail","軽石ラフト拡大"]
 };
 const readout = {none:["None","なし"],possible:["Possible","可能性あり"],strong:["Distinct","明瞭"],unusable:["Unreadable","判読困難"]};
@@ -104,7 +105,7 @@ export function mountSurvey({month,labels,overview,decision,extra,initialView,le
       const term=q.value.trim().toLowerCase();
       const shown=rows.filter(r=>(!selected||selected.area_id===r.area_id)&&(!kind.value||kind.value===r.final)&&
         (!sat.value||(sat.value==="neg"?r.sat[0]==="L"&&r.A_match==="none":r.sat[0]===sat.value))&&
-        (!level.value||r.level===level.value)&&(!term||[r.pass_id,r.products,r.time,r.name,r.ledger_id||"",r.source_area||"",r.note_en,r.note_ja].join(" ").toLowerCase().includes(term)));
+        (!level.value||r.level===level.value)&&(!term||[r.pass_id,r.products,r.time,r.name,r.ledger_id||"",r.source_area||"",r.note_en,r.note_ja,r.observer_decision||"",...labels[r.final]].join(" ").toLowerCase().includes(term)));
       status.textContent=shown.length+" / "+rows.length+bi(" · Open a row for images and readings.","件　行を開くと画像と判読結果が表示されます。");
       add(clear(list),...shown.map(entry));
       if(!shown.length)list.append(p("No matching candidates.","該当する候補はありません。"));

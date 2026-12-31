@@ -9,6 +9,7 @@ const bi = (en, ja) => LANG === "ja" ? ja : en;
 const text = (tag, s, cls) => el(tag, { class: cls, text: s });
 const link = (href, label) => el("a", { href, text: label });
 const csv = (file) => loadCSV(root + file + ".csv");
+const october = "survey-2026-10.html";
 const november = "survey-2026-11.html";
 const december = "survey-2026-12.html";
 const url = (id) => "area.html?id=" + encodeURIComponent(id) + "#validation";
@@ -51,6 +52,13 @@ function overview(rows, scores, areas, names) {
         link(november+"#ata_20261122_S2B_86", "Ata · 11/22"),
         link(november+"#fid-405_20261122_S2B_86", "fid-405 · 11/22"),
         link(november+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"october-2026"},
+      el("h3", {}, link(october,bi("October 2026 · Tier 3 and 4","2026年10月 · Tier 3・4の調査"))),
+      text("p",bi("57 candidates from 6,581 passes. The observer identified mainland river runoff at Moutohora Island. The origin of discoloured water at the Senkaku Islands remains uncertain.",
+        "6,581通過のうち57件を判読しました。観測者はMoutohora島の濁りを本土からの河川流出によるものと判定しました。尖閣諸島の変色水は火山性不明です。"),"summary"),
+      el("div",{class:"jumps"},link(october+"#moutohora-island_20261016_S2B_129",bi("Moutohora Island · 10/16","Moutohora島 · 10/16")),
+        link(october+"#senkaku-islands_20261030_L9_116",bi("Senkaku Islands · 10/30","尖閣諸島 · 10/30")),
+        link(october+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card"},
       el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
       text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
@@ -124,6 +132,8 @@ function overview(rows, scores, areas, names) {
     ["four/passes", "Four areas · all passes", "4区域の全通過"],
     ["2026-11/candidates", "November 2026 · readings and decisions", "2026年11月の判読と裁定"],
     ["2026-11/passes", "November 2026 · all passes", "2026年11月の全通過"],
+    ["2026-10/candidates", "October 2026 · readings and decisions", "2026年10月の判読と裁定"],
+    ["2026-10/passes", "October 2026 · all passes", "2026年10月の全通過"],
     ["2026-12/candidates", "December 2026 · readings and decisions", "2026年12月の判読と裁定"],
     ["2026-12/passes", "December 2026 · all passes", "2026年12月の全通過"],
   ];
@@ -165,23 +175,27 @@ function answer(row, readings, focus) {
     results.map((x) => text("p", [x.model, x.variant === "adjusted" ? term(x.variant) : "", term(x.verdict), events(x.phenomena)].filter(Boolean).join(" · "), "notice")));
 }
 
-function area(id, rows, readings, focus, meta, survey, nov) {
+function area(id, rows, readings, focus, meta, survey, nov, oct) {
   const section = clear($("validation"));
   section.hidden = false;
   add(section, text("h2", title()));
-  for (const [s,page,isNov] of [[survey,december,false],[nov,november,true]]) {
+  for (const [s,page,month,date] of [
+    [survey,december,"december",bi("1–29 December 2026","2026年12月1～29日")],
+    [nov,november,"november",bi("November 2026","2026年11月")],
+    [oct,october,"october",bi("October 2026","2026年10月")]
+  ]) {
     if (!s) continue;
-    const date = isNov ? bi("November 2026","2026年11月") : bi("1–29 December 2026","2026年12月1～29日");
     const href = page+"?area="+encodeURIComponent(id)+"#records";
     const info = Number(s.passes) ? bi(s.passes+" passes · "+s.visible+" with visibility A/B · "+s.reviewed+" reviewed",
       s.passes+"通過 · 視認A・B "+s.visible+"件 · 判読"+s.reviewed+"件") :
       bi("No matching product in this catalogue.", "この目録に該当する製品はありません。");
-    add(section,el("div",{class:"card",id:isNov?"survey-november":"survey-december"},
+    add(section,el("div",{class:"card",id:"survey-"+month},
       el("h3",{},link(href,date+" · Tier "+s.tier)),
       text("p",info,"summary"),
       Number(s.pelorus)>0 && text("p",bi("Observer decision · Discoloured water and pumice from Pelorus Reef","観測者裁定 · ペロラス礁の噴火に伴う変色水と軽石ラフト"),"summary"),
       Number(s.haze)>0 && text("p",bi("Observer decision · Sunlit haze, excluded","観測者裁定 · 光を受けたもや。変色水から除外"),"summary"),
-      !isNov && Number(s.observer)>0 && text("p",bi("Observer decision · Discoloured water of uncertain origin","観測者裁定 · 変色水、火山性不明"),"summary"),
+      Number(s.runoff)>0 && text("p",bi("Observer decision · Turbid water from mainland river runoff","観測者裁定 · 本土からの河川流出に伴う濁り"),"summary"),
+      (Number(s.water_unknown)>0 || (month==="december" && Number(s.observer)>0)) && text("p",bi("Observer decision · Discoloured water of uncertain origin","観測者裁定 · 変色水、火山性不明"),"summary"),
       Number(s.water_candidates)>0 && text("p",bi("Tentative water observations · ","変色水候補 · ")+s.water_candidates,"summary"),
       link(href,bi("View survey record","調査記録を見る"))));
   }
@@ -230,11 +244,11 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    const survey = (await csv("2026-12/areas").catch(() => [])).find(r => r.area_id === id);
-    const nov = (await csv("2026-11/areas").catch(() => [])).find(r => r.area_id === id);
-    if (!survey && !nov && !rows.length && !Object.hasOwn(four, id)) return;
+    const [survey, nov, oct] = await Promise.all(["2026-12","2026-11","2026-10"].map(async month =>
+      (await csv(month+"/areas").catch(() => [])).find(r => r.area_id === id)));
+    if (!survey && !nov && !oct && !rows.length && !Object.hasOwn(four, id)) return;
     const [readings, focus, meta] = rows.length ? await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]) : [];
-    const draw = () => area(id, rows, readings, focus, meta, survey, nov);
+    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct);
     draw();
     onLang(draw);
     if (location.hash === "#validation") {

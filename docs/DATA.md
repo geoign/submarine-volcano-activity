@@ -528,3 +528,41 @@ Coordinates for the three line samples are their midpoints in decimal degrees.
 20日と22日に捉えたものです。20日の変色水はfid-442内、軽石ラフトは区域外に写ります。
 22日のトンガのAtaとfid-405は同じ画像です。11日のfid-192はもやとして除外しました。
 `images.csv` は画像の対応表、`fid-442.csv` は20日の海域と軽石ラフト付近の反射率の中央値です。
+
+### October 2026 · `db/validation/2026-10/`
+
+The [October survey](../survey-2026-10.html) covers the same 626 areas.
+A pass is one area, UTC day, satellite and orbit. Of 6,581 daytime passes,
+6,578 matched the ledger (within 77 seconds). Fixed thresholds flagged none
+of the three remaining Landsat passes. The 1,204 ledger-only passes
+(1,185 L0, 18 LQ and one L1) are outside the survey. Neither these totals nor
+the decisions change the automated monitor. The screening methods differ.
+`areas.csv` includes areas without products. `days.csv` covers all 31 dates.
+`visible` counts A/B passes. `pixel_m` has the same meaning as in November.
+
+`candidates.csv` covers all 57 L2/L3 passes. `reading_set` separates 36 previous
+readings (reuse) and 21 additional readings (existing). `review` and both notes
+preserve the pre-decision interpretation. Dates of decisions are in JST.
+On 16 October at Moutohora Island the observer identified mainland river runoff
+in the wider view (`final=runoff`, volcanic origin excluded). The 30 October
+Senkaku Islands observation remains discoloured water of uncertain origin
+(`final=owner`). Counts are `runoff` and `water_unknown` respectively. A blocked
+view is inconclusive. All 36 Landsat candidates had an additional review,
+including 27 initially negative. `images.csv` links 262 views to 251 JPEGs.
+Some comparison images include other dates. `ql` is the original screening view.
+
+`diagnostics.csv` keeps recorded and repeat estimates separate for the 21
+additional readings. Area is in km², heat flags in pixels. `samples.csv` gives
+median reflectance at the top of the atmosphere (TOA) or surface (SR).
+At Moutohora the 340 m squares are offshore (A) and east of the island (B).
+At Garove the east and west groups use the same mask of shortwave infrared
+flags on 6 October, also sampled on 4 October. These values are not temperatures.
+
+### 2026年10月の調査
+
+626区域の延べ6,581通過のうち、台帳と一致した6,578通過から一次候補57件を判読しました。
+残る3通過の固定閾値による検出では候補がありませんでした。台帳のみにある1,204通過は集計外です。
+10月16日のMoutohora島は広域画像から本土の河川流出による濁りと裁定し、火山性から除外しました。
+30日の尖閣諸島は変色水として記録し、火山性は不明です。判読時の所見と裁定を分けて記録しました。
+`diagnostics.csv` は台帳値と再計算値の対照表です。`samples.csv` はMoutohora島の海域と
+Garove島の陸域の反射率の中央値です。Garove島は6日の短波赤外候補と同じ場所で4日の値も示しました。
