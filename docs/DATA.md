@@ -566,3 +566,33 @@ flags on 6 October, also sampled on 4 October. These values are not temperatures
 30日の尖閣諸島は変色水として記録し、火山性は不明です。判読時の所見と裁定を分けて記録しました。
 `diagnostics.csv` は台帳値と再計算値の対照表です。`samples.csv` はMoutohora島の海域と
 Garove島の陸域の反射率の中央値です。Garove島は6日の短波赤外候補と同じ場所で4日の値も示しました。
+
+## September 2026 image review
+
+[September survey](../survey-2026-09.html) and [data](../db/validation/2026-09/).
+This supplement was frozen on 31 December 2026. It uses the same 626 areas as October.
+The live ledger and episode classes remain independent.
+
+- `passes.csv` contains 6,194 area passes, including 6,190 one-to-one ledger matches by area,
+  UTC day, satellite and time within 15 minutes. Four Landsat passes at Nishi-Torishima Knolls
+  were screened with fixed thresholds. None reached L2. The 965 ledger-only rows below L2
+  do not enter the totals. Products may be shared between areas.
+- `areas.csv` and `days.csv` count the passes, visibility A/B, levels, reviews, observer
+  decisions (zero), possible floating material and unreadable candidates. 82 areas lacked
+  a matching product and 23 had no A/B view among the matching products.
+- `candidates.csv` covers only the 51 L2 and 16 L3 passes. Codex retained the original A/B/C
+  readings for 32 earlier candidates and reviewed 35 additional ones. All 41 Landsat candidates
+  were checked again, including 30 initially negative in A. The four second opinions are labelled.
+  The outcome codes are negative, shoal, coast, mats and blocked. The last means unreadable.
+  For fid-676 the earlier review was negative. The final code mats records possible floating
+  material. The observer's note concerns shape only and is separate from a decision on origin.
+- `images.csv` links 342 views to 322 JPEG files with SHA-256 digests. Comparisons can include
+  other months' flagged passes. `diagnostics.csv` retains both original and repeated measurements
+  for the 35 added readings. Repeated flags are illustrative and can differ from the ledger.
+- `samples.csv` contains the centroids, counts and median top-of-atmosphere reflectance
+  for two groups of pixels in the fid-676 image before quality filtering. The diagnostic
+  difference NIR minus SWIR1 exceeds 0.09. `sensitivity.csv` counts pixels in a 118 by 40 pixel
+  strip at four cutoffs after requiring a zero bitwise intersection of QA_PIXEL with 62.
+  These are post-review diagnostics and do not estimate the area or composition of a raft.
+  The survey links regional eruption records and August and September Sargassum reports.
+  No local source or drift trajectory has been established.

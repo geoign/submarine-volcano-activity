@@ -9,6 +9,7 @@ const bi = (en, ja) => LANG === "ja" ? ja : en;
 const text = (tag, s, cls) => el(tag, { class: cls, text: s });
 const link = (href, label) => el("a", { href, text: label });
 const csv = (file) => loadCSV(root + file + ".csv");
+const september = "survey-2026-09.html";
 const october = "survey-2026-10.html";
 const november = "survey-2026-11.html";
 const december = "survey-2026-12.html";
@@ -59,6 +60,13 @@ function overview(rows, scores, areas, names) {
       el("div",{class:"jumps"},link(october+"#moutohora-island_20261016_S2B_129",bi("Moutohora Island · 10/16","Moutohora島 · 10/16")),
         link(october+"#senkaku-islands_20261030_L9_116",bi("Senkaku Islands · 10/30","尖閣諸島 · 10/30")),
         link(october+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"september-2026"},
+      el("h3", {}, link(september,bi("September 2026 · Tier 3 and 4","2026年9月 · Tier 3・4の調査"))),
+      text("p",bi("67 candidates from 6,194 passes. A Landsat recheck found possible floating material between Saint Lucia and Saint Vincent. Its origin is uncertain.",
+        "6,194通過のうち67件を判読しました。Landsatの再確認でセントルシア島とセントビンセント島の間に浮遊物らしい筋を認めました。起源は不明です。"),"summary"),
+      el("div",{class:"jumps"},link(september+"#fid-676_20260906_L9_001",bi("6 September · fid-676","9月6日 · fid-676")),
+        link(september+"#garove-island_20260919_S2B_16",bi("19 September · Garove","9月19日 · ガロベ島")),
+        link(september+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card"},
       el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
       text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
@@ -134,6 +142,8 @@ function overview(rows, scores, areas, names) {
     ["2026-11/passes", "November 2026 · all passes", "2026年11月の全通過"],
     ["2026-10/candidates", "October 2026 · readings and decisions", "2026年10月の判読と裁定"],
     ["2026-10/passes", "October 2026 · all passes", "2026年10月の全通過"],
+    ["2026-09/candidates", "September 2026 · readings", "2026年9月の判読"],
+    ["2026-09/passes", "September 2026 · all passes", "2026年9月の全通過"],
     ["2026-12/candidates", "December 2026 · readings and decisions", "2026年12月の判読と裁定"],
     ["2026-12/passes", "December 2026 · all passes", "2026年12月の全通過"],
   ];
@@ -175,14 +185,15 @@ function answer(row, readings, focus) {
     results.map((x) => text("p", [x.model, x.variant === "adjusted" ? term(x.variant) : "", term(x.verdict), events(x.phenomena)].filter(Boolean).join(" · "), "notice")));
 }
 
-function area(id, rows, readings, focus, meta, survey, nov, oct) {
+function area(id, rows, readings, focus, meta, survey, nov, oct, sep) {
   const section = clear($("validation"));
   section.hidden = false;
   add(section, text("h2", title()));
   for (const [s,page,month,date] of [
     [survey,december,"december",bi("1–29 December 2026","2026年12月1～29日")],
     [nov,november,"november",bi("November 2026","2026年11月")],
-    [oct,october,"october",bi("October 2026","2026年10月")]
+    [oct,october,"october",bi("October 2026","2026年10月")],
+    [sep,september,"september",bi("September 2026","2026年9月")]
   ]) {
     if (!s) continue;
     const href = page+"?area="+encodeURIComponent(id)+"#records";
@@ -194,6 +205,7 @@ function area(id, rows, readings, focus, meta, survey, nov, oct) {
       text("p",info,"summary"),
       Number(s.pelorus)>0 && text("p",bi("Observer decision · Discoloured water and pumice from Pelorus Reef","観測者裁定 · ペロラス礁の噴火に伴う変色水と軽石ラフト"),"summary"),
       Number(s.haze)>0 && text("p",bi("Observer decision · Sunlit haze, excluded","観測者裁定 · 光を受けたもや。変色水から除外"),"summary"),
+      month==="september" && Number(s.floating)>0 && link(september+"#fid-676_20260906_L9_001",bi("6 September · possible floating material","9月6日 · 浮遊物候補")),
       Number(s.runoff)>0 && text("p",bi("Observer decision · Turbid water from mainland river runoff","観測者裁定 · 本土からの河川流出に伴う濁り"),"summary"),
       (Number(s.water_unknown)>0 || (month==="december" && Number(s.observer)>0)) && text("p",bi("Observer decision · Discoloured water of uncertain origin","観測者裁定 · 変色水、火山性不明"),"summary"),
       Number(s.water_candidates)>0 && text("p",bi("Tentative water observations · ","変色水候補 · ")+s.water_candidates,"summary"),
@@ -244,11 +256,11 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    const [survey, nov, oct] = await Promise.all(["2026-12","2026-11","2026-10"].map(async month =>
+    const [survey, nov, oct, sep] = await Promise.all(["2026-12","2026-11","2026-10","2026-09"].map(async month =>
       (await csv(month+"/areas").catch(() => [])).find(r => r.area_id === id)));
-    if (!survey && !nov && !oct && !rows.length && !Object.hasOwn(four, id)) return;
+    if (!survey && !nov && !oct && !sep && !rows.length && !Object.hasOwn(four, id)) return;
     const [readings, focus, meta] = rows.length ? await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]) : [];
-    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct);
+    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep);
     draw();
     onLang(draw);
     if (location.hash === "#validation") {
