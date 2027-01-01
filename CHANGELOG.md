@@ -173,3 +173,9 @@ First publication.
 Added a separate validation dataset, linked from the map and 101 area pages. It records the
 alignment of review dates and phenomena, a focused check of water and waves, model comparisons,
 and the separate historical search at fid-649. Existing human reviews and episode classes are unchanged.
+
+## 2027-01-01
+
+- A data file that fails to load is asked for again, twice. When a file of the current record still
+  cannot be read, the map, the episode list and the area pages say so and offer a reload; the map
+  used to show the archive alone, without a word. The tables are unchanged.

@@ -5,7 +5,7 @@ import {
   classLabel, classBadge, phenomena, fmtNum, noteText, toCSV, download, showError,
 } from "./common.js?v=20";
 import { $, query, fromQuery, encoded, remember, wireFilters, classChoices, filterCount } from "./filters.js?v=20";
-import { aliases, normalized, loadAreas, loadCrosswalk, episodeArea, areaName, legacyEpisodeShown, LIVE, LEGACY } from "./data.js?v=20";
+import { aliases, normalized, loadAreas, loadCrosswalk, episodeArea, areaName, legacyEpisodeShown, LIVE, LEGACY, loadNotice } from "./data.js?v=21";
 
 renderChrome("episodes");
 
@@ -142,6 +142,8 @@ function draw() {
 async function main() {
   const [legacy, live, all, cross] = await Promise.all([loadCSV(LEGACY + "episodes.csv"), loadCSV(LIVE + "episodes.csv", { optional: true }),
     loadAreas(), loadCrosswalk()]);
+  const notice = loadNotice(all);
+  if (notice) $("active-conditions").before(notice);
   rows = [...legacy.map((e) => ({ ...e, part: "legacy" })), ...live.map((e) => ({ ...e, part: "live" }))]
     .map((e) => ({ ...e, area_id: episodeArea(e, cross.zoneArea) }))
     .filter((e) => e.part === "live" || legacyEpisodeShown(all, e));

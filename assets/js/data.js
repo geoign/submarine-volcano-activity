@@ -3,19 +3,28 @@
 // system writes after each scheduled run (db/live/). The live part is joined here, so that it can
 // change twice a week without a rebuild of the index.
 
-import { DB, LANG, loadJSON, loadCSV, t } from "./common.js?v=20";
+import { DB, LANG, el, loadJSON, loadCSV, t } from "./common.js?v=20";
 
 export const LIVE = DB + "live/";
 export const LEGACY = DB + "legacy/";
 
-/** {areas, byId, meta, liveMeta, liveZones}: every area with its episodes of both parts. */
+/** {areas, byId, meta, liveMeta, liveZones, hidden, failed}: every area with its episodes of both
+ *  parts. A page still opens when a file of the live part cannot be read, but the file is named in
+ *  `failed` and the page must say so (loadNotice): without db/live/index.json the map's list is the
+ *  archive's alone and looks as if nothing had been seen since (2027-01-01). */
 export async function loadAreas() {
+  const failed = [];
+  const orElse = (url, fallback) => loadJSON(url).catch((err) => {
+    console.error(err);
+    failed.push(url);
+    return fallback;
+  });
   const [index, meta, liveIndex, liveMeta, liveZones, hiddenRaw] = await Promise.all([
     loadJSON(DB + "index.json"), loadJSON(DB + "meta.json"),
-    loadJSON(LIVE + "index.json").catch(() => ({ zones: {} })),
-    loadJSON(LIVE + "meta.json").catch(() => null),
-    loadJSON(LIVE + "zones.json").catch(() => ({ zones: {}, excluded: {} })),
-    loadJSON(DB + "legacy_hidden.json").catch(() => ({ episodes: [], zones: {} })),
+    orElse(LIVE + "index.json", { zones: {} }),
+    orElse(LIVE + "meta.json", null),
+    orElse(LIVE + "zones.json", { zones: {}, excluded: {} }),
+    orElse(DB + "legacy_hidden.json", { episodes: [], zones: {} }),
   ]);
   // Where the current monitor's record repeats the archive's (the same satellite on the same day),
   // the archive's record is not shown (the author, 2026-12-01; tools/build_site.py). The index
@@ -51,7 +60,28 @@ export async function loadAreas() {
     if (a && a.status !== "monitored" && a.status !== "screened") { a.status = "excluded"; a.excluded = reason; }
   }
   const areas = [...byId.values()];
-  return { areas, byId, meta, liveMeta, liveZones, hidden };
+  return { areas, byId, meta, liveMeta, liveZones, hidden, failed };
+}
+
+/** Whether the episodes of the current monitor are missing from the areas. */
+export function liveMissing(all) {
+  return all.failed.includes(LIVE + "index.json");
+}
+
+/** What a page says when a part of the record could not be read, with a button to try again;
+ *  null when everything was read. `archiveOnly`: the page shows nothing but the archive. */
+export function loadNotice(all, archiveOnly = false) {
+  if (!all.failed.length) return null;
+  const until = (all.meta.legacy && all.meta.legacy.last_pass) || "";
+  const [en, ja] = archiveOnly
+    ? [`The current monitor's record could not be loaded. Only the archive, up to ${until}, is shown.`,
+      `現行の監視の記録を読み込めませんでした。表示しているのは旧版の記録 (${until} まで) だけです。`]
+    : ["Some of the data could not be loaded. This page may be incomplete.",
+      "一部のデータを読み込めませんでした。表示が不完全な場合があります。"];
+  return el("p", { class: "error", role: "alert" },
+    el("span", { dataset: { langBlock: "en" }, text: en }), el("span", { dataset: { langBlock: "ja" }, text: ja }), " ",
+    el("button", { type: "button", class: "text-btn", onclick: () => location.reload() },
+      el("span", { dataset: { langBlock: "en" }, text: "Reload" }), el("span", { dataset: { langBlock: "ja" }, text: "再読込" })));
 }
 
 /** Whether an episode of the archive is shown: not when the current record repeats all its alerts. */

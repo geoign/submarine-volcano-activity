@@ -9,7 +9,7 @@ import {
   quicklookURL, lowresURL, satName, showError,
 } from "./common.js?v=20";
 import { Timeline, ms, DAY } from "./timeline.js?v=20";
-import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY, screenedText, methodText } from "./data.js?v=20";
+import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY, screenedText, methodText, loadNotice } from "./data.js?v=21";
 
 renderChrome("map");
 
@@ -36,6 +36,8 @@ function partialDate(s, end) {
 
 async function load() {
   const all = await loadAreas();
+  const notice = loadNotice(all);
+  if (notice) $("head").before(notice);
   A = all.byId.get(id);
   if (!A) {
     // An id of the archive (a volcano or a zone) leads to the area it lies in.

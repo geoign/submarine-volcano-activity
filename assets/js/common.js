@@ -172,13 +172,26 @@ export function renderChrome(active) {
 
 const cache = new Map();
 
-export function loadJSON(url) {
-  if (!cache.has(url)) {
-    cache.set(url, fetch(url).then((r) => {
-      if (!r.ok) throw new Error(`${url}: ${r.status}`);
-      return r.json();
-    }));
+// A dropped connection or a busy server gets two more attempts, past the browser's own cache in case
+// that holds a broken copy. A file that is not there (404) is an answer and is not asked for again.
+const RETRY_AFTER = [500, 2000];
+
+async function load(url, read) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(url, i ? { cache: "reload" } : {});
+      if (!r.ok) throw Object.assign(new Error(`${url}: ${r.status}`), { status: r.status });
+      return await read(r);
+    } catch (err) {
+      const answered = err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429;
+      if (answered || i === RETRY_AFTER.length) throw err;
+      await new Promise((done) => setTimeout(done, RETRY_AFTER[i]));
+    }
   }
+}
+
+export function loadJSON(url) {
+  if (!cache.has(url)) cache.set(url, load(url, (r) => r.json()));
   return cache.get(url);
 }
 
@@ -212,12 +225,9 @@ export function parseCSV(text) {
 
 export function loadCSV(url, { optional = false } = {}) {
   if (!cache.has(url)) {
-    cache.set(url, fetch(url).then((r) => {
-      if (!r.ok) {
-        if (optional && r.status === 404) return [];
-        throw new Error(`${url}: ${r.status}`);
-      }
-      return r.text().then(parseCSV);
+    cache.set(url, load(url, (r) => r.text().then(parseCSV)).catch((err) => {
+      if (optional && err.status === 404) return [];
+      throw err;
     }));
   }
   return cache.get(url);

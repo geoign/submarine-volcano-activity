@@ -1,6 +1,6 @@
 // Independent snapshot. A missing supplement must never block the regular area page.
 import { DB, LANG, el, clear, add, onLang, renderChrome, loadCSV, loadJSON, quicklookURL, showError } from "./common.js?v=20";
-import { aliases, normalized, areaName } from "./data.js?v=20";
+import { aliases, normalized, areaName } from "./data.js?v=21";
 import { areas as four, reviewCard } from "./four.js?v=1";
 
 const root = DB + "validation/";

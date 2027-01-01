@@ -4,7 +4,9 @@ import {
   CLASSES, LANG, bi, icon, quicklookURL, t, el, clear, renderChrome, loadJSON, onLang, onTheme, cssVar, countryName, classLabel, showError,
 } from "./common.js?v=20";
 import { $, query, fromQuery, encoded, remember, wireFilters, choices, classChoices, filterCount } from "./filters.js?v=20";
-import { aliases, normalized, loadAreas, areaName, areaAlt, lastDay, screenedText } from "./data.js?v=20";
+import {
+  aliases, normalized, loadAreas, areaName, areaAlt, lastDay, screenedText, liveMissing, loadNotice,
+} from "./data.js?v=21";
 
 renderChrome("map");
 
@@ -280,7 +282,10 @@ function examples() {
 
 async function main() {
   [data,names] = await Promise.all([loadAreas(), aliases().catch(() => new Map())]);
-  last = lastDay(data.meta, data.liveMeta) || new Date().toISOString().slice(0,10);
+  // The last day of what the list holds, not of a live record that is missing from it.
+  last = lastDay(data.meta, liveMissing(data) ? null : data.liveMeta) || new Date().toISOString().slice(0,10);
+  const notice = loadNotice(data, liveMissing(data));
+  if (notice) document.querySelector(".map-layout").before(notice);
   map = L.map("map", {
     renderer:L.canvas({tolerance:4,padding:0.2}),zoomSnap:0.01,zoomDelta:0.75,maxZoom:11,
     maxBounds:[[-85,WEST],[85,WEST+360]], maxBoundsViscosity:1, zoomControl:false, scrollWheelZoom:false,

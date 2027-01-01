@@ -145,6 +145,11 @@ For the archive:
   in an area that did not exist (the volcano's id): 35 such zones and 8 episodes would have left the
   map. `tools/build_site.py` now places those by the volcano's position, and `tools/check_db.py`
   fails when a zone is placed in an unknown area or an archive episode is not counted.
+- The pages once read the live files with a silent fallback to an empty record. On 2027-01-01 a browser
+  that failed to get `db/live/index.json` showed the archive's 32 areas, the newest of 2026-10-19,
+  under a "latest observation" of the day before, and the owner looked for the fault in the monitor.
+  `assets/js/common.js` now tries a failed file again and `loadAreas` names what stayed unread in
+  `failed`; a page that uses it shows `loadNotice`. Do not add a fallback that hides a failed load.
 - A low-resolution zone is a 30 km circle, and a circle that takes in reefs or coasts far from the
   volcano raises alerts on them. The monitor judges such a zone on its polygon (`[zone_shape]` of
   its `config/wide.toml`: Titan Ridge) or on a smaller circle (`[zone_radius]`: Kavachi, 15 km from
