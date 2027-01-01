@@ -585,7 +585,8 @@ The live ledger and episode classes remain independent.
   were checked again, including 30 initially negative in A. The four second opinions are labelled.
   The outcome codes are negative, shoal, coast, mats and blocked. The last means unreadable.
   For fid-676 the earlier review was negative. The final code mats records possible floating
-  material. The observer's note concerns shape only and is separate from a decision on origin.
+  material. The observer's note retains the original comparison with a pumice raft and adds the
+  2 January 2027 assessment favouring floating Sargassum. The original readings are unchanged.
 - `images.csv` links 342 views to 322 JPEG files with SHA-256 digests. Comparisons can include
   other months' flagged passes. `diagnostics.csv` retains both original and repeated measurements
   for the 35 added readings. Repeated flags are illustrative and can differ from the ledger.
@@ -596,3 +597,40 @@ The live ledger and episode classes remain independent.
   These are post-review diagnostics and do not estimate the area or composition of a raft.
   The survey links regional eruption records and August and September Sargassum reports.
   No local source or drift trajectory has been established.
+
+## August 2026 image review
+
+[August survey](../survey-2026-08.html) and [data](../db/validation/2026-08/).
+This supplement covers 1–31 August UTC. The survey and annotations were compiled by
+2 January 2027. The live ledger and episode classes remain independent.
+
+- `passes.csv` lists 6,366 passes across 544 of 626 areas. Each pass represents one area,
+  UTC date, satellite and orbit. Scenes can overlap areas. There are 6,362 unique matches
+  to the ledger. Fixed thresholds on the four additional Landsat passes gave two L0 and
+  two L1. The 904 ledger-only rows below L2 are outside this inventory.
+- `areas.csv` and `days.csv` count passes. 506 areas had at least one A/B view,
+  38 had only poor or excluded views and 82 lacked a matching product.
+- `candidates.csv` contains the 52 L2 and 14 L3 passes across 40 areas. Codex reviewed
+  all 66 and rechecked all 28 Landsat passes, including the 12 initially negative in view A.
+  A/B/C record the successive readings. The cause fields are in Japanese. The review
+  column precedes comparison across dates. The final codes are coast, shoal, negative,
+  blocked (unreadable), mats (possible floating material) and water (colour of uncertain origin).
+  The toa_products column identifies the top-of-atmosphere inputs.
+- For fid-676 on 5 August and 6 September, the observer considers floating Sargassum more
+  likely than volcanic material. Both records retain the resemblance to a pumice raft
+  in observer_note_ja and observer_note_en. The dated assessment is a preferred explanation.
+  Composition, source and continuity remain unconfirmed. The two readings retain mats and
+  volcanic_origin remains unknown. No formal observer decisions were added.
+- `images.csv` links 280 views to 271 JPEG and three PNG files with SHA-256 digests.
+  Reference views show other months. Six observations share a figure of reconstructed
+  floating material flags. These masks can differ from the screening results.
+- For fid-676, `samples.csv` lists the pixels inside the area with top-of-atmosphere
+  NIR minus SWIR1 above 0.09 on both dates, with one row per pixel per pass. The suffixes
+  b, g, r, n, s and t indicate blue, green, red, NIR, SWIR1 and SWIR2. The prefixes toa and
+  sr identify top-of-atmosphere and surface reflectance. The quality test is
+  `(QA_PIXEL & 62) == 0`. Six of six pixels in August and ten of eleven in September pass.
+  `sensitivity.csv` reports counts at four cutoffs across the entire area after this test.
+  The September supplement used a narrower strip. These counts do not measure raft area.
+- `peaks.csv` gives two local maxima of top-of-atmosphere green minus SWIR1 in the
+  Senkaku Islands on 3 August and 30 October, about one 30 m grid cell apart.
+  Comparison dates outside August do not enter the August pass counts.

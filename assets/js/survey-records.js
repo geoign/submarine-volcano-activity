@@ -10,6 +10,8 @@ const layers = {
   compare:["Other dates","別日比較"], north:["North coast","北岸拡大"], shore:["Coastal detail","海岸の比較"],
   points:["Locations A–D","測定点A～D"], series:["10 m comparison","10 m比較"], locations:["Sample sites","測定位置"],
   heat:["Thermal infrared","熱赤外"], comparison:["Other dates","別日比較"], diagnosis:["Closer look","追加精査"],
+  reference:["Other month 1","別月の画像1"], reference2:["Other month 2","別月の画像2"],
+  masks:["Six floating material flags","浮遊物の検出6件"],
   segments:["Streaks and reflectance","筋と反射率"],
   ql:["Original detection","公開時の検出図"],
   overlap:["Scene overlap","隣接シーン"], strand:["Pumice detail","軽石ラフト拡大"]
@@ -17,7 +19,7 @@ const layers = {
 const readout = {none:["None","なし"],possible:["Possible","可能性あり"],strong:["Distinct","明瞭"],unusable:["Unreadable","判読困難"]};
 const areaURL = id => "area.html?id="+encodeURIComponent(id)+"#validation";
 export { $, a, p, links, areaURL };
-export function mountSurvey({month,labels,overview,decision,extra,initialView,legendFor}) {
+export function mountSurvey({month,labels,overview,decision,extra,initialView,legendFor,revision=""}) {
   const root=DB+"validation/"+month+"/";
   const result=k=>bi(...labels[k]);
 
@@ -30,7 +32,7 @@ export function mountSurvey({month,labels,overview,decision,extra,initialView,le
       for (const b of layerBar.children) b.setAttribute("aria-pressed",String(b.value===view));
       legend.textContent = view==="flags" ? bi("Red · water colour, yellow · floating material, cyan · boundary. These are screening flags.",
         "赤は変色水候補、黄は浮遊物候補、水色線は監視区域です。いずれも一次検出の位置です。") :
-        legendFor(view) || bi("Open image at full size.","画像を選ぶと原寸で開きます。");
+        legendFor(view,r.photos.get(view)) || bi("Open image at full size.","画像を選ぶと原寸で開きます。");
     }
     for (const [view] of r.photos) layerBar.append(el("button",{type:"button",value:view,onclick:()=>show(view)},bi(...layers[view])));
     show(initialView(r));
@@ -44,7 +46,7 @@ export function mountSurvey({month,labels,overview,decision,extra,initialView,le
         extra(r,root),
         el("div",{class:"notice"},"Tier "+r.tier+" · "+r.sat+" · "+r.pixel_m+" m · "+r.level+" · "+bi("Visibility ","視認区分 ")+r.visibility),
         el("details",{},el("summary",{},bi("Codex readings and source products","Codexの各回の判読と衛星製品ID")),
-          readings,r.products.split("|").map(k=>el("div",{class:"notice"},k))),
+          readings,[r.products,r.toa_products].filter(Boolean).join("|").split("|").map(k=>el("div",{class:"notice"},k))),
         links(a(areaURL(r.area_id),bi("Area record","区域ページ")),a("#"+r.pass_id,bi("Permalink","この観測へのリンク")),
           a("?area="+encodeURIComponent(r.area_id)+"#records",bi("All dates here","この区域の全候補")))));
   }
@@ -106,7 +108,7 @@ export function mountSurvey({month,labels,overview,decision,extra,initialView,le
       const term=q.value.trim().toLowerCase();
       const shown=rows.filter(r=>(!selected||selected.area_id===r.area_id)&&(!kind.value||kind.value===r.final)&&
         (!sat.value||(sat.value==="neg"?r.sat[0]==="L"&&r.A_match==="none":r.sat[0]===sat.value))&&
-        (!level.value||r.level===level.value)&&(!term||[r.pass_id,r.products,r.time,r.name,r.ledger_id||"",r.source_area||"",r.note_en,r.note_ja,r.observer_decision||"",r.observer_note_en||"",r.observer_note_ja||"",...labels[r.final]].join(" ").toLowerCase().includes(term)));
+        (!level.value||r.level===level.value)&&(!term||[r.pass_id,r.products,r.toa_products||"",r.time,r.name,r.ledger_id||"",r.source_area||"",r.note_en,r.note_ja,r.observer_decision||"",r.observer_note_en||"",r.observer_note_ja||"",...labels[r.final]].join(" ").toLowerCase().includes(term)));
       status.textContent=shown.length+" / "+rows.length+bi(" · Open a row for images and readings.","件　行を開くと画像と判読結果が表示されます。");
       add(clear(list),...shown.map(entry));
       if(!shown.length)list.append(p("No matching candidates.","該当する候補はありません。"));
@@ -135,7 +137,7 @@ export function mountSurvey({month,labels,overview,decision,extra,initialView,le
   }
   async function start(){
     renderChrome("validation");
-    const [rows,areas,images]=await Promise.all(["candidates","areas","images"].map(name=>loadCSV(root+name+".csv")));
+    const [rows,areas,images]=await Promise.all(["candidates","areas","images"].map(name=>loadCSV(root+name+".csv"+(name==="candidates"?revision:""))));
     const photos=new Map(rows.map(r=>[r.pass_id,new Map()]));
     for (const f of images) photos.get(f.pass_id).set(f.view,f.url);
     draw(rows,areas,photos);
