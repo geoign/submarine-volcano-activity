@@ -36,7 +36,7 @@ function overview(rows,root) {
         "A faint green band extends about 1 km north-northwest from the rocks. Shallow water and turbidity from the surf explain it.",
         "岩礁から北北西へ約1 kmの淡い緑の帯が延びています。岩礁の浅い水と砕波の濁りが流されたものとみられます。",
         a("#"+ono,bi("Compare three dates","3日分を比較")))),
-    links(a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
+    links(a("survey-2026-04.html",bi("← April survey","← 4月の調査")),a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
       a("#files",bi("Download data","CSVの取得")),a("survey-2026-06.html",bi("June survey →","6月の調査 →"))),
     el("details",{class:"method"},el("summary",{},bi("Coverage and methods","調査範囲と判読方法")),
       p("Of 626 areas, 528 had an A/B view, 16 had only poor or excluded views and 82 had no matching product. A single scene may cover several areas. Each pass is counted once per area.",

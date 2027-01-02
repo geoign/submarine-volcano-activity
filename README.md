@@ -31,6 +31,7 @@ the help of AI (Claude, by Anthropic), and most records have not been checked by
 | [`db/validation/2026-07/`](db/validation/2026-07/) | [Tier 3 and 4 survey, July 2026](https://geoign.github.io/submarine-volcano-activity/survey-2026-07.html) · 6,108 passes, 60 candidates and 32 Landsat rechecks |
 | [`db/validation/2026-06/`](db/validation/2026-06/) | [Tier 3 and 4 survey, June 2026](https://geoign.github.io/submarine-volcano-activity/survey-2026-06.html) · 6,038 passes, 40 candidates and 21 Landsat rechecks |
 | [`db/validation/2026-05/`](db/validation/2026-05/) | [Tier 3 and 4 survey, May 2026](https://geoign.github.io/submarine-volcano-activity/survey-2026-05.html) · 6,282 passes, 71 candidates and 33 Landsat rechecks |
+| [`db/validation/2026-04/`](db/validation/2026-04/) | [Tier 3 and 4 survey, April 2026](https://geoign.github.io/submarine-volcano-activity/survey-2026-04.html) · 5,782 passes, 52 candidates and 28 Landsat rechecks |
 | `index.html`, `area.html`, `episodes.html`, `about.html`, `assets/` | The site that shows it (static, no build step). `volcano.html?id=<volcano_id>` leads to the area of an archive's volcano |
 | `curation/` | Hand-made inputs of the build: class overrides, volcano summaries, translations of the review notes, Japanese names, figure captions, names of the areas, crosswalk overrides |
 | `docs/` | Methods (English and Japanese) and the data dictionary |

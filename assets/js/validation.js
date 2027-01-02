@@ -12,6 +12,7 @@ const csv = (file) => loadCSV(root + file + ".csv");
 const july = "survey-2026-07.html";
 const june = "survey-2026-06.html";
 const may = "survey-2026-05.html";
+const april = "survey-2026-04.html";
 const august = "survey-2026-08.html";
 const september = "survey-2026-09.html";
 const october = "survey-2026-10.html";
@@ -99,6 +100,13 @@ function overview(rows, scores, areas, names) {
       el("div",{class:"jumps"},link(may+"#fid-568_20260525_S2B_59",bi("25 May · Bismarck Sea","5月25日 · ビスマルク海")),
         link(may+"#moutohora-island_20260524_S2C_129",bi("24 May · Moutohora Island","5月24日 · モウトホラ島")),
         link(may+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"april-2026"},
+      el("h3", {}, link(april,bi("April 2026 · Tier 3 and 4","2026年4月 · Tier 3・4の調査"))),
+      text("p",bi("52 candidates from 5,782 passes, without clear evidence of volcanic discoloration or pumice. Turbid water covered the Bay of Plenty and the Hauraki Gulf after Cyclone Vaianu.",
+        "5,782通過のうち52件を判読しました。火山性の変色水や軽石と判断できる証拠は得られませんでした。サイクロン・ヴァイアヌの通過後、プレンティ湾とハウラキ湾では濁った水が広がっていました。"),"summary"),
+      el("div",{class:"jumps"},link(april+"#rungapapa-knoll_20260414_S2C_129",bi("14 April · Bay of Plenty","4月14日 · プレンティ湾")),
+        link(april+"#new-hebrides-arc-16-99s_20260407_L8_081",bi("7 April · off Tongariki, Vanuatu","4月7日 · バヌアツのトンガリキ島沖")),
+        link(april+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card"},
       el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
       text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
@@ -184,6 +192,8 @@ function overview(rows, scores, areas, names) {
     ["2026-06/passes", "June 2026 · all passes", "2026年6月の全通過"],
     ["2026-05/candidates", "May 2026 · readings and decisions", "2026年5月の判読と裁定"],
     ["2026-05/passes", "May 2026 · all passes", "2026年5月の全通過"],
+    ["2026-04/candidates", "April 2026 · readings", "2026年4月の判読"],
+    ["2026-04/passes", "April 2026 · all passes", "2026年4月の全通過"],
     ["2026-12/candidates", "December 2026 · readings and decisions", "2026年12月の判読と裁定"],
     ["2026-12/passes", "December 2026 · all passes", "2026年12月の全通過"],
   ];
@@ -233,7 +243,7 @@ const shallows = {
   },
   "ata-caldera":{december:["Observer decision · Coastal shallows, 1 and 21 December","観測者裁定 · 沿岸の浅瀬（12月1・21日）"]}
 };
-function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData) {
+function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData, apr) {
   const section = clear($("validation"));
   section.hidden = false;
   add(section, text("h2", title()));
@@ -245,7 +255,8 @@ function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, 
     [aug,august,"august",bi("August 2026","2026年8月")],
     [jul,july,"july",bi("July 2026","2026年7月")],
     [jun,june,"june",bi("June 2026","2026年6月")],
-    [mayData,may,"may",bi("May 2026","2026年5月")]
+    [mayData,may,"may",bi("May 2026","2026年5月")],
+    [apr,april,"april",bi("April 2026","2026年4月")]
   ]) {
     if (!s) continue;
     const href = page+"?area="+encodeURIComponent(id)+"#records";
@@ -311,11 +322,11 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    const [survey, nov, oct, sep, aug, jul, jun, mayData] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08","2026-07","2026-06","2026-05"].map(async month =>
+    const [survey, nov, oct, sep, aug, jul, jun, mayData, apr] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08","2026-07","2026-06","2026-05","2026-04"].map(async month =>
       (await csv(month+"/areas").catch(() => [])).find(r => r.area_id === id)));
-    if (!survey && !nov && !oct && !sep && !aug && !jul && !jun && !mayData && !rows.length && !Object.hasOwn(four, id)) return;
+    if (!survey && !nov && !oct && !sep && !aug && !jul && !jun && !mayData && !apr && !rows.length && !Object.hasOwn(four, id)) return;
     const [readings, focus, meta] = rows.length ? await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]) : [];
-    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData);
+    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData, apr);
     draw();
     onLang(draw);
     if (location.hash === "#validation") {

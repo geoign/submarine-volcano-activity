@@ -741,3 +741,31 @@ This supplement covers 1–31 May UTC. The survey and annotations were compiled 
   and `eruption_group` are those of the June survey. `review` and both notes keep the
   interpretation before the decision. `areas.csv` and `days.csv` count the pass under `observer`
   and `pumice`.
+
+## April 2026 image review
+
+[April survey](../survey-2026-04.html) and [data](../db/validation/2026-04/).
+This supplement covers 1–30 April UTC. The survey and annotations were compiled by
+2 January 2027. The live ledger and episode classes remain independent.
+
+- `passes.csv` lists 5,782 passes across 543 of 626 areas. Each pass represents one area,
+  UTC date, satellite and orbit. Scenes can overlap areas. There are 5,779 unique matches
+  to the ledger. Fixed thresholds on the other 3 passes gave three L0.
+  The 631 ledger-only rows, all L0 or LQ, are outside this inventory.
+- `areas.csv` and `days.csv` count passes. 532 areas had at least one A/B view,
+  11 had only poor or excluded views and 83 lacked a matching product.
+- `candidates.csv` contains the 35 L2 and 17 L3 passes across 41 areas. Claude reviewed
+  all 52. The 28 Landsat passes include 17 that were negative in view A. A/B/C record the
+  successive readings of separate readers, whose cause fields are in Japanese. The review
+  column is their result before the comparison across dates. The final code follows that
+  comparison: coast, shoal, negative or blocked (unreadable).
+  In the review column, water means discoloured water of unknown origin. The reason `sc` marks
+  the water colour of the whole area, and `+` joins two reasons.
+  The toa_products column identifies the top-of-atmosphere inputs. pixel_m is the pixel size of the review images.
+- `images.csv` links 222 views to 217 JPEG and 3 PNG files with SHA-256 digests.
+  Comparison figures include passes that are not candidates. One figure serves the three candidates of
+  the Bay of Plenty. `compare_ids` lists the passes in each.
+- The four passes read as `coast` after Cyclone Vaianu (12 April, local time) are Rungapapa Knoll on
+  14 April, Moutohora Island on 16 and 19 April and Little Barrier Island on 12 April. Wider frames
+  show the same water from the mainland coast to the areas, and its decline by 22 to 29 April.
+  A weak plume from a vent inside it could not be separated.
