@@ -1,8 +1,10 @@
 // The relief behind the maps: the IGR Map, made from the GEBCO 2026 Grid, as raster tiles in one
 // PMTiles archive (zoom 0 to 8, whole world). The tile host answers only the origins on its CORS
 // list: the published site and http://localhost:8000 (a preview on another port has no relief).
+// The query is part of the key of the host's cache, which keeps an answer for a year: under the bare
+// address it still holds one for the published site from before the site was on the list.
 
-const ARCHIVE = "https://tiles.ikgm.net/gebco-2026-composite/r2/basemap.pmtiles";
+const ARCHIVE = "https://tiles.ikgm.net/gebco-2026-composite/r2/basemap.pmtiles?for=submvolc";
 const MAX_ZOOM = 8;
 
 export const BASE_CREDIT = 'Basemap: <a href="https://zenodo.org/records/21502174">IGR Map</a> (Ikegami 2026), from '

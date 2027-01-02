@@ -30,7 +30,9 @@ The relief behind the maps (`assets/js/basemap.js`) is read from one PMTiles arc
 tile host, `https://tiles.ikgm.net/gebco-2026-composite/r2/basemap.pmtiles` (whole world, zoom 0 to 8;
 `r1` has zoom 7 to 9 in the north-west Pacific only). The CORS list of that bucket names the origins
 that may read it: the published site and `http://localhost:8000`. Preview the site on that address,
-or the maps have no relief; a new address of the site has to be added to the list first.
+or the maps have no relief; a new address of the site has to be added to the list first. Do not ask
+for the archive with an `Origin` that is not on the list yet, not even to test it: the refusal is
+cached for a year. That happened on 2027-01-02 and is why the address in `basemap.js` has a query.
 
 ## Updating the database
 
