@@ -37,7 +37,7 @@ function overview(rows,root) {
         "White points spread over about 2 km of sea east of the island. They had nearly vanished on 20 July and are consistent with whitecaps in a current.",
         "島の東の海面に、白い点が約2 kmの範囲に散らばっています。7月20日にはほとんど見えず、潮の流れで立った白波とみられます。",
         a("#"+hsiao,bi("Compare 18 and 20 July","7月18日と20日を比較")))),
-    links(a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
+    links(a("survey-2026-06.html",bi("← June survey","← 6月の調査")),a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
       a("#files",bi("Download data","CSVの取得")),a("survey-2026-08.html",bi("August survey →","8月の調査 →"))),
     el("details",{class:"method"},el("summary",{},bi("Coverage and methods","調査範囲と判読方法")),
       p("Of 626 areas, 507 had an A/B view, 31 had only poor or excluded views and 88 had no matching product. A single scene may cover several areas. Each pass is counted once per area.",

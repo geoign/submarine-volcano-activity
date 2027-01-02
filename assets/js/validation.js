@@ -10,6 +10,7 @@ const text = (tag, s, cls) => el(tag, { class: cls, text: s });
 const link = (href, label) => el("a", { href, text: label });
 const csv = (file) => loadCSV(root + file + ".csv");
 const july = "survey-2026-07.html";
+const june = "survey-2026-06.html";
 const august = "survey-2026-08.html";
 const september = "survey-2026-09.html";
 const october = "survey-2026-10.html";
@@ -83,6 +84,13 @@ function overview(rows, scores, areas, names) {
       el("div",{class:"jumps"},link(july+"#senkaku-islands_20260720_S2B_3",bi("20 July · Senkaku Islands","7月20日 · 尖閣諸島")),
         link(july+"#ata-caldera_20260714_L9_112",bi("14 July · Ata Caldera","7月14日 · 阿多カルデラ")),
         link(july+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"june-2026"},
+      el("h3", {}, link(june,bi("June 2026 · Tier 3 and 4","2026年6月 · Tier 3・4の調査"))),
+      text("p",bi("40 candidates from 6,038 passes. Pale brown rafts in the Bismarck Sea on 4 and 9 June are probably pumice from the Titan Ridge eruption.",
+        "6,038通過のうち40件を判読しました。ビスマルク海の6月4日と9日の画像に写った淡褐色の漂流物は、タイタン海嶺の噴火で出た軽石とみられます。"),"summary"),
+      el("div",{class:"jumps"},link(june+"#fid-568_20260604_S2B_59",bi("4 June · Bismarck Sea","6月4日 · ビスマルク海")),
+        link(june+"#moutohora-island_20260603_S2C_129",bi("3 June · Moutohora Island","6月3日 · モウトホラ島")),
+        link(june+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card"},
       el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
       text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
@@ -164,6 +172,8 @@ function overview(rows, scores, areas, names) {
     ["2026-08/passes", "August 2026 · all passes", "2026年8月の全通過"],
     ["2026-07/candidates", "July 2026 · readings", "2026年7月の判読"],
     ["2026-07/passes", "July 2026 · all passes", "2026年7月の全通過"],
+    ["2026-06/candidates", "June 2026 · readings", "2026年6月の判読"],
+    ["2026-06/passes", "June 2026 · all passes", "2026年6月の全通過"],
     ["2026-12/candidates", "December 2026 · readings and decisions", "2026年12月の判読と裁定"],
     ["2026-12/passes", "December 2026 · all passes", "2026年12月の全通過"],
   ];
@@ -213,7 +223,7 @@ const shallows = {
   },
   "ata-caldera":{december:["Observer decision · Coastal shallows, 1 and 21 December","観測者裁定 · 沿岸の浅瀬（12月1・21日）"]}
 };
-function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul) {
+function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun) {
   const section = clear($("validation"));
   section.hidden = false;
   add(section, text("h2", title()));
@@ -223,7 +233,8 @@ function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul) 
     [oct,october,"october",bi("October 2026","2026年10月")],
     [sep,september,"september",bi("September 2026","2026年9月")],
     [aug,august,"august",bi("August 2026","2026年8月")],
-    [jul,july,"july",bi("July 2026","2026年7月")]
+    [jul,july,"july",bi("July 2026","2026年7月")],
+    [jun,june,"june",bi("June 2026","2026年6月")]
   ]) {
     if (!s) continue;
     const href = page+"?area="+encodeURIComponent(id)+"#records";
@@ -288,11 +299,11 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    const [survey, nov, oct, sep, aug, jul] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08","2026-07"].map(async month =>
+    const [survey, nov, oct, sep, aug, jul, jun] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08","2026-07","2026-06"].map(async month =>
       (await csv(month+"/areas").catch(() => [])).find(r => r.area_id === id)));
-    if (!survey && !nov && !oct && !sep && !aug && !jul && !rows.length && !Object.hasOwn(four, id)) return;
+    if (!survey && !nov && !oct && !sep && !aug && !jul && !jun && !rows.length && !Object.hasOwn(four, id)) return;
     const [readings, focus, meta] = rows.length ? await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]) : [];
-    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul);
+    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun);
     draw();
     onLang(draw);
     if (location.hash === "#validation") {

@@ -672,3 +672,34 @@ This supplement covers 1–31 July UTC. The survey and annotations were compiled
   Authority of Japan. The observer then attributed the August and October patches to shallows as well.
 - The Ata Caldera figure draws the 20 m and 50 m contours of a depth model made from soundings
   of 1896 ([doi:10.5281/zenodo.25373218](https://doi.org/10.5281/zenodo.25373218)).
+
+## June 2026 image review
+
+[June survey](../survey-2026-06.html) and [data](../db/validation/2026-06/).
+This supplement covers 1–30 June UTC. The survey and annotations were compiled by
+2 January 2027. The live ledger and episode classes remain independent.
+
+- `passes.csv` lists 6,038 passes across 529 of 626 areas. Each pass represents one area,
+  UTC date, satellite and orbit. Scenes can overlap areas. There are 6,023 unique matches
+  to the ledger. Fixed thresholds on the other 15 passes gave four L0 and eleven LQ.
+  The 629 ledger-only rows, all L0 or LQ, are outside this inventory.
+- `exclusion` is `product` for eleven passes of the Sentinel-2B scenes T54SUA and T54SUB of
+  12 June, 01:28 UTC. Their metadata give 73% and 86% degraded data, and most bands are empty.
+  Before this exclusion the thresholds gave one L2, six L1 and four LQ. The L2 was an artefact.
+- `areas.csv` and `days.csv` count passes. 484 areas had at least one A/B view,
+  45 had only poor or excluded views and 97 lacked a matching product.
+- `candidates.csv` contains the 28 L2 and 12 L3 passes across 33 areas. Claude reviewed
+  all 40. The 21 Landsat passes include 10 that were negative in view A. A/B/C record the
+  successive readings of separate readers, whose cause fields are in Japanese. The review
+  column is their result before the comparison across dates. The final code follows that
+  comparison: coast, shoal, negative, mats (possible floating material) or blocked (unreadable).
+  The reason `sc` marks the water colour of the whole area. The toa_products column
+  identifies the top-of-atmosphere inputs. pixel_m is the pixel size of the review images.
+- `images.csv` links 169 views to 164 JPEG and 3 PNG files with SHA-256 digests.
+  Comparison figures include dates outside June, which do not enter the June pass counts.
+- The two `mats` passes of fid-568 (4 and 9 June) show pale rafts, 84 km from the erupting
+  Titan Ridge. On 4 June the largest patch exceeds the surrounding sea by 0.06 to 0.08 in
+  top-of-atmosphere reflectance from green to 865 nm, by 0.04 at 1.6 µm and by 0.02 at 2.2 µm.
+  This is flat where floating algae would rise, and fits pumice. Between the Landsat 8 and
+  Sentinel-2B passes, 20 minutes apart, the rafts moved about 360 m to the northwest.
+  `volcanic_origin` stays unknown until the observer decides.
