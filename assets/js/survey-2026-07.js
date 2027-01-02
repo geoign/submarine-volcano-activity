@@ -56,15 +56,15 @@ function overview(rows,root) {
 
 function extra(r,root){
   if(sen.includes(r.pass_id))return el("div",{},
-    p("The brightest pixels on 15 July, 20 July, 3 August and 30 October all lie within about 30 m of each other. The October record keeps the observer's decision of water colour of unknown origin.",
-      "7月15日、7月20日、8月3日、10月30日の最も明るい画素は、互いに約30 m以内にあります。10月の記録には、観測者による「変色水、火山性不明」の判定を残しています。"),
+    p("The brightest pixels on 15 July, 20 July, 3 August and 30 October all lie within about 30 m of each other. On 2 January 2027 the observer attributed the August and October patches to shallows as well.",
+      "7月15日、7月20日、8月3日、10月30日の最も明るい画素は、互いに約30 m以内にあります。観測者は2027年1月2日に、8月と10月の斑点も岩礁の浅瀬と判定しました。"),
     links(a("https://maps.gsi.go.jp/#16/25.735589/123.506274/",bi("GSI map · Tobise","地理院地図 · 飛瀬")),
       a("survey-2026-08.html#senkaku-islands_20260803_L8_116",bi("3 August","8月3日")),
       a("survey-2026-10.html#senkaku-islands_20261030_L9_116",bi("30 October","10月30日")),
       a(root+"peaks.csv",bi("Peak locations","極大位置"))));
   if(ata.includes(r.pass_id))return el("div",{},
-    p("The December survey listed the same green water on 1 and 21 December as water colour of uncertain origin. The depths come from a chart surveyed in 1896.",
-      "12月の調査では、12月1日と21日に写った同じ緑の海面を「成因不明の水色変化」としました。水深は1896年に測量された海図の値です。"),
+    p("On 2 January 2027 the observer attributed the same green water on 1 and 21 December to the coastal shallows. The depths come from a chart surveyed in 1896.",
+      "観測者は2027年1月2日に、12月1日と21日に写った同じ緑の海面も沿岸の浅瀬によるものと判定しました。水深は1896年に測量された海図の値です。"),
     links(a("https://doi.org/10.5281/zenodo.25373218",bi("1896 soundings","1896年の水深データ")),
       a("survey-2026-10.html#ata-caldera_20261002_L9_112",bi("2 October","10月2日")),
       a("survey-2026-12.html#ata-caldera_20261221_S2B_60",bi("21 December","12月21日"))));

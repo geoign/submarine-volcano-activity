@@ -7,6 +7,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1] / "db" / "validation" / "2026-08"
 FID = "fid-676_20260805_L9_001"
+SENKAKU = "senkaku-islands_20260803_L8_116"
 SEPT = "fid-676_20260906_L9_001"
 
 
@@ -48,7 +49,7 @@ def test_coverage_and_provenance():
             assert all(levels[k] == int(row[k]) for k in ("L0", "LQ", "L1", "L2", "L3"))
             assert int(row["visible"]) == sum(r["visibility"] in {"A", "B"} for r in sub)
             assert int(row["reviewed"]) == levels["L2"] + levels["L3"]
-            assert int(row["observer"]) == 0
+            assert int(row["observer"]) == sum(r["pass_id"] == SENKAKU for r in sub)
             assert int(row["floating"]) == sum(r["final"] == "mats" for r in sub)
             assert int(row["unreadable"]) == sum(r["final"] == "blocked" for r in sub)
 
@@ -60,14 +61,14 @@ def test_review_scope():
     assert len(flagged) == len(candidates) == 66
     assert len({x["area_id"] for x in candidates}) == 40
     assert Counter(x["reason"] for x in candidates) == dict(dw=59, fl=6, ap=1)
-    assert Counter(x["final"] for x in candidates) == dict(negative=20, shoal=10, coast=27, mats=1, blocked=7, water=1)
+    assert Counter(x["final"] for x in candidates) == dict(negative=20, shoal=11, coast=27, mats=1, blocked=7)
     for x in candidates:
         ref = flagged[x["pass_id"]]
         assert all(ref[k] == x[k] for k in ref.keys() & x.keys())
         assert x["note_en"] and x["note_ja"] and x["toa_products"]
         assert all(x[k + "_match"] in {"none", "possible", "strong", "unusable"} for k in "ABC")
-        assert not x["observer_jst"] and not x["observer_decision"]
-        assert bool(x["observer_note_ja"]) == bool(x["observer_note_en"]) == (x["pass_id"] == FID)
+        assert bool(x["observer_jst"]) == bool(x["observer_decision"]) == (x["pass_id"] == SENKAKU)
+        assert bool(x["observer_note_ja"]) == bool(x["observer_note_en"]) == (x["pass_id"] in {FID, SENKAKU})
     landsat = [r for r in candidates if r["sat"].startswith("L")]
     negative = [r for r in landsat if r["A_match"] == "none"]
     assert len(landsat) == 28 and len(negative) == 12
@@ -75,7 +76,14 @@ def test_review_scope():
     assert all(r["final"] == "negative" for r in negative)
     assert Counter(r["pixel_m"] for r in candidates) == {"20": 31, "30": 28, "40": 7}
     changed = {r["pass_id"]: (r["review"], r["final"]) for r in candidates if r["review"] != r["final"]}
-    assert changed == {"senkaku-islands_20260803_L8_116": ("shoal", "water"), "hsiaolanyu_20260802_L9_117": ("water", "coast")}
+    assert changed == {"hsiaolanyu_20260802_L9_117": ("water", "coast")}
+
+
+def test_senkaku_decision():
+    r = next(x for x in rows("candidates") if x["pass_id"] == SENKAKU)
+    assert r["observer_jst"] == "2027-01-02" and not r["volcanic_origin"]
+    assert r["final"] == r["observer_decision"] == "shoal"
+    assert "Tobise" in r["observer_note_en"] and "飛瀬" in r["observer_note_ja"]
 
 
 def test_observer_note_and_reflectance():
@@ -96,7 +104,7 @@ def test_observer_note_and_reflectance():
     for key, counts in ((FID, [9, 6, 2, 0]), (SEPT, [10, 10, 8, 7])):
         assert sum(int(x["kept"]) for x in samples if x["pass_id"] == key) == counts[1]
         assert [int(x["inside_after_qa"]) for x in rows("sensitivity") if x["pass_id"] == key] == counts
-    assert {x["pass_id"] for x in rows("peaks")} == {"senkaku-islands_20260803_L8_116", "senkaku-islands_20261030_L9_116"}
+    assert {x["pass_id"] for x in rows("peaks")} == {SENKAKU, "senkaku-islands_20261030_L9_116"}
 
 
 def test_image_associations():

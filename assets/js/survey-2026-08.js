@@ -1,8 +1,8 @@
 import { bi, el, clear, add } from "./common.js?v=20";
-import { $, a, p, links, mountSurvey } from "./survey-records.js?v=4";
+import { $, a, p, links, mountSurvey } from "./survey-records.js?v=5";
 
 const labels = {
-  mats:["Possible floating material","浮遊物候補"], water:["Water colour of uncertain origin","成因不明の水色変化"],
+  mats:["Possible floating material","浮遊物候補"],
   coast:["Coastal water","沿岸の海色"], shoal:["Shallows or surf","浅瀬・砕波等"],
   negative:["No clear anomaly","明瞭な異常なし"], blocked:["Unreadable","判読困難"]
 };
@@ -32,9 +32,9 @@ function overview(rows,root) {
         "セントルシア島とセントビンセント島の間に、軽石ラフトに似た筋が写っています。観測者はホンダワラ類の可能性が高いとみています。",
         a("#"+fid,bi("Compare August and September","8月と9月を比較"))),
       card("3 August · Senkaku Islands","8月3日 · 尖閣諸島",
-        "A pale patch recurs in nearly the same place on 30 October. Shallows or surf could explain it. Its origin remains uncertain.",
-        "淡い水色の斑点が10月30日にもほぼ同じ位置に写っています。浅瀬や砕波が考えられますが、成因は不明です。",
-        a("#"+sen,bi("Compare the two dates","2日分の位置を比較"))),
+        "The pale patch coincides with Tobise, a charted rock 2 m high. It is in the same place in July and October. The observer attributes it to shallows.",
+        "淡い水色の斑点は、地図にある標高2 mの岩礁、飛瀬と重なります。7月と10月にも同じ位置に写っており、観測者は浅瀬と判定しました。",
+        a("#"+sen,bi("View the patch","画像と裁定"))),
       card("28 Landsat rechecks","Landsat全28件を再確認",
         "All 12 initial negatives remained negative. At Hsiaolanyu, the view before correction revealed green water beside the island.",
         "初回陰性の12件は再確認でも明瞭な異常がありませんでした。小蘭嶼では補正前の画像で島の近くに緑色の海面が見えました。",
@@ -48,14 +48,18 @@ function overview(rows,root) {
         "台帳と一致した6,362通過に加え、Landsatの4通過を固定閾値で判定しました。L0とL1が各2件でした。台帳のみにある904件はすべてL2未満で、集計から除きました。"),
       p("Codex reviewed 52 L2 and 14 L3 passes across 40 areas. The initial flags were water colour (59), floating material (6) and an atmospheric signal (1). The six floating material flags yielded no convincing streak. The fid-676 streaks came from a water colour candidate.",
         "Codexが判読したのは40区域のL2の52件とL3の14件です。内訳は海色59件、浮遊物6件、大気1件でした。浮遊物の6件には明瞭な集積帯が見つかりませんでした。fid-676の筋は海色の候補を調べたときに見つかりました。"),
-      p("The final readings were coastal water (27), shallows or surf (10), no clear anomaly (20), unreadable (7), possible floating material (1) and water colour of uncertain origin (1).",
-        "判読結果は沿岸の海色27件、浅瀬・砕波など10件、明瞭な異常なし20件、判読困難7件、浮遊物候補1件、成因不明の水色変化1件でした。")));
+      p("The final readings were coastal water (27), shallows or surf (11), no clear anomaly (20), unreadable (7) and possible floating material (1).",
+        "判読結果は沿岸の海色27件、浅瀬・砕波など11件、明瞭な異常なし20件、判読困難7件、浮遊物候補1件でした。")));
   add(clear($("files")),el("h2",{},bi("Download data","データの取得")),
     el("div",{class:"download"},files.map(([key,en,ja])=>a(root+key+".csv",bi(en,ja)+" · CSV"))),
     p("Modified Landsat data courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2026). Images via Google Earth Engine.",
       "Landsatは米国地質調査所提供。Contains modified Copernicus Sentinel data (2026). Google Earth Engine経由。","notice"));
 }
 
+function decision(r){
+  return el("div",{class:"decision"},el("strong",{},bi("Observer decision · ","観測者裁定 · ")+bi(...labels[r.final])),
+    p(r.observer_note_en,r.observer_note_ja),el("small",{},r.observer_jst+" JST"));
+}
 function extra(r,root){
   if(r.pass_id===fid)return el("div",{},
     el("div",{class:"decision"},el("strong",{},bi("Observer assessment","観測者の見解")),p(r.observer_note_en,r.observer_note_ja)),
@@ -66,7 +70,7 @@ function extra(r,root){
     links(a(sept,bi("6 September · fid-676","9月6日の同区域")),
       a("https://news.caricoos.org/2026/09/02/outlook-of-sargassum-blooms-august-31-2026/",bi("USF · August report","南フロリダ大学の8月報")),
       a(root+"samples.csv",bi("Pixel reflectance","画素の反射率"))));
-  if(r.pass_id===sen)return links(a("#senkaku-islands_20260824_S2C_3",bi("24 August · cloud cover","8月24日の雲")),
+  if(r.pass_id===sen)return links(a("survey-2026-07.html#senkaku-islands_20260720_S2B_3",bi("Four dates compared","4日分の比較")),a("#senkaku-islands_20260824_S2C_3",bi("24 August · cloud cover","8月24日の雲")),
     a("survey-2026-10.html#senkaku-islands_20261030_L9_116",bi("30 October · same location","10月30日の同地点")),a(root+"peaks.csv",bi("Peak locations","極大位置")));
   if(r.pass_id===hsiao)return p("Strong stripes obscure the corrected image. The two reference images show the coast on 1 and 21 October.",
     "補正後の画像には強い縞があり、当初は判読できませんでした。別月の画像1・2は順に10月1日と21日の海岸です。");
@@ -83,5 +87,5 @@ function legendFor(k,url){
   }
   return "";
 }
-mountSurvey({month:"2026-08",labels,overview,extra,legendFor,initialView:r=>
+mountSurvey({month:"2026-08",revision:"?v=2",labels,overview,decision,extra,legendFor,initialView:r=>
   [fid,sen].includes(r.pass_id)?"comparison":r.pass_id===hsiao?"D":"A"});

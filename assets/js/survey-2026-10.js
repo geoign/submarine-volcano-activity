@@ -1,8 +1,8 @@
 import { bi, el, clear, add } from "./common.js?v=20";
-import { $, a, p, links, mountSurvey } from "./survey-records.js?v=2";
+import { $, a, p, links, mountSurvey } from "./survey-records.js?v=5";
 
 const labels = {
-  runoff:["River runoff","河川流出による濁り"], owner:["Discoloured water · origin uncertain","変色水・火山性不明"],
+  runoff:["River runoff","河川流出による濁り"],
   coast:["Pale coastal water","沿岸の淡色域"], shoal:["Shallows or surf","浅瀬・砕波等"],
   negative:["No clear anomaly","明瞭な異常なし"], blocked:["Unreadable","判読困難"]
 };
@@ -30,8 +30,8 @@ function overview(rows,root) {
       card("16 October · Moutohora Island","10月16日 · Moutohora島","The 36 km view shows the mainland coast south of the island. Compare the coastal water with the curved edge east of the island.",
         "幅36 kmの広域図で、南の本土沿岸から島の東端を回る水塊の縁をたどれます。",
         [a("#"+island,bi("View the coast","広域図と裁定"))]),
-      card("30 October · Senkaku Islands","10月30日 · 尖閣諸島","A small blue patch lies east of the large western island. The observer recorded discoloured water. Its volcanic origin remains uncertain.",
-        "西側の大きな島の東に小さな水色の斑があります。変色水として記録し、火山性は不明としました。",
+      card("30 October · Senkaku Islands","10月30日 · 尖閣諸島","The small blue patch east of the large western island coincides with Tobise, a charted rock 2 m high. The observer attributes it to shallows.",
+        "西側の大きな島の東にある小さな水色の斑は、地図にある標高2 mの岩礁、飛瀬と重なります。観測者は浅瀬と判定しました。",
         [a("#"+senkaku,bi("View the patch","画像と裁定"))]),
       card("36 Landsat rechecks","Landsat全36件を再確認","Rechecks included 27 initial negatives. Across both satellite systems, four of the 57 candidates remained unreadable.",
         "初回陰性27件を含めて再確認しました。両衛星を合わせた一次候補57件のうち、4件は判読困難です。",
@@ -55,11 +55,12 @@ function decision(r){
   return el("div",{class:"decision"},el("strong",{},bi("Observer decision","観測者裁定")),
     r.final==="runoff" ? p("The wider image shows turbid water from mainland river runoff. The observer excluded a volcanic origin.",
       "広域画像から、本土からの河川流出に伴う濁りと判定しました。火山性の変色水から除外します。") :
-    p("The observer recorded discoloured water. A volcanic origin remains uncertain.",
-      "変色水として記録しました。火山性は不明です。"),
+    p(r.observer_note_en,r.observer_note_ja),
     el("small",{},r.observer_jst+" JST"));
 }
 function extra(r,root){
+  if(r.pass_id===senkaku)return links(a("survey-2026-07.html#senkaku-islands_20260720_S2B_3",bi("Four dates compared","4日分の比較")),
+    a("https://maps.gsi.go.jp/#16/25.735589/123.506274/",bi("GSI map · Tobise","地理院地図 · 飛瀬")));
   if(r.pass_id===island)return el("div",{},
     p("Median green reflectance before correction rises from 0.0618 offshore to 0.0749 east of the island. Each sample covers 340 × 340 m.",
       "補正前の緑の反射率の中央値は沖合で0.0618、島の東で0.0749です。各地点で340 m四方を比較しました。"),
@@ -76,5 +77,5 @@ function legendFor(k){
   if(k==="ql")return bi("Original screening image from the monitoring ledger.","一次検出時の公開台帳の画像です。");
   return "";
 }
-mountSurvey({month:"2026-10",labels,overview,decision,extra,legendFor,
+mountSurvey({month:"2026-10",revision:"?v=2",labels,overview,decision,extra,legendFor,
   initialView:r=>r.pass_id===island?"wide":r.pass_id===senkaku?"D":"A"});

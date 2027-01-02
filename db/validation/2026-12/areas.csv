@@ -3,7 +3,7 @@ area_id,tier,name,name_ja,passes,visible,L0,LQ,L1,L2,L3,reviewed,observer,water_
 antipodes-island,4,Antipodes Island,Antipodes Island,14,8,5,1,6,0,2,2,0,0
 anyongbok-seamount,4,Anyongbok Seamount,Anyongbok Seamount,18,8,9,1,8,0,0,0,0,0
 ata,3,Ata,Ata,8,8,0,0,8,0,0,0,0,0
-ata-caldera,3,Ata Caldera,阿多カルデラ,11,3,8,0,0,0,3,3,0,2
+ata-caldera,3,Ata Caldera,阿多カルデラ,11,3,8,0,0,0,3,3,2,0
 avos-rocks,3,Avos' Rocks,Avos' Rocks,8,2,0,6,2,0,0,0,0,0
 avyssos,3,Avyssos,Avyssos,21,14,7,0,14,0,0,0,0,0
 balintang,4,Balintang,Balintang,10,5,5,0,4,1,0,1,1,0

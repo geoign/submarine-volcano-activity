@@ -463,11 +463,14 @@ These results do not change automated monitoring, live episodes or archive revie
   Each reading records `match` (none, possible, strong or unusable), visibility and
   suggested cause. Letters here identify readings, independently of screening visibility.
   `review` synthesises the evidence before any observer decision. The bilingual notes
-  summarise the image evidence. `final` is owner for the two dated observer decisions,
+  summarise the image evidence. `final` is owner for the two observations the observer recorded as discoloured water,
   water for possible discoloured water, coast for pale coastal water, shoal for shallows
   or surf, negative for no clear anomaly, and blocked for inadequate visibility.
-  Only an explicit decision changes hold to owner. Both carry `observer_jst` and
+  Only an explicit decision changes hold to owner. Decisions carry `observer_jst` and
   `observer_decision`. Water colour alone does not establish volcanic origin.
+  On 2 January 2027 the observer attributed the green water of Ata Caldera on 1 and
+  21 December to coastal shallows (`final=coast`). `review` keeps water, and
+  `observer_note_en` and `observer_note_ja` give the reason.
 * `images.csv` maps each pass and view to an image URL, byte count and SHA-256.
   A/B/C correspond to the readings. D compares surface and top-of-atmosphere reflectance.
   Other views include close-ups, detection masks and comparisons with other flagged dates.
@@ -488,6 +491,8 @@ days は日別の集計です。固定閾値を使い、候補面積は検出画
 L0は視認不足、LQは品質除外、L1は候補なし、L2・L3は判読対象です。
 candidates の A・B は通常図と別階調の判読、C は追加精査です。review は裁定前の総合所見、
 final は裁定を反映した結果です。裁定はその観測だけに適用し、判読不能と陰性を分けました。
+2027年1月2日の裁定で、阿多カルデラの12月1日と21日を沿岸の浅瀬（coast）に改めました。
+理由は observer_note_ja にあります。
 images は画像と観測の対応表、ata-north は阿多カルデラ北側の測定値です。
 30・31日と目録作成後の追加製品は含みません。通常監視の事例集計とは独立した記録です。
 
@@ -544,9 +549,12 @@ the decisions change the automated monitor. The screening methods differ.
 readings (reuse) and 21 additional readings (existing). `review` and both notes
 preserve the pre-decision interpretation. Dates of decisions are in JST.
 On 16 October at Moutohora Island the observer identified mainland river runoff
-in the wider view (`final=runoff`, volcanic origin excluded). The 30 October
-Senkaku Islands observation remains discoloured water of uncertain origin
-(`final=owner`). Counts are `runoff` and `water_unknown` respectively. A blocked
+in the wider view (`final=runoff`, volcanic origin excluded). On
+2 January 2027 the observer attributed the patch in the Senkaku Islands on 30 October
+to shallows at the charted rock Tobise (`final=shoal`). This replaced the decision of
+30 December 2026, discoloured water of uncertain origin. `observer_note_en` and
+`observer_note_ja` record the change. `runoff` and `water_unknown` count the first
+case and observations of uncertain origin, now none. A blocked
 view is inconclusive. All 36 Landsat candidates had an additional review,
 including 27 initially negative. `images.csv` links 262 views to 251 JPEGs.
 Some comparison images include other dates. `ql` is the original screening view.
@@ -563,7 +571,8 @@ flags on 6 October, also sampled on 4 October. These values are not temperatures
 626区域の延べ6,581通過のうち、台帳と一致した6,578通過から一次候補57件を判読しました。
 残る3通過の固定閾値による検出では候補がありませんでした。台帳のみにある1,204通過は集計外です。
 10月16日のMoutohora島は広域画像から本土の河川流出による濁りと裁定し、火山性から除外しました。
-30日の尖閣諸島は変色水として記録し、火山性は不明です。判読時の所見と裁定を分けて記録しました。
+30日の尖閣諸島は、2027年1月2日の裁定で岩礁の飛瀬の浅瀬（shoal）に改めました。
+それまでの裁定は変色水、火山性不明でした。判読時の所見と裁定を分けて記録しました。
 `diagnostics.csv` は台帳値と再計算値の対照表です。`samples.csv` はMoutohora島の海域と
 Garove島の陸域の反射率の中央値です。Garove島は6日の短波赤外候補と同じ場所で4日の値も示しました。
 
@@ -614,13 +623,13 @@ This supplement covers 1–31 August UTC. The survey and annotations were compil
   all 66 and rechecked all 28 Landsat passes, including the 12 initially negative in view A.
   A/B/C record the successive readings. The cause fields are in Japanese. The review
   column precedes comparison across dates. The final codes are coast, shoal, negative,
-  blocked (unreadable), mats (possible floating material) and water (colour of uncertain origin).
+  blocked (unreadable) and mats (possible floating material).
   The toa_products column identifies the top-of-atmosphere inputs.
 - For fid-676 on 5 August and 6 September, the observer considers floating Sargassum more
   likely than volcanic material. Both records retain the resemblance to a pumice raft
   in observer_note_ja and observer_note_en. The dated assessment is a preferred explanation.
   Composition, source and continuity remain unconfirmed. The two readings retain mats and
-  volcanic_origin remains unknown. No formal observer decisions were added.
+  volcanic_origin remains unknown. No formal observer decision was added for them.
 - `images.csv` links 280 views to 271 JPEG and three PNG files with SHA-256 digests.
   Reference views show other months. Six observations share a figure of reconstructed
   floating material flags. These masks can differ from the screening results.
@@ -634,6 +643,8 @@ This supplement covers 1–31 August UTC. The survey and annotations were compil
 - `peaks.csv` gives two local maxima of top-of-atmosphere green minus SWIR1 in the
   Senkaku Islands on 3 August and 30 October, about one 30 m grid cell apart.
   Comparison dates outside August do not enter the August pass counts.
+  On 2 January 2027 the observer attributed the patch of 3 August to shallows at the charted
+  rock Tobise, the only observer decision of this survey. observer_note_en gives the reason.
 
 ## July 2026 image review
 
@@ -658,6 +669,6 @@ This supplement covers 1–31 July UTC. The survey and annotations were compiled
 - `peaks.csv` gives the local maximum of top-of-atmosphere green minus SWIR1 near Tobise in the
   Senkaku Islands on 15 and 20 July, 3 August and 30 October. The four positions lie within
   30 m of each other. Tobise is a rock 2 m high on the map of the Geospatial Information
-  Authority of Japan. The August and October records are unchanged.
+  Authority of Japan. The observer then attributed the August and October patches to shallows as well.
 - The Ata Caldera figure draws the 20 m and 50 m contours of a depth model made from soundings
   of 1896 ([doi:10.5281/zenodo.25373218](https://doi.org/10.5281/zenodo.25373218)).

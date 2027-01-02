@@ -49,7 +49,7 @@ def test_coverage_and_provenance():
             assert all(levels[k] == int(row[k]) for k in ("L0", "LQ", "L1", "L2", "L3"))
             assert int(row["visible"]) == sum(r["visibility"] in {"A", "B"} for r in sub)
             assert int(row["reviewed"]) == levels["L2"] + levels["L3"]
-            assert int(row["observer"]) == int(row["water_unknown"]) + int(row["runoff"])
+            assert int(row["observer"]) == sum(r["pass_id"] in {ISLAND, SENKAKU} for r in sub)
             assert int(row["water_unknown"]) == sum(r["final"] == "owner" for r in sub)
             assert int(row["runoff"]) == sum(r["final"] == "runoff" for r in sub)
 
@@ -64,7 +64,7 @@ def test_review_scope():
         ref = flagged[x["pass_id"]]
         assert all(ref[k] == x[k] for k in ref.keys() & x.keys())
         assert x["note_en"] and x["note_ja"] and x["A_match"] and x["B_match"]
-        assert bool(x["observer_jst"]) == bool(x["observer_decision"]) == (x["final"] in {"owner", "runoff"})
+        assert bool(x["observer_jst"]) == bool(x["observer_decision"]) == (x["pass_id"] in {ISLAND, SENKAKU})
         if not x["observer_jst"]:
             assert x["review"] == x["final"] and not x["volcanic_origin"]
     landsat = [r for r in candidates if r["sat"].startswith("L")]
@@ -80,9 +80,11 @@ def test_observer_decisions():
     assert island["review"] == "water" and island["final"] == "runoff"
     assert island["observer_jst"] == "2026-12-31"
     assert island["observer_decision"] == "mainland_river_runoff" and island["volcanic_origin"] == "excluded"
-    assert senkaku["review"] == "hold" and senkaku["final"] == "owner"
-    assert senkaku["observer_jst"] == "2026-12-30"
-    assert senkaku["observer_decision"] == "discoloured_water" and senkaku["volcanic_origin"] == "unknown"
+    assert senkaku["review"] == "hold" and senkaku["final"] == "shoal"
+    assert senkaku["observer_jst"] == "2027-01-02"
+    assert senkaku["observer_decision"] == "shoal" and not senkaku["volcanic_origin"]
+    assert "30 December 2026" in senkaku["observer_note_en"] and "2026年12月30日" in senkaku["observer_note_ja"]
+    assert all(bool(r["observer_note_en"]) == bool(r["observer_note_ja"]) == (r["pass_id"] == SENKAKU) for r in rows("candidates"))
 
 
 def test_measurements():

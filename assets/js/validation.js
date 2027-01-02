@@ -41,11 +41,11 @@ function overview(rows, scores, areas, names) {
   add(clear($("history")), text("h2", bi("Historical reviews", "遡及調査")),
     el("div", {class:"card", id:"december-2026"},
       el("h3", {}, link(december,bi("1–29 December 2026 · Tier 3 and 4", "2026年12月1～29日 · Tier 3・4の調査"))),
-      text("p", bi("75 candidates from 5,303 passes. The observer recorded discoloured water on two dates, both of uncertain origin. Four other readings remain tentative.",
-        "5,303通過のうち75件を判読しました。観測者は2件を変色水と裁定し、火山性は不明としました。ほか4件を変色水候補として記録しています。"),"summary"),
+      text("p", bi("75 candidates from 5,303 passes. The observer recorded discoloured water on two dates, both of uncertain origin, and attributed green water in Ata Caldera on two dates to coastal shallows. Two other readings remain tentative.",
+        "5,303通過のうち75件を判読しました。観測者は2件を変色水と裁定し、火山性は不明としました。阿多カルデラの2件は沿岸の浅瀬と裁定しました。ほか2件を変色水候補として記録しています。"),"summary"),
       el("div",{class:"jumps"},link(december+"#isla-darwin_20261229_S2B_40","Isla Darwin · 12/29"),
         link(december+"#balintang_20261217_S2B_3","Balintang · 12/17"),
-        link(december+"?result=water#records",bi("Four tentative observations","変色水候補4件")),
+        link(december+"?result=water#records",bi("Two tentative observations","変色水候補2件")),
         link(december+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card", id:"november-2026"},
       el("h3", {}, link(november,bi("November 2026 · Tier 3 and 4","2026年11月 · Tier 3・4の調査"))),
@@ -57,8 +57,8 @@ function overview(rows, scores, areas, names) {
         link(november+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card", id:"october-2026"},
       el("h3", {}, link(october,bi("October 2026 · Tier 3 and 4","2026年10月 · Tier 3・4の調査"))),
-      text("p",bi("57 candidates from 6,581 passes. The observer identified mainland river runoff at Moutohora Island. The origin of discoloured water at the Senkaku Islands remains uncertain.",
-        "6,581通過のうち57件を判読しました。観測者はMoutohora島の濁りを本土からの河川流出によるものと判定しました。尖閣諸島の変色水は火山性不明です。"),"summary"),
+      text("p",bi("57 candidates from 6,581 passes. The observer identified mainland river runoff at Moutohora Island. The pale patch in the Senkaku Islands is attributed to shallows at the charted rock Tobise.",
+        "6,581通過のうち57件を判読しました。観測者はMoutohora島の濁りを本土からの河川流出によるものと判定しました。尖閣諸島の淡い水色の斑点は岩礁の飛瀬の浅瀬と判定しました。"),"summary"),
       el("div",{class:"jumps"},link(october+"#moutohora-island_20261016_S2B_129",bi("Moutohora Island · 10/16","Moutohora島 · 10/16")),
         link(october+"#senkaku-islands_20261030_L9_116",bi("Senkaku Islands · 10/30","尖閣諸島 · 10/30")),
         link(october+"#files",bi("Coverage and tables","観測範囲とCSV")))),
@@ -71,8 +71,8 @@ function overview(rows, scores, areas, names) {
         link(september+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card", id:"august-2026"},
       el("h3", {}, link(august,bi("August 2026 · Tier 3 and 4","2026年8月 · Tier 3・4の調査"))),
-      text("p",bi("66 candidates from 6,366 passes. The observer favours floating Sargassum at fid-676. A pale patch in the Senkaku Islands recurs in October.",
-        "6,366通過のうち66件を判読しました。fid-676の浮遊物はホンダワラ類の可能性が高いとみられます。尖閣諸島の淡い水色の斑点は10月にも写っています。"),"summary"),
+      text("p",bi("66 candidates from 6,366 passes. The observer favours floating Sargassum at fid-676. The pale patch in the Senkaku Islands coincides with the charted rock Tobise.",
+        "6,366通過のうち66件を判読しました。fid-676の浮遊物はホンダワラ類の可能性が高いとみられます。尖閣諸島の淡い水色の斑点は岩礁の飛瀬の浅瀬と判定されました。"),"summary"),
       el("div",{class:"jumps"},link(august+"#fid-676_20260805_L9_001",bi("5 August · fid-676","8月5日 · fid-676")),
         link(august+"#senkaku-islands_20260803_L8_116",bi("3 August · Senkaku Islands","8月3日 · 尖閣諸島")),
         link(august+"#files",bi("Coverage and tables","観測範囲とCSV")))),
@@ -205,6 +205,14 @@ function answer(row, readings, focus) {
     results.map((x) => text("p", [x.model, x.variant === "adjusted" ? term(x.variant) : "", term(x.verdict), events(x.phenomena)].filter(Boolean).join(" · "), "notice")));
 }
 
+// observations the observer attributed to shallows on 2 January 2027
+const shallows = {
+  "senkaku-islands":{
+    october:["Observer decision · Shallows at Tobise, 30 October","観測者裁定 · 飛瀬の浅瀬（10月30日）"],
+    august:["Observer decision · Shallows at Tobise, 3 August","観測者裁定 · 飛瀬の浅瀬（8月3日）"]
+  },
+  "ata-caldera":{december:["Observer decision · Coastal shallows, 1 and 21 December","観測者裁定 · 沿岸の浅瀬（12月1・21日）"]}
+};
 function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul) {
   const section = clear($("validation"));
   section.hidden = false;
@@ -229,9 +237,9 @@ function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul) 
       Number(s.haze)>0 && text("p",bi("Observer decision · Sunlit haze, excluded","観測者裁定 · 光を受けたもや。変色水から除外"),"summary"),
       month==="september" && Number(s.floating)>0 && link(september+"#fid-676_20260906_L9_001",bi("6 September · likely Sargassum","9月6日 · 浮遊物候補（ホンダワラ類が有力）")),
       month==="august" && Number(s.floating)>0 && link(august+"#fid-676_20260805_L9_001",bi("5 August · likely Sargassum","8月5日 · 浮遊物候補（ホンダワラ類が有力）")),
-      month==="august" && id==="senkaku-islands" && link(august+"#senkaku-islands_20260803_L8_116",bi("3 August · water colour of uncertain origin","8月3日 · 成因不明の水色変化")),
+      shallows[id]?.[month] && text("p",bi(...shallows[id][month]),"summary"),
       Number(s.runoff)>0 && text("p",bi("Observer decision · Turbid water from mainland river runoff","観測者裁定 · 本土からの河川流出に伴う濁り"),"summary"),
-      (Number(s.water_unknown)>0 || (month==="december" && Number(s.observer)>0)) && text("p",bi("Observer decision · Discoloured water of uncertain origin","観測者裁定 · 変色水、火山性不明"),"summary"),
+      (Number(s.water_unknown)>0 || (month==="december" && Number(s.observer)>0 && !shallows[id])) && text("p",bi("Observer decision · Discoloured water of uncertain origin","観測者裁定 · 変色水、火山性不明"),"summary"),
       Number(s.water_candidates)>0 && text("p",bi("Tentative water observations · ","変色水候補 · ")+s.water_candidates,"summary"),
       link(href,bi("View survey record","調査記録を見る"))));
   }

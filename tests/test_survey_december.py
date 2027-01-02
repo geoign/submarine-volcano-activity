@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 BASE = Path(__file__).resolve().parents[1] / "db" / "validation" / "2026-12"
+ATA = {"ata-caldera_20261201_S2B_60", "ata-caldera_20261221_S2B_60"}
 
 
 def rows(name):
@@ -36,7 +37,7 @@ def test_coverage():
             assert int(x["visible"]) == sum(t["visibility"] in {"A", "B"} for t in sub)
             assert int(x["passes"]) == len(sub)
             assert int(x["reviewed"]) == levels["L2"] + levels["L3"]
-            assert int(x["observer"]) == sum(t["final"] == "owner" for t in sub)
+            assert int(x["observer"]) == sum(t["final"] == "owner" or t["pass_id"] in ATA for t in sub)
             assert int(x["water_candidates"]) == sum(t["final"] == "water" for t in sub)
 
 
@@ -46,15 +47,20 @@ def test_readings():
     assert len(review) == len(flagged) == 75
     assert len({x["area_id"] for x in review}) == 35
     assert set(flagged) == {x["pass_id"] for x in review}
-    assert Counter(x["final"] for x in review) == dict(owner=2, water=4, shoal=40, coast=5, negative=21, blocked=3)
+    assert Counter(x["final"] for x in review) == dict(owner=2, water=2, shoal=40, coast=7, negative=21, blocked=3)
     observer = {"isla-darwin_20261229_S2B_40", "balintang_20261217_S2B_3"}
     for x in review:
         p = flagged[x["pass_id"]]
         assert all(x[k] == p[k] for k in p.keys() & x.keys())
-        assert bool(x["observer_jst"]) == (x["pass_id"] in observer) == (x["final"] == "owner")
+        assert bool(x["observer_jst"]) == (x["pass_id"] in observer | ATA)
+        assert (x["pass_id"] in observer) == (x["final"] == "owner")
+        assert bool(x["observer_note_en"]) == bool(x["observer_note_ja"]) == (x["pass_id"] in ATA)
         if x["pass_id"] in observer:
             assert x["observer_jst"] == "2026-12-30" and x["review"] == "hold"
             assert x["observer_decision"] == "discoloured_water" and x["volcanic_origin"] == "unknown"
+        elif x["pass_id"] in ATA:
+            assert x["observer_jst"] == "2027-01-02" and x["review"] == "water"
+            assert x["final"] == x["observer_decision"] == "coast" and not x["volcanic_origin"]
         else:
             assert x["review"] == x["final"] and not x["observer_decision"]
         assert x["note_en"] and x["note_ja"] and x["A_match"] and x["B_match"]
@@ -63,7 +69,6 @@ def test_readings():
     assert sum(x["A_match"] == "none" for x in landsat) == 18
     assert sum(bool(x["C_match"]) for x in review) == 53
     assert {x["pass_id"] for x in review if x["final"] == "water"} == {
-        "ata-caldera_20261201_S2B_60", "ata-caldera_20261221_S2B_60",
         "isla-darwin_20261209_S2B_40", "isla-darwin_20261219_S2B_40"}
 
 

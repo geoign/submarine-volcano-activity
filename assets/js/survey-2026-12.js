@@ -1,5 +1,5 @@
 import { bi, el, clear, add } from "./common.js?v=20";
-import { $, a, p, links, areaURL, mountSurvey } from "./survey-records.js?v=1";
+import { $, a, p, links, areaURL, mountSurvey } from "./survey-records.js?v=5";
 
 const labels = {
   owner:["Observer · discoloured water","裁定済みの変色水"], water:["Possible discoloured water","変色水候補"],
@@ -28,11 +28,12 @@ function overview(rows,root) {
     p("Screening flagged 75 of 5,303 passes in 35 areas. The observer recorded discoloured water twice. Its origin remains uncertain in both observations.",
       "5,303通過のうち35区域の75件が一次候補でした。観測者は2件を変色水と判定しました。いずれも火山性は不明です。","lead"),
     el("div",{class:"survey-grid"},
-      card("2 observer decisions","観測者の裁定　2件","Each applies only to the specified image.","裁定は指定された撮影日の画像に限ります。",
-        [dated("isla-darwin_20261229_S2B_40"),dated("balintang_20261217_S2B_3")]),
-      card("4 tentative observations","変色水候補　4件","Isla Darwin on 9 and 19 Dec, Ata Caldera on 1 and 21 Dec. Cause unknown.",
-        "Isla Darwinの9・19日と阿多カルデラの1・21日。起源は未確定です。",
-        [a("?result=water#records",bi("Compare candidates","候補を見る")),a("#ata-caldera_20261201_S2B_60",bi("Ata comparison","阿多の比較図"))]),
+      card("4 observer decisions","観測者の裁定　4件","Discoloured water at Isla Darwin and Balintang, coastal shallows at Ata Caldera on two dates. Each applies only to the specified image.",
+        "Isla DarwinとBalintangは変色水、阿多カルデラの2日分は沿岸の浅瀬です。裁定は指定された撮影日の画像に限ります。",
+        [dated("isla-darwin_20261229_S2B_40"),dated("balintang_20261217_S2B_3"),dated("ata-caldera_20261221_S2B_60"),dated("ata-caldera_20261201_S2B_60")]),
+      card("2 tentative observations","変色水候補　2件","Isla Darwin on 9 and 19 Dec. Cause unknown.",
+        "Isla Darwinの9・19日。起源は未確定です。",
+        [a("?result=water#records",bi("Compare candidates","候補を見る"))]),
       card("18 negative readings rechecked","Landsatの初回陰性　18件","All 24 Landsat candidates received three readings. Three Sentinel-2 passes were unreadable.",
         "Landsat候補24件を各3回判読しました。判読困難はSentinel-2の3件です。",
         [a("?sat=neg#records",bi("Rechecks","陰性再確認")),a("?result=blocked#records",bi("Unreadable","判読困難"))])),
@@ -51,14 +52,16 @@ function overview(rows,root) {
 }
 
 mountSurvey({
-  month:"2026-12",labels,overview,
+  month:"2026-12",revision:"?v=2",labels,overview,
   initialView:r=>["points","detail","A"].find(k=>r.photos.has(k)),
   legendFor:view=>view==="points" ? bi("1 Dec above, 21 Dec below. The outline marks the northern boundary. C and D are inside, A and B outside.","上段が1日、下段が21日。水色線が北縁です。C・Dは区域内、A・Bは区域外です。"): "",
   decision:r=>el("div",{class:"decision"},
-        el("strong",{},bi("Observer decision · Discoloured water","観測者裁定 · 変色水として記録")),
-        p("Volcanic origin unknown. The initial assessment was unresolved.","火山性は不明。裁定前は要確認でした。"),
+        ...(r.final==="owner" ? [el("strong",{},bi("Observer decision · Discoloured water","観測者裁定 · 変色水として記録")),
+        p("Volcanic origin unknown. The initial assessment was unresolved.","火山性は不明。裁定前は要確認でした。")] :
+        [el("strong",{},bi("Observer decision · Coastal shallows","観測者裁定 · 沿岸の浅瀬")),p(r.observer_note_en,r.observer_note_ja)]),
         el("small",{},r.observer_jst+" JST")),
   extra:(r,root)=>[r.final==="water" && p("Cause unknown. No observer decision recorded.","起源不明。観測者による裁定はありません。","notice"),
       r.photos.has("points") && el("div",{},p("The wide views on 1 December missed this feature. In 400 m squares inside the boundary, 86 of 100 pixels at C and none at D triggered the water flag. Cloud shadow may increase the contrast.",
-        "1日の広域図で見落とした色差です。区域内の400 m四方の各100画素のうち、Cでは86画素、Dでは0画素が反応しました。雲影が色差を強めた可能性があります。"),a(root+"ata-north.csv",bi("Measurements","測定値")))]
+        "1日の広域図で見落とした色差です。区域内の400 m四方の各100画素のうち、Cでは86画素、Dでは0画素が反応しました。雲影が色差を強めた可能性があります。"),links(a(root+"ata-north.csv",bi("Measurements","測定値")),
+          a("survey-2026-07.html#ata-caldera_20260714_L9_112",bi("Four dates compared","4日分の比較"))))]
 });
