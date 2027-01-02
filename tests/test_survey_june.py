@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1] / "db" / "validation" / "2026-06"
+RAFTS = {"fid-568_20260604_S2B_59", "fid-568_20260609_S2C_59"}
 
 
 def rows(name):
@@ -46,7 +47,7 @@ def test_coverage_and_provenance():
             assert all(levels[k] == int(row[k]) for k in ("L0", "LQ", "L1", "L2", "L3"))
             assert int(row["visible"]) == sum(r["visibility"] in {"A", "B"} for r in sub)
             assert int(row["reviewed"]) == levels["L2"] + levels["L3"]
-            assert int(row["observer"]) == 0
+            assert int(row["observer"]) == int(row["pumice"]) == sum(r["final"] == "owner" for r in sub)
             assert int(row["floating"]) == sum(r["final"] == "mats" for r in sub)
             assert int(row["unreadable"]) == sum(r["final"] == "blocked" for r in sub)
 
@@ -58,15 +59,17 @@ def test_review_scope():
     assert len(flagged) == len(candidates) == 40
     assert len({x["area_id"] for x in candidates}) == 33
     assert Counter(x["reason"] for x in candidates) == {"dw": 31, "fl": 6, "dw+th": 1, "sc": 2}
-    assert Counter(x["final"] for x in candidates) == dict(negative=21, shoal=4, coast=10, blocked=3, mats=2)
+    assert Counter(x["final"] for x in candidates) == dict(negative=21, shoal=4, coast=10, blocked=3, owner=2)
     for x in candidates:
         ref = flagged[x["pass_id"]]
         assert all(ref[k] == x[k] for k in ref.keys() & x.keys())
         assert x["note_en"] and x["note_ja"] and x["toa_products"]
         assert all(x[k + "_match"] in {"none", "possible", "strong", "unusable"} for k in "ABC")
         assert all((x[k + "_match"] == "unusable") == (x[k + "_visibility"] == "blocked") for k in "ABC")
-        assert not x["observer_jst"] and not x["observer_decision"]
-        assert x["volcanic_origin"] == ("unknown" if x["final"] in {"water", "mats"} else "")
+        decided = x["pass_id"] in RAFTS
+        for k in ("observer_jst", "observer_decision", "observer_note_en", "observer_note_ja",
+                  "volcanic_origin", "source_area", "eruption_group"):
+            assert bool(x[k]) == decided
     landsat = [r for r in candidates if r["sat"].startswith("L")]
     negative = [r for r in landsat if r["A_match"] == "none"]
     assert len(landsat) == 21 and len(negative) == 10
@@ -74,7 +77,7 @@ def test_review_scope():
     assert Counter(r["final"] for r in negative) == dict(negative=10)
     assert Counter(r["pixel_m"] for r in candidates) == {"20.0": 14, "30.0": 21, "40.0": 5}
     changed = {r["pass_id"]: (r["review"], r["final"]) for r in candidates if r["review"] != r["final"]}
-    assert changed == {"liancourt-rocks-takeshima-dokdo_20260627_L8_113": ("coast", "negative"), "fid-676_20260610_L8_001": ("mats", "negative"), "moutohora-island_20260603_S2C_129": ("water", "coast"), "moutohora-island_20260603_L9_072": ("water", "coast")}
+    assert changed == {"liancourt-rocks-takeshima-dokdo_20260627_L8_113": ("coast", "negative"), "fid-676_20260610_L8_001": ("mats", "negative"), "moutohora-island_20260603_S2C_129": ("water", "coast"), "moutohora-island_20260603_L9_072": ("water", "coast"), **{k: ("mats", "owner") for k in RAFTS}}
 
 
 def test_defective_product():
@@ -86,11 +89,15 @@ def test_defective_product():
         assert r["products"].endswith(("_T54SUA", "_T54SUB")) and not r["dw_km2"]
 
 
-def test_rafts():
-    mats = {r["pass_id"]: r for r in rows("candidates") if r["final"] == "mats"}
-    assert set(mats) == {"fid-568_20260604_S2B_59", "fid-568_20260609_S2C_59"}
+def test_observer_decision():
+    rafts = {r["pass_id"]: r for r in rows("candidates") if r["final"] == "owner"}
+    assert set(rafts) == RAFTS
+    for r in rafts.values():
+        assert r["observer_jst"] == "2027-01-02" and r["observer_decision"] == "pumice"
+        assert r["volcanic_origin"] == "known_eruption" and r["source_area"] == "titan-ridge"
+        assert r["eruption_group"] == "titan-ridge-202605"
     figure = [r for r in rows("images") if r["view"] == "wide"]
-    assert {r["pass_id"] for r in figure} == set(mats) and len({r["url"] for r in figure}) == 1
+    assert {r["pass_id"] for r in figure} == RAFTS and len({r["url"] for r in figure}) == 1
 
 
 def test_image_associations():

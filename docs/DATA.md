@@ -692,14 +692,19 @@ This supplement covers 1–30 June UTC. The survey and annotations were compiled
   all 40. The 21 Landsat passes include 10 that were negative in view A. A/B/C record the
   successive readings of separate readers, whose cause fields are in Japanese. The review
   column is their result before the comparison across dates. The final code follows that
-  comparison: coast, shoal, negative, mats (possible floating material) or blocked (unreadable).
+  comparison: coast, shoal, negative or blocked (unreadable). `owner` marks the two passes that
+  the observer decided. In the review column, mats means possible floating material.
   The reason `sc` marks the water colour of the whole area. The toa_products column
   identifies the top-of-atmosphere inputs. pixel_m is the pixel size of the review images.
 - `images.csv` links 169 views to 164 JPEG and 3 PNG files with SHA-256 digests.
   Comparison figures include dates outside June, which do not enter the June pass counts.
-- The two `mats` passes of fid-568 (4 and 9 June) show pale rafts, 84 km from the erupting
-  Titan Ridge. On 4 June the largest patch exceeds the surrounding sea by 0.06 to 0.08 in
-  top-of-atmosphere reflectance from green to 865 nm, by 0.04 at 1.6 µm and by 0.02 at 2.2 µm.
-  This is flat where floating algae would rise, and fits pumice. Between the Landsat 8 and
-  Sentinel-2B passes, 20 minutes apart, the rafts moved about 360 m to the northwest.
-  `volcanic_origin` stays unknown until the observer decides.
+- The passes of fid-568 on 4 and 9 June show pale rafts, 84 km from the erupting Titan Ridge. On 4
+  June the largest patch exceeds the surrounding sea by 0.06 to 0.08 in top-of-atmosphere
+  reflectance from green to 865 nm, by 0.04 at 1.6 µm and by 0.02 at 2.2 µm. This is flat where
+  floating algae would rise, and fits pumice. Between the Landsat 8 and Sentinel-2B passes, 20
+  minutes apart, the rafts moved about 360 m to the northwest.
+  On 2 January 2027 (JST) the observer identified the rafts of both dates as pumice from that
+  eruption: `observer_decision=pumice`, `volcanic_origin=known_eruption`. `source_area` and
+  `eruption_group` name the eruption, which began on 8 May 2026. `review` and both notes keep
+  the interpretation before the decision. `areas.csv` and `days.csv` count the two passes under
+  `observer` and `pumice`.
