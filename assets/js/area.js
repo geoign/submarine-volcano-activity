@@ -10,6 +10,7 @@ import {
 } from "./common.js?v=20";
 import { Timeline, ms, DAY } from "./timeline.js?v=20";
 import { loadAreas, loadCrosswalk, episodeArea, areaName, areaAlt, lastDay, legacyEpisodeShown, legacyPassTest, LIVE, LEGACY, screenedText, methodText, loadNotice } from "./data.js?v=21";
+import { reliefLayer, LINE, LINE_CASING } from "./basemap.js?v=1";
 
 renderChrome("map");
 
@@ -238,7 +239,7 @@ function drawMap(box) {
   const ref = A.lon;
   const near = (lon) => { while (lon - ref > 180) lon -= 360; while (lon - ref < -180) lon += 360; return lon; };
   areaMap = L.map(box, { renderer: L.canvas(), zoomSnap: 0.25, attributionControl: true, scrollWheelZoom: false });
-  areaMap.attributionControl.setPrefix(false).addAttribution(t("map.attrib"));
+  areaMap.attributionControl.setPrefix(false);
   let bounds = null;
   const extend = (b) => { bounds = bounds ? bounds.extend(b) : L.latLngBounds(b.getSouthWest(), b.getNorthEast()); };
   if (feature) {
@@ -252,21 +253,22 @@ function drawMap(box) {
   if (!bounds) extend(here.toBounds(10000));
   areaMap.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
   const map = areaMap;
-  loadJSON("assets/land.json").then((land) => {
-    if (map !== areaMap) return;
-    const rings = land.map((poly) => poly.map((ring) => ring.map(([x, y]) => [y, near(x)])));
-    L.polygon(rings, { stroke: false, fillColor: cssVar("--land"), fillOpacity: 1, interactive: false }).addTo(map).bringToBack();
-  }).catch(() => {});
+  reliefLayer().addTo(map);
   if (feature) {
     const rings = feature.geometry.coordinates.map((ring) => ring.map(([x, y]) => [y, near(x)]));
-    L.polygon(rings, { color: cssVar("--ink"), weight: 2, fillOpacity: 0.06 }).addTo(map)
+    L.polygon(rings, { ...LINE_CASING, weight: 5 }).addTo(map);
+    L.polygon(rings, { color: LINE, weight: 2, fillOpacity: 0.05 }).addTo(map)
       .bindTooltip(() => el("span", { text: `${areaName(A)} (${t("a.map.polygon")})` }));
   }
   for (const { z, c, r } of legacy) {
-    L.circle(c, { radius: r, color: cssVar("--muted"), weight: 1.2, dashArray: "4 3", fill: false }).addTo(map)
+    L.circle(c, { ...LINE_CASING, radius: r, weight: 4 }).addTo(map);
+    L.circle(c, { radius: r, color: LINE, weight: 1.5, dashArray: "4 3", fill: false }).addTo(map)
       .bindTooltip(() => el("span", { text: `${z.zone_id} · ${z.name} (${t("a.map.legacy")})` }));
   }
-  if (!feature && !legacy.length) L.circle(here, { radius: 5000, color: cssVar("--muted"), fill: false }).addTo(map);
+  if (!feature && !legacy.length) {
+    L.circle(here, { ...LINE_CASING, radius: 5000, weight: 4 }).addTo(map);
+    L.circle(here, { radius: 5000, color: LINE, weight: 1.5, fill: false }).addTo(map);
+  }
 }
 
 // ------------------------------------------------------------------ timeline and viewer

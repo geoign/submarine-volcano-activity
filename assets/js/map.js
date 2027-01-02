@@ -7,12 +7,16 @@ import { $, query, fromQuery, encoded, remember, wireFilters, choices, classChoi
 import {
   aliases, normalized, loadAreas, areaName, areaAlt, lastDay, screenedText, liveMissing, loadNotice,
 } from "./data.js?v=21";
+import { reliefLayer, LINE, LINE_CASING } from "./basemap.js?v=1";
 
 renderChrome("map");
 
 const L = window.L;
-// The map runs from 35°W eastwards to 325°E so that the Pacific is whole and the cut lies in the Atlantic.
+// The world view runs from 35°W eastwards to 325°E so that the Pacific is whole and the cut lies in the
+// Atlantic. The map can be moved half a turn beyond either end, so that an area next to the cut can
+// be brought to the centre; everything drawn is repeated there (copyLon).
 const WEST = -35;
+const MARGIN = 180;
 const RADIUS = [7.5, 7, 6.5, 5.5, 5.5, 4.5, 4, 4.5];
 const STATUSES = ["monitored", "screened", "not_monitored", "archive"];
 
@@ -64,6 +68,8 @@ function link(a, s) {
 }
 
 const shiftLon = (lon) => (lon < WEST ? lon + 360 : lon);
+/** The longitude at which the same place appears again within the margin of the map. */
+const copyLon = (lon) => (lon < WEST + 180 ? lon + 360 : lon - 360);
 const statusOf = (a) => (a.status === "excluded" ? "not_monitored" : a.status);
 
 function periodStart() {
@@ -128,12 +134,11 @@ function popupContent(a, s) {
 }
 
 function drawBase() {
-  // Full-world Web Mercator; paint both copies across the antimeridian.
-  for (const dx of [0, 360]) L.imageOverlay("assets/ocean.webp",
-    [[-85.05112878, -180 + dx], [85.05112878, 180 + dx]], {pane:"tilePane",interactive:false}).addTo(map);
+  reliefLayer().addTo(map);
   const grid = [];
-  for (let x = -30; x <= 325; x += 30) grid.push([[-81,x],[81,x]]);
-  for (let y = -60; y <= 60; y += 30) grid.push([[y,WEST],[y,WEST+360]]);
+  const [west, east] = [WEST - MARGIN, WEST + 360 + MARGIN];
+  for (let x = Math.ceil(west / 30) * 30; x <= east; x += 30) grid.push([[-81,x],[81,x]]);
+  for (let y = -60; y <= 60; y += 30) grid.push([[y,west],[y,east]]);
   L.polyline(grid,{color:"#d3edf8",weight:0.7,opacity:0.15,interactive:false}).addTo(map);
   map.createPane("names").style.zIndex = 350;
 }
@@ -146,7 +151,7 @@ function placeNames() {
     [-25,134,"AUSTRALIA","オーストラリア"],[7,18,"AFRICA","アフリカ"],
     [9,205,"PACIFIC OCEAN","太平洋"],[-17,75,"INDIAN OCEAN","インド洋"],
   ]) {
-    labels.push(L.marker([y,x],{pane:"names",interactive:false,keyboard:false,
+    for (const lon of [x, copyLon(x)]) labels.push(L.marker([y,lon],{pane:"names",interactive:false,keyboard:false,
       icon:L.divIcon({className:"geo",html:bi(en,ja),iconSize:[122,20]})}).addTo(map));
   }
 }
@@ -160,30 +165,34 @@ function drawPolygons() {
     const a = data.byId.get(f.properties.id);
     if (!a || !visible.has(a.id)) continue;
     const mon = a.status === "monitored";
-    const rings = f.geometry.coordinates.map(ring => ring.map(([x,y]) => [y, shiftLon(x)]));
-    const p = L.polygon(rings, { color:"#defbff", weight:mon ? 1.5 : 1, opacity:0.85,
-      fillOpacity:0.08,dashArray:mon ? null : "3 3" }).addTo(polyLayer);
-    p.bindTooltip(() => el("span", { text:areaName(a) + " · " + statusText(a) }), {sticky:true});
-    p.on("click", () => { location.href = link(a,rows.find(r => r.a.id === a.id)?.s); });
-    p.bringToBack();
+    for (const at of [shiftLon, x => copyLon(shiftLon(x))]) {
+      const rings = f.geometry.coordinates.map(ring => ring.map(([x,y]) => [y, at(x)]));
+      const casing = L.polygon(rings, { ...LINE_CASING, weight:mon ? 4 : 3 }).addTo(polyLayer);
+      const p = L.polygon(rings, { color:LINE, weight:mon ? 1.8 : 1.2,
+        fillOpacity:0.05,dashArray:mon ? null : "3 3" }).addTo(polyLayer);
+      p.bindTooltip(() => el("span", { text:areaName(a) + " · " + statusText(a) }), {sticky:true});
+      p.on("click", () => { location.href = link(a,rows.find(r => r.a.id === a.id)?.s); });
+      p.bringToBack();
+      casing.bringToBack();
+    }
   }
 }
 
 function drawMarkers() {
-  for (const m of markers.values()) m.remove();
+  for (const pair of markers.values()) for (const m of pair) m.remove();
   markers.clear();
   const colours = CLASSES.map(c => cssVar("--c-" + c));
   // The first item in the list stays clickable when two markers overlap.
   for (const {a,s} of [...rows].reverse()) {
     const idx = rank(s), key = CLASSES[idx];
-    const m = L.circleMarker([a.lat, shiftLon(a.lon)], {
+    const lon = shiftLon(a.lon);
+    markers.set(a.id, [lon, copyLon(lon)].map(x => L.circleMarker([a.lat, x], {
       radius:RADIUS[idx] || 3.4, fillColor:colours[idx] || "#254859", fillOpacity:1,
       color:"#fcfcfb", weight:idx < 0 ? 1 : 1.6,
-    }).addTo(map);
-    m.bindTooltip(() => el("span", {text:areaName(a) + " · " + (key ? classLabel(key) : t("class.none"))}),
-      {direction:"top",offset:[0,-5]});
-    m.bindPopup(() => popupContent(a,s), {maxWidth:280});
-    markers.set(a.id,m);
+    }).addTo(map)
+      .bindTooltip(() => el("span", {text:areaName(a) + " · " + (key ? classLabel(key) : t("class.none"))}),
+        {direction:"top",offset:[0,-5]})
+      .bindPopup(() => popupContent(a,s), {maxWidth:280})));
   }
 }
 
@@ -194,9 +203,11 @@ function drawList() {
     el("button",{class:"text-btn",onclick:reset,text:bi("Clear filters","条件を解除")})));
   for (const {a,s} of rows) {
     const key = CLASSES[rank(s)];
-    const m = markers.get(a.id);
-    const highlight = () => { m.setRadius(10); if (map.getBounds().contains(m.getLatLng())) m.openTooltip(); };
-    const leave = () => { m.setRadius(RADIUS[rank(s)] || 3.4); m.closeTooltip(); };
+    const pair = markers.get(a.id);
+    const highlight = () => {
+      for (const m of pair) { m.setRadius(10); if (map.getBounds().contains(m.getLatLng())) m.openTooltip(); }
+    };
+    const leave = () => { for (const m of pair) { m.setRadius(RADIUS[rank(s)] || 3.4); m.closeTooltip(); } };
     const nameAlias = names.get(a.id);
     const q = normalized(state.search);
     const alias = q && !normalized(areaName(a)).includes(q) && [...(nameAlias || [])].find(n => normalized(n).includes(q));
@@ -252,8 +263,8 @@ function world() { map.setView([8,145],map.getMinZoom(),{animate:false}); }
 function focusResults() {
   if (!state.search.trim() || !rows.length) return world();
   const exact = markers.get(normalized(state.search));
-  if (exact) return map.setView(exact.getLatLng(),5,{animate:false});
-  map.fitBounds([...markers.values()].map(m => m.getLatLng()),{padding:[48,60],maxZoom:5,animate:false});
+  if (exact) return map.setView(exact[0].getLatLng(),5,{animate:false});
+  map.fitBounds([...markers.values()].map(([m]) => m.getLatLng()),{padding:[48,60],maxZoom:5,animate:false});
 }
 function reset() {
   Object.assign(state,{period:"all",search:"",scope:"main",shown:new Set(major),status:new Set(STATUSES),sort:"recent"});
@@ -288,9 +299,9 @@ async function main() {
   if (notice) document.querySelector(".map-layout").before(notice);
   map = L.map("map", {
     renderer:L.canvas({tolerance:4,padding:0.2}),zoomSnap:0.01,zoomDelta:0.75,maxZoom:11,
-    maxBounds:[[-85,WEST],[85,WEST+360]], maxBoundsViscosity:1, zoomControl:false, scrollWheelZoom:false,
+    maxBounds:[[-85,WEST-MARGIN],[85,WEST+360+MARGIN]], zoomControl:false, scrollWheelZoom:false,
   });
-  map.attributionControl.setPrefix(false).addAttribution('<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/">Natural Earth</a>');
+  map.attributionControl.setPrefix(false);
   L.control.zoom({position:"topright"}).addTo(map);
   function fit() {
     const size = map.getSize();

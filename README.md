@@ -58,11 +58,12 @@ print(lateiki[lateiki.level.isin(["L2", "L3"])][["time", "sat", "dw_km2", "colou
 ## Looking at the site locally
 
 ```
-python -m http.server 8765
+python -m http.server 8000
 ```
 
-and open <http://localhost:8765/>. The pages read `db/` with `fetch`, so they need a web server;
-opening `index.html` from the file system does not work.
+and open <http://localhost:8000/>. The pages read `db/` with `fetch`, so they need a web server;
+opening `index.html` from the file system does not work. The relief behind the maps comes from a
+tile host that answers this address and the published site only: on another port the maps lack it.
 
 ## Rebuilding the tables
 
@@ -123,15 +124,18 @@ the status `human-reviewed`.
 - Observations by aircraft and ship at the volcanoes of Japan (`db/legacy/jcg_observations.csv`): made by
   editing the Japan Coast Guard's database of submarine volcanoes (海域火山データベース,
   <https://www1.kaiho.mlit.go.jp/kaiikiDB/list-2.htm>, used on 14 November 2026).
-- Land outline of the map: Natural Earth. Map library: Leaflet (BSD 2-Clause, in
-  `assets/vendor/leaflet/`).
+- Relief behind the maps: IGR Map (Ikegami 2026, <https://zenodo.org/records/21502174>), made from
+  the GEBCO 2026 Grid (GEBCO Bathymetric Compilation Group 2026, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa).
+  It is read as tiles from `https://tiles.ikgm.net/gebco-2026-composite/r2/basemap.pmtiles`.
+- Map library: Leaflet (BSD 2-Clause, in `assets/vendor/leaflet/`); tile reader: PMTiles 4.4.1
+  (BSD 3-Clause, in `assets/vendor/pmtiles/`).
 
 ## Licence and citation
 
 The data (`db/`, `curation/`, the texts in `docs/` and the images) are under
 [CC BY 4.0](LICENSE-DATA). The code (`tools/`, `tests/`, `assets/js/`, the style sheet and the HTML
-pages) is under the [MIT licence](LICENSE). Leaflet, in `assets/vendor/leaflet/`, keeps its own
-licence. The images are made from Copernicus Sentinel and Landsat data; give the sources above as
+pages) is under the [MIT licence](LICENSE). Leaflet and PMTiles, in `assets/vendor/`, keep their own
+licences. The images are made from Copernicus Sentinel and Landsat data; give the sources above as
 well when you reuse them. What was taken from the Smithsonian's catalogue, from the InterRidge
 database and from the Japan Coast Guard's database stays under the terms of those sources.
 

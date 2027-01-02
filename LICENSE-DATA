@@ -40,7 +40,10 @@ apply to their part:
   and the English summary were added for this database and are not the Coast Guard's statements.
   The terms of the Coast Guard's site (https://www1.kaiho.mlit.go.jp/copyright.html) ask that the
   source be named and that an edited version be marked as edited.
-- assets/land.json: Natural Earth (public domain).
+- The relief behind the maps is not part of this repository: IGR Map (Ikegami 2026,
+  https://zenodo.org/records/21502174), made from the GEBCO 2026 Grid (GEBCO Bathymetric
+  Compilation Group 2026, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa).
+- assets/land.json and assets/ocean.webp, the earlier map background: Natural Earth (public domain).
 
 The database comes without warranty of any kind. It is not a volcano warning and not official
 volcano information.

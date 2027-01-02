@@ -179,3 +179,10 @@ and the separate historical search at fid-649. Existing human reviews and episod
 - A data file that fails to load is asked for again, twice. When a file of the current record still
   cannot be read, the map, the episode list and the area pages say so and offer a reload; the map
   used to show the archive alone, without a word. The tables are unchanged.
+
+## 2027-01-02
+
+- The relief behind the maps is the IGR Map from the GEBCO 2026 Grid (about 500 m) instead of Natural
+  Earth, on the map page and on the area pages; outlines are drawn dark on a light edge to show on it.
+- The world map can be moved half a turn beyond its east and west ends, with the areas repeated
+  there, so that an area next to an end can be opened. The tables are unchanged.

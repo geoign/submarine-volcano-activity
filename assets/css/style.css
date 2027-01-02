@@ -17,7 +17,6 @@
   --header: #10283c;
   --header-ink: #f0efec;
   --sea: #e9f0f4;
-  --land: #d4d2c8;
   --graticule: #d6dfe5;
   /* episode classes: three steps of one warm hue for the volcanic classes (ordinal),
      two more hues, and neutrals. Validated with the dataviz palette validator. */
@@ -51,7 +50,6 @@
     --header: #0c1c2a;
     --header-ink: #f0efec;
     --sea: #101b24;
-    --land: #34342f;
     --graticule: #1b2a36;
     --c-known: #f5b193;
     --c-likely: #de6431;
@@ -82,7 +80,6 @@
   --header: #0c1c2a;
   --header-ink: #f0efec;
   --sea: #101b24;
-  --land: #34342f;
   --graticule: #1b2a36;
   --c-known: #f5b193;
   --c-likely: #de6431;

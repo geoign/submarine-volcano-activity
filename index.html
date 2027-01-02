@@ -60,7 +60,7 @@
   </div>
   <details class="howto"><summary><span data-lang-block="en">What do the colours and dates mean?</span><span data-lang-block="ja">点の色と日付の見方</span></summary>
     <p id="meaning"></p>
-    <p><span data-lang-block="en">A documented period is a date match with a catalogue or site event. It does not confirm an eruption in the image. Ocean shading shows approximate depth at regional scales.</span><span data-lang-block="ja">「既知の噴火期間」は噴火表や本サイトの事例との期間の重なりを示します。画像で噴火を確認したという意味ではありません。海の濃淡は広域の水深の目安です。</span></p>
+    <p><span data-lang-block="en">A documented period is a date match with a catalogue or site event. It does not confirm an eruption in the image. The relief behind the map shows the form of the sea floor at about 500 m.</span><span data-lang-block="ja">「既知の噴火期間」は噴火表や本サイトの事例との期間の重なりを示します。画像で噴火を確認したという意味ではありません。背景の色と陰影は、海底の形を約500 mの細かさで示します。</span></p>
     <p><span data-lang-block="en">Dates are in UTC. Classes refer to past observations. This research database does not provide real-time hazard warnings.</span><span data-lang-block="ja">日付はUTCです。判定は過去の観測に基づきます。この研究用データベースはリアルタイムの警報を提供していません。</span> <a href="about.html" data-i18n="nav.about"></a></p>
   </details>
   <section class="gallery">
@@ -74,6 +74,7 @@
   <noscript><p class="error">This page needs JavaScript. The data are plain CSV files under <a href="db/">db/</a>.</p></noscript>
 </main>
 <script src="assets/vendor/leaflet/leaflet.js"></script>
-<script type="module" src="assets/js/map.js?v=18"></script>
+<script src="assets/vendor/pmtiles/pmtiles.js"></script>
+<script type="module" src="assets/js/map.js?v=19"></script>
 </body>
 </html>

@@ -26,6 +26,12 @@ Satellite images are not in the repository. They are in the owner's Cloudflare R
 served at `https://gis.ikgm.net/submvolc/` (`ql/<zone>/<pass>.jpg`, `wide/`, `fig/`). The working
 folder is synchronised to a cloud drive: keep it to text and the few images of the interface.
 
+The relief behind the maps (`assets/js/basemap.js`) is read from one PMTiles archive on the owner's
+tile host, `https://tiles.ikgm.net/gebco-2026-composite/r2/basemap.pmtiles` (whole world, zoom 0 to 8;
+`r1` has zoom 7 to 9 in the north-west Pacific only). The CORS list of that bucket names the origins
+that may read it: the published site and `http://localhost:8000`. Preview the site on that address,
+or the maps have no relief; a new address of the site has to be added to the list first.
+
 ## Updating the database
 
 The live part needs nothing here: the monitor commits `db/live/` and sends its quicklooks to the

@@ -349,7 +349,6 @@ body[data-title="nav.episodes"] .lead {max-width:none}
 #image-context .notice {line-height:1.6;margin:8px 0}
 #no-frame:not([hidden]) {display:block;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:12px;color:var(--link)}
 #main .viewer .info dd {word-break:normal}
-#map .leaflet-image-layer {pointer-events:none}
 @media (max-width:380px) {
   .site-header {gap:3px}
   .site-header nav {gap:4px}

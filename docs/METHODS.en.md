@@ -203,7 +203,7 @@ The address is `https://gis.ikgm.net/submvolc/ql/<zone>/<zone>_<time>_<satellite
 - The current monitor: Sentinel-2 (contains modified Copernicus Sentinel data 2026) and Landsat 8 and 9 (USGS) read on Google Earth Engine, with Google's Cloud Score+ for cloud; ESA WorldCover and the Copernicus DEM (GLO-30) for the coast.
 - The one-year look at the areas of tiers 3 and 4: Sentinel-2 (contains modified Copernicus Sentinel data 2025–2026) read from Element 84's Earth Search with the products' own cloud masks, and Landsat 8 and 9 (USGS) read on Google Earth Engine.
 - The areas of interest are the author's. The height of their top is read from the GEBCO 2025 Grid (GEBCO Compilation Group 2025) or from the author's compilation of ship-track bathymetry (CSTB).
-- The map uses Leaflet and Natural Earth land and bathymetry. The shaded depth bands provide regional context. For source data see https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/
+- The relief behind the maps is the IGR Map (Ikegami 2026, https://zenodo.org/records/21502174), made from the GEBCO 2026 Grid: GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa. Its colours and shading show the form of the sea floor at about 500 m. The maps use Leaflet and PMTiles.
 
 ## Terms of use and citation
 
