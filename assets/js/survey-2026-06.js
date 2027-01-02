@@ -38,7 +38,7 @@ function overview(rows,root) {
         "Blue-green water spread from both island groups on a day of heavy surf, and was gone by 9 June. Sediment stirred up by waves is the likely cause.",
         "砕波の激しい日に、2つの島群の両方から青緑の水が広がり、6月9日には消えていました。波で巻き上げられた堆積物とみられます。",
         a("#"+moko,bi("Compare four dates","4日分を比較")))),
-    links(a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
+    links(a("survey-2026-05.html",bi("← May survey","← 5月の調査")),a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
       a("#files",bi("Download data","CSVの取得")),a("survey-2026-07.html",bi("July survey →","7月の調査 →"))),
     el("details",{class:"method"},el("summary",{},bi("Coverage and methods","調査範囲と判読方法")),
       p("Of 626 areas, 484 had an A/B view, 45 had only poor or excluded views and 97 had no matching product. A single scene may cover several areas. Each pass is counted once per area.",

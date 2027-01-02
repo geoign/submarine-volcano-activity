@@ -708,3 +708,31 @@ This supplement covers 1–30 June UTC. The survey and annotations were compiled
   `eruption_group` name the eruption, which began on 8 May 2026. `review` and both notes keep
   the interpretation before the decision. `areas.csv` and `days.csv` count the two passes under
   `observer` and `pumice`.
+
+## May 2026 image review
+
+[May survey](../survey-2026-05.html) and [data](../db/validation/2026-05/).
+This supplement covers 1–31 May UTC. The survey and annotations were compiled by
+2 January 2027. The live ledger and episode classes remain independent.
+
+- `passes.csv` lists 6,282 passes across 544 of 626 areas. Each pass represents one area,
+  UTC date, satellite and orbit. Scenes can overlap areas. There are 6,278 unique matches
+  to the ledger. Fixed thresholds on the other 4 passes gave three L0 and one L1.
+  The 649 ledger-only rows, all L0 or LQ, are outside this inventory.
+- `areas.csv` and `days.csv` count passes. 528 areas had at least one A/B view,
+  16 had only poor or excluded views and 82 lacked a matching product.
+- `candidates.csv` contains the 49 L2 and 22 L3 passes across 53 areas. Claude reviewed
+  all 71. The 33 Landsat passes include 17 that were negative in view A. A/B/C record the
+  successive readings of separate readers, whose cause fields are in Japanese. The review
+  column is their result before the comparison across dates. The final code follows that
+  comparison: coast, shoal, negative, mats (possible floating material) or blocked (unreadable).
+  The toa_products column identifies the top-of-atmosphere inputs. pixel_m is the pixel size of the review images.
+- `images.csv` links 293 views to 290 JPEG and 3 PNG files with SHA-256 digests.
+  Comparison figures include dates outside May, which do not enter the May pass counts.
+- The `mats` pass of fid-568 (25 May) shows a pale raft, 84 km west of the erupting Titan Ridge.
+  Its median top-of-atmosphere reflectance exceeds the surrounding sea by 0.07 to 0.09 from green
+  to 865 nm, by 0.05 at 1.6 µm and by 0.02 at 2.2 µm. This is nearly flat where floating algae
+  would rise, and fits pumice. Rafts cover 1.2 km² inside the area at 10 m and about 100 km² in
+  the 130 by 90 km around it at 100 m, where 35% is cloud. The mask takes pixels with a red
+  reflectance of 0.075 to 0.19 that is close to green, near infrared at 55 to 85% of red and
+  1.6 µm below 58% of red. `volcanic_origin` stays unknown until the observer decides.
