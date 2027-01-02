@@ -19,7 +19,7 @@ const layers = {
 const readout = {none:["None","なし"],possible:["Possible","可能性あり"],strong:["Distinct","明瞭"],unusable:["Unreadable","判読困難"]};
 const areaURL = id => "area.html?id="+encodeURIComponent(id)+"#validation";
 export { $, a, p, links, areaURL };
-export function mountSurvey({month,labels,overview,decision,extra,initialView,legendFor,revision=""}) {
+export function mountSurvey({month,labels,overview,decision,extra,initialView,legendFor,revision="",reader="Codex"}) {
   const root=DB+"validation/"+month+"/";
   const result=k=>bi(...labels[k]);
 
@@ -45,7 +45,7 @@ export function mountSurvey({month,labels,overview,decision,extra,initialView,le
         el("h4",{},r.observer_jst ? bi("Image interpretation before adjudication","裁定前の判読所見") : bi("Image interpretation","画像の判読所見")), p(r.note_en,r.note_ja),
         extra(r,root),
         el("div",{class:"notice"},"Tier "+r.tier+" · "+r.sat+" · "+r.pixel_m+" m · "+r.level+" · "+bi("Visibility ","視認区分 ")+r.visibility),
-        el("details",{},el("summary",{},bi("Codex readings and source products","Codexの各回の判読と衛星製品ID")),
+        el("details",{},el("summary",{},bi(reader+" readings and source products",reader+"の各回の判読と衛星製品ID")),
           readings,[r.products,r.toa_products].filter(Boolean).join("|").split("|").map(k=>el("div",{class:"notice"},k))),
         links(a(areaURL(r.area_id),bi("Area record","区域ページ")),a("#"+r.pass_id,bi("Permalink","この観測へのリンク")),
           a("?area="+encodeURIComponent(r.area_id)+"#records",bi("All dates here","この区域の全候補")))));

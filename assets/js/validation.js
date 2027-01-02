@@ -9,6 +9,7 @@ const bi = (en, ja) => LANG === "ja" ? ja : en;
 const text = (tag, s, cls) => el(tag, { class: cls, text: s });
 const link = (href, label) => el("a", { href, text: label });
 const csv = (file) => loadCSV(root + file + ".csv");
+const july = "survey-2026-07.html";
 const august = "survey-2026-08.html";
 const september = "survey-2026-09.html";
 const october = "survey-2026-10.html";
@@ -75,6 +76,13 @@ function overview(rows, scores, areas, names) {
       el("div",{class:"jumps"},link(august+"#fid-676_20260805_L9_001",bi("5 August · fid-676","8月5日 · fid-676")),
         link(august+"#senkaku-islands_20260803_L8_116",bi("3 August · Senkaku Islands","8月3日 · 尖閣諸島")),
         link(august+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"july-2026"},
+      el("h3", {}, link(july,bi("July 2026 · Tier 3 and 4","2026年7月 · Tier 3・4の調査"))),
+      text("p",bi("60 candidates from 6,108 passes. The pale patch in the Senkaku Islands coincides with the charted rock Tobise. Pale green water in Ata Caldera keeps to the coastal shallows.",
+        "6,108通過のうち60件を判読しました。尖閣諸島の淡い水色の斑点は、地図にある岩礁の飛瀬と重なります。阿多カルデラの淡い緑の海面は沿岸の浅瀬とみられます。"),"summary"),
+      el("div",{class:"jumps"},link(july+"#senkaku-islands_20260720_S2B_3",bi("20 July · Senkaku Islands","7月20日 · 尖閣諸島")),
+        link(july+"#ata-caldera_20260714_L9_112",bi("14 July · Ata Caldera","7月14日 · 阿多カルデラ")),
+        link(july+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card"},
       el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
       text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
@@ -154,6 +162,8 @@ function overview(rows, scores, areas, names) {
     ["2026-09/passes", "September 2026 · all passes", "2026年9月の全通過"],
     ["2026-08/candidates", "August 2026 · readings", "2026年8月の判読"],
     ["2026-08/passes", "August 2026 · all passes", "2026年8月の全通過"],
+    ["2026-07/candidates", "July 2026 · readings", "2026年7月の判読"],
+    ["2026-07/passes", "July 2026 · all passes", "2026年7月の全通過"],
     ["2026-12/candidates", "December 2026 · readings and decisions", "2026年12月の判読と裁定"],
     ["2026-12/passes", "December 2026 · all passes", "2026年12月の全通過"],
   ];
@@ -195,7 +205,7 @@ function answer(row, readings, focus) {
     results.map((x) => text("p", [x.model, x.variant === "adjusted" ? term(x.variant) : "", term(x.verdict), events(x.phenomena)].filter(Boolean).join(" · "), "notice")));
 }
 
-function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug) {
+function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul) {
   const section = clear($("validation"));
   section.hidden = false;
   add(section, text("h2", title()));
@@ -204,7 +214,8 @@ function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug) {
     [nov,november,"november",bi("November 2026","2026年11月")],
     [oct,october,"october",bi("October 2026","2026年10月")],
     [sep,september,"september",bi("September 2026","2026年9月")],
-    [aug,august,"august",bi("August 2026","2026年8月")]
+    [aug,august,"august",bi("August 2026","2026年8月")],
+    [jul,july,"july",bi("July 2026","2026年7月")]
   ]) {
     if (!s) continue;
     const href = page+"?area="+encodeURIComponent(id)+"#records";
@@ -269,11 +280,11 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    const [survey, nov, oct, sep, aug] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08"].map(async month =>
+    const [survey, nov, oct, sep, aug, jul] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08","2026-07"].map(async month =>
       (await csv(month+"/areas").catch(() => [])).find(r => r.area_id === id)));
-    if (!survey && !nov && !oct && !sep && !aug && !rows.length && !Object.hasOwn(four, id)) return;
+    if (!survey && !nov && !oct && !sep && !aug && !jul && !rows.length && !Object.hasOwn(four, id)) return;
     const [readings, focus, meta] = rows.length ? await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]) : [];
-    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug);
+    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul);
     draw();
     onLang(draw);
     if (location.hash === "#validation") {

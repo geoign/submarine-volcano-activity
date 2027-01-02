@@ -634,3 +634,30 @@ This supplement covers 1–31 August UTC. The survey and annotations were compil
 - `peaks.csv` gives two local maxima of top-of-atmosphere green minus SWIR1 in the
   Senkaku Islands on 3 August and 30 October, about one 30 m grid cell apart.
   Comparison dates outside August do not enter the August pass counts.
+
+## July 2026 image review
+
+[July survey](../survey-2026-07.html) and [data](../db/validation/2026-07/).
+This supplement covers 1–31 July UTC. The survey and annotations were compiled by
+2 January 2027. The live ledger and episode classes remain independent.
+
+- `passes.csv` lists 6,108 passes across 538 of 626 areas. Each pass represents one area,
+  UTC date, satellite and orbit. Scenes can overlap areas. There are 6,103 unique matches
+  to the ledger. Fixed thresholds on the other 5 passes gave one L0 and four L1.
+  The 814 ledger-only rows below L2 are outside this inventory.
+- `areas.csv` and `days.csv` count passes. 507 areas had at least one A/B view,
+  31 had only poor or excluded views and 88 lacked a matching product.
+- `candidates.csv` contains the 43 L2 and 17 L3 passes across 42 areas. Claude reviewed
+  all 60. The 32 Landsat passes include 14 that were negative in view A. A/B/C record the
+  successive readings of separate readers, whose cause fields are in Japanese. The review
+  column is their result before the comparison across dates. The final code follows that
+  comparison: coast, shoal, negative or blocked (unreadable). The toa_products column
+  identifies the top-of-atmosphere inputs. pixel_m is the pixel size of the review images.
+- `images.csv` links 248 views to 242 JPEG and 3 PNG files with SHA-256 digests.
+  Comparison figures include dates outside July, which do not enter the July pass counts.
+- `peaks.csv` gives the local maximum of top-of-atmosphere green minus SWIR1 near Tobise in the
+  Senkaku Islands on 15 and 20 July, 3 August and 30 October. The four positions lie within
+  30 m of each other. Tobise is a rock 2 m high on the map of the Geospatial Information
+  Authority of Japan. The August and October records are unchanged.
+- The Ata Caldera figure draws the 20 m and 50 m contours of a depth model made from soundings
+  of 1896 ([doi:10.5281/zenodo.25373218](https://doi.org/10.5281/zenodo.25373218)).

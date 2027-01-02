@@ -39,7 +39,7 @@ function overview(rows,root) {
         "All 12 initial negatives remained negative. At Hsiaolanyu, the view before correction revealed green water beside the island.",
         "初回陰性の12件は再確認でも明瞭な異常がありませんでした。小蘭嶼では補正前の画像で島の近くに緑色の海面が見えました。",
         a("#"+hsiao,bi("Hsiaolanyu","小蘭嶼")),a("?sat=neg#records",bi("Initial negatives","初回陰性")))),
-    links(a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
+    links(a("survey-2026-07.html",bi("← July survey","← 7月の調査")),a("#records",bi("Search observations","観測を検索")),a("?result=blocked#records",bi("Unreadable","判読困難")),
       a("#files",bi("Download data","CSVの取得")),a("survey-2026-09.html",bi("September survey →","9月の調査 →"))),
     el("details",{class:"method"},el("summary",{},bi("Coverage and methods","調査範囲と判読方法")),
       p("Of 626 areas, 506 had an A/B view, 38 had only poor or excluded views and 82 had no matching product. A single scene may cover several areas. Each pass is counted once per area.",
