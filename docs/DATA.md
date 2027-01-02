@@ -769,3 +769,34 @@ This supplement covers 1–30 April UTC. The survey and annotations were compile
   14 April, Moutohora Island on 16 and 19 April and Little Barrier Island on 12 April. Wider frames
   show the same water from the mainland coast to the areas, and its decline by 22 to 29 April.
   A weak plume from a vent inside it could not be separated.
+
+## January to March 2026 image reviews
+
+These supplements cover 1 January to 31 March UTC, one folder for each month. The surveys and
+annotations were compiled by 2 January 2027. The live ledger and episode classes remain independent.
+The columns are those of the April survey above.
+
+| Month | Passes | Areas with a pass | Ledger matches | Fixed thresholds | Ledger-only rows, not counted | Areas with an A/B view | Only poor views | No product |
+|---|---|---|---|---|---|---|---|---|
+| [January](../survey-2026-01.html) ([data](../db/validation/2026-01/)) | 6,295 | 543 | 6,291 | 4: 2 L0 and 2 L1 | 690 | 535 | 8 | 83 |
+| [February](../survey-2026-02.html) ([data](../db/validation/2026-02/)) | 5,386 | 544 | 5,382 | 4: 3 L0 and 1 L1 | 593 | 517 | 27 | 82 |
+| [March](../survey-2026-03.html) ([data](../db/validation/2026-03/)) | 5,849 | 544 | 5,845 | 4: 2 L0, 1 L2 and 1 L3 | 648 | 530 | 14 | 82 |
+
+| Month | Candidates | L2 | L3 | Areas | Landsat | negative | coast | shoal | mats | blocked | Views | Files |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| January | 39 | 25 | 14 | 30 | 23, 10 negative in view A | 17 | 11 | 8 | 0 | 3 | 175 | 165 JPEG, 1 PNG |
+| February | 36 | 27 | 9 | 28 | 21, 8 negative in view A | 14 | 6 | 8 | 2 | 6 | 157 | 151 JPEG, 2 PNG |
+| March | 48 | 35 | 13 | 42 | 31, 20 negative in view A | 33 | 8 | 4 | 0 | 3 | 203 | 199 JPEG, 1 PNG |
+
+- In `passes.csv` each pass represents one area, UTC date, satellite and orbit. Scenes can overlap
+  areas. The ledger-only rows are all L0 or LQ.
+- `candidates.csv` contains every L2 and L3 pass. Claude reviewed all of them. A/B/C record the
+  successive readings of separate readers, whose cause fields are in Japanese. The review column is
+  their result before the comparison across dates, and the final code follows that comparison.
+  `mats` marks floating plankton or algae, `water` in the review column discoloured water of unknown
+  origin. `volcanic_origin` is "unknown" for both by convention.
+- Comparison figures include passes that are not candidates. `compare_ids` lists the passes in each.
+  The figure of the northern Tonga arc serves candidates of January and February and is a mean of the
+  passes listed for it, one of them of 4 December 2025.
+- The depth of the top of Tonga Arc 16.96S (28 m) is the value of the list of areas. The depths of
+  fid-433 and fid-456 are not measured: only their brightness was compared with that bank in the same images.

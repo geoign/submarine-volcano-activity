@@ -1,0 +1,627 @@
+area_id,tier,name,name_ja,passes,ledger,fixed,visible,L0,LQ,L1,L2,L3,reviewed,observer,pumice,floating,unreadable
+94s01,3,94S01,94S01,6,6,0,5,1,0,5,0,0,0,0,0,0,0
+antipodes-island,4,Antipodes Island,Antipodes Island,13,13,0,4,7,2,3,1,0,1,0,0,0,0
+anyongbok-seamount,4,Anyongbok Seamount,Anyongbok Seamount,14,14,0,5,9,0,5,0,0,0,0,0,0,0
+ata,3,Ata,Ata（トンガ）,7,7,0,5,2,0,4,1,0,1,0,0,0,0
+ata-caldera,3,Ata Caldera,阿多カルデラ,9,9,0,8,1,0,8,0,0,0,0,0,0,0
+avos-rocks,3,Avos' Rocks,Avos' Rocks,9,9,0,2,5,2,2,0,0,0,0,0,0,0
+avyssos,3,Avyssos,Avyssos,14,14,0,9,4,1,8,0,1,1,0,0,0,0
+balintang,4,Balintang,Balintang,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+bayonnaise-knoll,3,Bayonnaise Knoll,Bayonnaise Knoll,18,18,0,7,11,0,7,0,0,0,0,0,0,0
+bridgeman-island,3,Bridgeman Island,Bridgeman Island,19,19,0,4,13,2,4,0,0,0,0,0,0,0
+brothers,3,Brothers,Brothers,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+central-caldera,4,Central Caldera,Central Caldera,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+chamorro,3,Chamorro,Chamorro,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+cheref,3,Cheref,Cheref,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+clark,3,Clark,Clark,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+cole,4,Cole,Cole,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+coleman-seamount,3,Coleman Seamount,Coleman Seamount,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+conway-reef-ceva-i-ra,4,Conway Reef (Ceva-i-Ra),Conway Reef (Ceva-i-Ra),3,3,0,0,3,0,0,0,0,0,0,0,0,0
+daiichi-miyako-knoll,4,Daiichi-Miyako Knoll,Daiichi-Miyako Knoll,15,15,0,5,10,0,5,0,0,0,0,0,0,0
+daiichi-nishi-hachijo-knoll,4,Daiichi-Nishi-Hachijo Knoll,Daiichi-Nishi-Hachijo Knoll,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+daiichi-sumisu-knoll,3,Daiichi-Sumisu Knoll,Daiichi-Sumisu Knoll,13,13,0,5,8,0,5,0,0,0,0,0,0,0
+daini-genbun-knoll,4,Daini-Genbun Knoll,Daini-Genbun Knoll,5,5,0,1,4,0,1,0,0,0,0,0,0,0
+daini-nishi-aogashima-knoll,4,Daini-Nishi-Aogashima Knoll,Daini-Nishi-Aogashima Knoll,14,14,0,1,13,0,1,0,0,0,0,0,0,0
+daini-ryukyu-sone,4,Daini-Ryukyu Sone,Daini-Ryukyu Sone,10,10,0,1,9,0,1,0,0,0,0,0,0,0
+daini-sumisu-knoll,3,Daini-Sumisu Knoll,Daini-Sumisu Knoll,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+daini-tokunoshima-knoll,3,Daini-Tokunoshima Knoll,Daini-Tokunoshima Knoll,13,13,0,4,9,0,4,0,0,0,0,0,0,0
+dairoku-nishi-torishima-knoll,4,Dairoku-Nishi-Torishima Knoll,Dairoku-Nishi-Torishima Knoll,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+daisan-kume-knoll,3,Daisan-Kume Knoll,Daisan-Kume Knoll,10,10,0,3,7,0,3,0,0,0,0,0,0,0
+daisan-kume-knoll-north,3,Daisan-Kume Knoll (North),Daisan-Kume Knoll (North),10,10,0,3,7,0,3,0,0,0,0,0,0,0
+daisan-miyako-knoll,4,Daisan-Miyako Knoll,Daisan-Miyako Knoll,14,14,0,2,12,0,2,0,0,0,0,0,0,0
+daisan-nishi-sumisu-knoll,4,Daisan-Nishi-Sumisu Knoll,Daisan-Nishi-Sumisu Knoll,10,10,0,2,8,0,2,0,0,0,0,0,0,0
+daisan-sumisu,3,Daisan Sumisu,第三須美寿海丘,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+daiyon-inanba-knoll,4,Daiyon-Inanba Knoll,Daiyon-Inanba Knoll,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+daiyon-kume-knoll,4,Daiyon-Kume Knoll,Daiyon-Kume Knoll,10,10,0,3,7,0,3,0,0,0,0,0,0,0
+daiyon-nishinose-knoll,4,Daiyon-Nishinose Knoll,Daiyon-Nishinose Knoll,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+daiyon-yonaguni-knoll,3,Daiyon-Yonaguni Knoll,Daiyon-Yonaguni Knoll,15,15,0,4,10,1,4,0,0,0,0,0,0,0
+diogo,4,Diogo,Diogo,8,8,0,4,4,0,3,1,0,1,0,0,0,0
+dugong,4,Dugong,Dugong,9,9,0,6,3,0,6,0,0,0,0,0,0,0
+east-mata,4,East Mata,East Mata,17,17,0,11,6,0,11,0,0,0,0,0,0,0
+eifuku,3,Eifuku,Eifuku,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+enpo-seamount,4,Enpo Seamount,Enpo Seamount,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+feinga-seamount,3,Feinga Seamount,Feinga Seamount,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-1,3,fid-1,fid-1,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-103,3,fid-103,fid-103,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-108,4,fid-108,fid-108,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-112,4,fid-112,fid-112,12,12,0,5,7,0,5,0,0,0,0,0,0,0
+fid-137,3,fid-137,fid-137,13,13,0,10,2,1,10,0,0,0,0,0,0,0
+fid-138,4,fid-138,fid-138,13,13,0,6,7,0,6,0,0,0,0,0,0,0
+fid-142,4,fid-142,fid-142,10,10,0,2,8,0,2,0,0,0,0,0,0,0
+fid-143,4,fid-143,fid-143,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+fid-152,4,fid-152,fid-152,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+fid-160,4,fid-160,fid-160,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+fid-161,4,fid-161,fid-161,5,5,0,1,4,0,1,0,0,0,0,0,0,0
+fid-166,4,fid-166,fid-166,13,13,0,8,4,1,8,0,0,0,0,0,0,0
+fid-167,4,fid-167,fid-167,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-173,4,fid-173,fid-173,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-175,4,fid-175,fid-175,9,9,0,7,2,0,7,0,0,0,0,0,0,0
+fid-176,4,fid-176,fid-176,7,7,0,1,6,0,1,0,0,0,0,0,0,0
+fid-180,4,fid-180,fid-180,5,5,0,0,5,0,0,0,0,0,0,0,0,0
+fid-183,4,fid-183,fid-183,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+fid-185,4,fid-185,fid-185,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-186,4,fid-186,fid-186,5,5,0,4,1,0,4,0,0,0,0,0,0,0
+fid-187,4,fid-187,fid-187,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-188,4,fid-188,fid-188,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-189,4,fid-189,fid-189,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-190,4,fid-190,fid-190,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-192,3,fid-192,fid-192,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-193,3,fid-193,fid-193,8,8,0,1,7,0,1,0,0,0,0,0,0,0
+fid-194,4,fid-194,fid-194,9,9,0,6,3,0,6,0,0,0,0,0,0,0
+fid-196,4,fid-196,fid-196,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-197,4,fid-197,fid-197,6,6,0,5,1,0,5,0,0,0,0,0,0,0
+fid-198,4,fid-198,fid-198,3,3,0,1,2,0,1,0,0,0,0,0,0,0
+fid-199,4,fid-199,fid-199,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-200,4,fid-200,fid-200,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+fid-212,3,fid-212,fid-212,13,13,0,3,10,0,3,0,0,0,0,0,0,0
+fid-213,3,fid-213,fid-213,13,13,0,6,7,0,4,2,0,2,0,0,0,1
+fid-23,4,fid-23,fid-23,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+fid-240,4,fid-240,fid-240,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-241,4,fid-241,fid-241,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-245,4,fid-245,fid-245,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-247,3,fid-247,fid-247,10,10,0,4,6,0,4,0,0,0,0,0,0,0
+fid-248,4,fid-248,fid-248,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-249,4,fid-249,fid-249,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-25,3,fid-25,fid-25,7,7,0,6,1,0,6,0,0,0,0,0,0,0
+fid-250,4,fid-250,fid-250,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-252,4,fid-252,fid-252,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-253,4,fid-253,fid-253,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-254,4,fid-254,fid-254,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-257,4,fid-257,fid-257,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-259,4,fid-259,fid-259,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-261,3,fid-261,fid-261,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-262,4,fid-262,fid-262,14,14,0,5,9,0,5,0,0,0,0,0,0,0
+fid-263,4,fid-263,fid-263,14,14,0,5,9,0,5,0,0,0,0,0,0,0
+fid-264,4,fid-264,fid-264,14,14,0,6,8,0,6,0,0,0,0,0,0,0
+fid-267,3,fid-267,fid-267,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+fid-273,4,fid-273,fid-273,18,18,0,5,13,0,5,0,0,0,0,0,0,0
+fid-275,4,fid-275,fid-275,15,15,0,4,11,0,4,0,0,0,0,0,0,0
+fid-278,4,fid-278,fid-278,15,15,0,3,12,0,3,0,0,0,0,0,0,0
+fid-282,4,fid-282,fid-282,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+fid-286,4,fid-286,fid-286,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+fid-29,3,fid-29,fid-29,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-291,3,fid-291,fid-291,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+fid-294,4,fid-294,fid-294,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+fid-298,4,fid-298,fid-298,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+fid-303,3,fid-303,fid-303,15,15,0,4,11,0,4,0,0,0,0,0,0,0
+fid-309,4,fid-309,fid-309,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-313,4,fid-313,fid-313,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-314,4,fid-314,fid-314,3,3,0,1,2,0,1,0,0,0,0,0,0,0
+fid-315,4,fid-315,fid-315,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-316,4,fid-316,fid-316,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-317,4,fid-317,fid-317,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-318,4,fid-318,fid-318,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-32,3,fid-32,fid-32,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-332,4,fid-332,fid-332,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+fid-337,4,fid-337,fid-337,10,10,0,1,9,0,1,0,0,0,0,0,0,0
+fid-34,4,fid-34,fid-34,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+fid-341,4,fid-341,fid-341,15,15,0,3,12,0,3,0,0,0,0,0,0,0
+fid-348,4,fid-348,fid-348,14,14,0,3,10,1,3,0,0,0,0,0,0,0
+fid-351,4,fid-351,fid-351,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+fid-353,4,fid-353,fid-353,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+fid-355,4,fid-355,fid-355,13,13,0,5,8,0,5,0,0,0,0,0,0,0
+fid-36,4,fid-36,fid-36,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+fid-364,3,fid-364,fid-364,16,16,0,3,13,0,3,0,0,0,0,0,0,0
+fid-367,3,fid-367,fid-367,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+fid-37,4,fid-37,fid-37,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+fid-373,3,fid-373,fid-373,13,13,0,7,6,0,7,0,0,0,0,0,0,0
+fid-374,3,fid-374,fid-374,13,13,0,7,6,0,7,0,0,0,0,0,0,0
+fid-375,3,fid-375,fid-375,13,13,0,6,7,0,6,0,0,0,0,0,0,0
+fid-38,4,fid-38,fid-38,11,11,0,7,4,0,7,0,0,0,0,0,0,0
+fid-382,4,fid-382,fid-382,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-383,4,fid-383,fid-383,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-384,4,fid-384,fid-384,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-385,3,fid-385,fid-385,7,7,0,5,2,0,5,0,0,0,0,0,0,0
+fid-387,3,fid-387,fid-387,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-389,3,fid-389,fid-389,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+fid-39,4,fid-39,fid-39,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-390,4,fid-390,fid-390,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+fid-394,4,fid-394,fid-394,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-397,3,fid-397,fid-397,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-398,3,fid-398,fid-398,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-399,3,fid-399,fid-399,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-40,4,fid-40,fid-40,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-400,3,fid-400,fid-400,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-403,3,fid-403,fid-403,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+fid-405,3,fid-405,fid-405,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-407,3,fid-407,fid-407,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-409,3,fid-409,fid-409,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-411,3,fid-411,fid-411,7,7,0,6,1,0,6,0,0,0,0,0,0,0
+fid-414,3,fid-414,fid-414,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-422,3,fid-422,fid-422,17,17,0,12,5,0,12,0,0,0,0,0,0,0
+fid-423,3,fid-423,fid-423,17,17,0,11,6,0,11,0,0,0,0,0,0,0
+fid-424,3,fid-424,fid-424,14,14,0,8,6,0,8,0,0,0,0,0,0,0
+fid-426,3,fid-426,fid-426,14,14,0,7,7,0,7,0,0,0,0,0,0,0
+fid-429,4,fid-429,fid-429,14,14,0,8,6,0,8,0,0,0,0,0,0,0
+fid-430,3,fid-430,fid-430,14,14,0,9,5,0,9,0,0,0,0,0,0,0
+fid-433,3,fid-433,fid-433,14,14,0,7,7,0,7,0,0,0,0,0,0,0
+fid-434,3,fid-434,fid-434,17,17,0,10,7,0,10,0,0,0,0,0,0,0
+fid-436,3,fid-436,fid-436,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-437,3,fid-437,fid-437,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-438,3,fid-438,fid-438,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-439,4,fid-439,fid-439,8,8,0,4,4,0,4,0,0,0,0,0,0,0
+fid-442,3,fid-442,fid-442,6,6,0,2,4,0,2,0,0,0,0,0,0,0
+fid-443,4,fid-443,fid-443,3,3,0,0,3,0,0,0,0,0,0,0,0,0
+fid-444,3,fid-444,fid-444,3,3,0,1,2,0,1,0,0,0,0,0,0,0
+fid-445,4,fid-445,fid-445,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-446,3,fid-446,fid-446,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+fid-447,3,fid-447,fid-447,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-45,4,fid-45,fid-45,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-450,4,fid-450,fid-450,4,4,0,1,3,0,1,0,0,0,0,0,0,0
+fid-452,4,fid-452,fid-452,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-453,4,fid-453,fid-453,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fid-454,3,fid-454,fid-454,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-456,3,fid-456,fid-456,17,17,0,11,6,0,10,1,0,1,0,0,0,0
+fid-457,4,fid-457,fid-457,17,17,0,8,9,0,6,2,0,2,0,0,0,0
+fid-458,4,fid-458,fid-458,8,8,0,7,1,0,7,0,0,0,0,0,0,0
+fid-460,3,fid-460,fid-460,8,8,0,4,4,0,4,0,0,0,0,0,0,0
+fid-461,3,fid-461,fid-461,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-462,3,fid-462,fid-462,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+fid-463,4,fid-463,fid-463,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-464,4,fid-464,fid-464,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-465,3,fid-465,fid-465,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-466,3,fid-466,fid-466,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-467,4,fid-467,fid-467,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-468,4,fid-468,fid-468,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-469,4,fid-469,fid-469,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-470,4,fid-470,fid-470,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-471,4,fid-471,fid-471,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-472,3,fid-472,fid-472,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-473,4,fid-473,fid-473,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-474,4,fid-474,fid-474,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-475,4,fid-475,fid-475,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-476,4,fid-476,fid-476,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-477,4,fid-477,fid-477,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-478,4,fid-478,fid-478,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-479,4,fid-479,fid-479,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-480,4,fid-480,fid-480,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-481,4,fid-481,fid-481,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-482,4,fid-482,fid-482,4,4,0,3,1,0,3,0,0,0,0,0,0,0
+fid-483,4,fid-483,fid-483,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-484,4,fid-484,fid-484,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fid-485,4,fid-485,fid-485,7,7,0,6,1,0,6,0,0,0,0,0,0,0
+fid-486,4,fid-486,fid-486,7,7,0,5,2,0,5,0,0,0,0,0,0,0
+fid-487,4,fid-487,fid-487,7,7,0,6,1,0,6,0,0,0,0,0,0,0
+fid-488,4,fid-488,fid-488,7,7,0,6,1,0,6,0,0,0,0,0,0,0
+fid-489,4,fid-489,fid-489,7,7,0,5,2,0,5,0,0,0,0,0,0,0
+fid-490,4,fid-490,fid-490,7,7,0,2,5,0,2,0,0,0,0,0,0,0
+fid-491,4,fid-491,fid-491,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+fid-492,4,fid-492,fid-492,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-493,4,fid-493,fid-493,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-494,4,fid-494,fid-494,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-495,4,fid-495,fid-495,5,5,0,3,2,0,3,0,0,0,0,0,0,0
+fid-496,4,fid-496,fid-496,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+fid-497,4,fid-497,fid-497,5,5,0,4,1,0,4,0,0,0,0,0,0,0
+fid-498,4,fid-498,fid-498,9,9,0,7,2,0,7,0,0,0,0,0,0,0
+fid-499,4,fid-499,fid-499,9,9,0,8,1,0,8,0,0,0,0,0,0,0
+fid-500,4,fid-500,fid-500,8,8,0,7,1,0,7,0,0,0,0,0,0,0
+fid-501,4,fid-501,fid-501,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-502,4,fid-502,fid-502,8,8,0,8,0,0,7,1,0,1,0,0,0,0
+fid-503,4,fid-503,fid-503,8,8,0,7,1,0,7,0,0,0,0,0,0,0
+fid-504,4,fid-504,fid-504,11,11,0,7,4,0,7,0,0,0,0,0,0,0
+fid-505,4,fid-505,fid-505,15,15,0,9,6,0,9,0,0,0,0,0,0,0
+fid-506,4,fid-506,fid-506,4,4,0,1,3,0,1,0,0,0,0,0,0,0
+fid-507,4,fid-507,fid-507,4,4,0,2,2,0,2,0,0,0,0,0,0,0
+fid-508,4,fid-508,fid-508,4,4,0,1,3,0,1,0,0,0,0,0,0,0
+fid-509,4,fid-509,fid-509,4,4,0,1,3,0,1,0,0,0,0,0,0,0
+fid-510,4,fid-510,fid-510,4,4,0,1,3,0,1,0,0,0,0,0,0,0
+fid-511,4,fid-511,fid-511,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+fid-512,4,fid-512,fid-512,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+fid-513,4,fid-513,fid-513,4,4,0,2,2,0,2,0,0,0,0,0,0,0
+fid-514,4,fid-514,fid-514,4,4,0,3,1,0,3,0,0,0,0,0,0,0
+fid-515,4,fid-515,fid-515,4,4,0,2,2,0,2,0,0,0,0,0,0,0
+fid-516,4,fid-516,fid-516,4,4,0,2,2,0,2,0,0,0,0,0,0,0
+fid-517,4,fid-517,fid-517,4,4,0,3,1,0,3,0,0,0,0,0,0,0
+fid-518,4,fid-518,fid-518,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-519,4,fid-519,fid-519,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-520,4,fid-520,fid-520,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+fid-521,3,fid-521,fid-521,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+fid-522,4,fid-522,fid-522,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+fid-524,4,fid-524,fid-524,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+fid-525,4,fid-525,fid-525,4,4,0,3,1,0,3,0,0,0,0,0,0,0
+fid-526,4,fid-526,fid-526,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+fid-527,4,fid-527,fid-527,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+fid-528,4,fid-528,fid-528,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+fid-529,4,fid-529,fid-529,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+fid-530,4,fid-530,fid-530,10,10,0,9,1,0,9,0,0,0,0,0,0,0
+fid-531,4,fid-531,fid-531,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+fid-533,4,fid-533,fid-533,10,10,0,4,6,0,4,0,0,0,0,0,0,0
+fid-534,4,fid-534,fid-534,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-537,3,fid-537,fid-537,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-539,3,fid-539,fid-539,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-54,3,fid-54,fid-54,14,14,0,8,6,0,8,0,0,0,0,0,0,0
+fid-541,4,fid-541,fid-541,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-542,4,fid-542,fid-542,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-543,4,fid-543,fid-543,8,8,0,3,5,0,3,0,0,0,0,0,0,0
+fid-544,4,fid-544,fid-544,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+fid-545,4,fid-545,fid-545,1,1,0,1,0,0,1,0,0,0,0,0,0,0
+fid-546,4,fid-546,fid-546,15,15,0,9,6,0,9,0,0,0,0,0,0,0
+fid-548,3,fid-548,fid-548,15,15,0,7,8,0,7,0,0,0,0,0,0,0
+fid-549,4,fid-549,fid-549,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+fid-550,4,fid-550,fid-550,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+fid-551,4,fid-551,fid-551,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+fid-552,4,fid-552,fid-552,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+fid-553,4,fid-553,fid-553,11,11,0,3,8,0,3,0,0,0,0,0,0,0
+fid-554,3,fid-554,fid-554,10,10,0,4,6,0,3,1,0,1,0,0,1,0
+fid-555,4,fid-555,fid-555,10,10,0,5,5,0,4,0,1,1,0,0,0,0
+fid-556,3,fid-556,fid-556,6,6,0,3,3,0,3,0,0,0,0,0,0,0
+fid-557,4,fid-557,fid-557,6,6,0,3,3,0,3,0,0,0,0,0,0,0
+fid-559,4,fid-559,fid-559,6,6,0,3,3,0,3,0,0,0,0,0,0,0
+fid-560,4,fid-560,fid-560,10,10,0,9,1,0,9,0,0,0,0,0,0,0
+fid-565,4,fid-565,fid-565,10,10,0,4,6,0,4,0,0,0,0,0,0,0
+fid-566,4,fid-566,fid-566,10,10,0,3,7,0,3,0,0,0,0,0,0,0
+fid-567,3,fid-567,fid-567,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+fid-568,4,fid-568,fid-568,13,13,0,4,9,0,4,0,0,0,0,0,0,0
+fid-57,4,fid-57,fid-57,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-570,3,fid-570,fid-570,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+fid-573,4,fid-573,fid-573,9,9,0,5,4,0,5,0,0,0,0,0,0,0
+fid-578,3,fid-578,fid-578,15,15,0,6,9,0,6,0,0,0,0,0,0,0
+fid-579,4,fid-579,fid-579,10,10,0,4,6,0,4,0,0,0,0,0,0,0
+fid-58,4,fid-58,fid-58,11,11,0,7,4,0,7,0,0,0,0,0,0,0
+fid-581,4,fid-581,fid-581,11,11,0,5,6,0,5,0,0,0,0,0,0,0
+fid-582,4,fid-582,fid-582,13,13,0,8,5,0,8,0,0,0,0,0,0,0
+fid-583,3,fid-583,fid-583,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+fid-584,3,fid-584,fid-584,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+fid-59,4,fid-59,fid-59,9,9,0,5,4,0,5,0,0,0,0,0,0,0
+fid-590,3,fid-590,fid-590,15,15,0,7,8,0,7,0,0,0,0,0,0,0
+fid-591,3,fid-591,fid-591,15,15,0,6,9,0,6,0,0,0,0,0,0,0
+fid-595,4,fid-595,fid-595,8,8,0,4,4,0,4,0,0,0,0,0,0,0
+fid-598,4,fid-598,fid-598,17,17,0,6,11,0,6,0,0,0,0,0,0,0
+fid-599,4,fid-599,fid-599,17,17,0,4,13,0,4,0,0,0,0,0,0,0
+fid-60,4,fid-60,fid-60,8,8,0,6,2,0,5,0,1,1,0,0,1,0
+fid-601,4,fid-601,fid-601,9,9,0,0,9,0,0,0,0,0,0,0,0,0
+fid-605,4,fid-605,fid-605,8,8,0,1,6,1,1,0,0,0,0,0,0,0
+fid-607,4,fid-607,fid-607,14,14,0,2,11,1,2,0,0,0,0,0,0,0
+fid-610,4,fid-610,fid-610,15,15,0,3,12,0,3,0,0,0,0,0,0,0
+fid-611,4,fid-611,fid-611,15,15,0,4,11,0,4,0,0,0,0,0,0,0
+fid-614,4,fid-614,fid-614,10,10,0,2,8,0,2,0,0,0,0,0,0,0
+fid-615,4,fid-615,fid-615,10,10,0,2,8,0,2,0,0,0,0,0,0,0
+fid-616,4,fid-616,fid-616,10,10,0,2,8,0,2,0,0,0,0,0,0,0
+fid-62,3,fid-62,fid-62,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+fid-622,4,fid-622,fid-622,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+fid-625,4,fid-625,fid-625,19,19,0,0,5,14,0,0,0,0,0,0,0,0
+fid-626,3,fid-626,fid-626,19,19,0,2,7,10,2,0,0,0,0,0,0,0
+fid-627,3,fid-627,fid-627,9,9,0,2,4,3,2,0,0,0,0,0,0,0
+fid-628,3,fid-628,fid-628,9,9,0,3,3,3,3,0,0,0,0,0,0,0
+fid-629,3,fid-629,fid-629,18,18,0,2,12,4,2,0,0,0,0,0,0,0
+fid-63,4,fid-63,fid-63,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+fid-630,3,fid-630,fid-630,18,18,0,4,9,5,4,0,0,0,0,0,0,0
+fid-631,3,fid-631,fid-631,18,18,0,4,11,3,4,0,0,0,0,0,0,0
+fid-632,3,fid-632,fid-632,12,12,0,3,5,4,3,0,0,0,0,0,0,0
+fid-634,4,fid-634,fid-634,12,12,0,3,7,2,3,0,0,0,0,0,0,0
+fid-635,4,fid-635,fid-635,18,18,0,9,6,3,9,0,0,0,0,0,0,0
+fid-636,3,fid-636,fid-636,18,18,0,6,9,3,6,0,0,0,0,0,0,0
+fid-637,3,fid-637,fid-637,18,18,0,5,11,2,5,0,0,0,0,0,0,0
+fid-638,3,fid-638,fid-638,18,18,0,6,8,4,6,0,0,0,0,0,0,0
+fid-639,3,fid-639,fid-639,17,17,0,4,10,3,4,0,0,0,0,0,0,0
+fid-64,4,fid-64,fid-64,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+fid-640,3,fid-640,fid-640,18,18,0,4,10,4,4,0,0,0,0,0,0,0
+fid-641,3,fid-641,fid-641,18,18,0,6,8,4,6,0,0,0,0,0,0,0
+fid-642,4,fid-642,fid-642,18,18,0,4,10,4,4,0,0,0,0,0,0,0
+fid-643,4,fid-643,fid-643,18,18,0,8,8,2,8,0,0,0,0,0,0,0
+fid-644,4,fid-644,fid-644,18,18,0,7,6,5,7,0,0,0,0,0,0,0
+fid-645,4,fid-645,fid-645,18,18,0,10,7,1,10,0,0,0,0,0,0,0
+fid-646,3,fid-646,fid-646,12,12,0,2,6,4,2,0,0,0,0,0,0,0
+fid-647,3,fid-647,fid-647,12,12,0,1,4,7,1,0,0,0,0,0,0,0
+fid-648,3,fid-648,fid-648,12,12,0,3,5,4,3,0,0,0,0,0,0,0
+fid-65,4,fid-65,fid-65,9,9,0,6,3,0,6,0,0,0,0,0,0,0
+fid-650,3,fid-650,fid-650,9,9,0,4,3,2,4,0,0,0,0,0,0,0
+fid-651,3,fid-651,fid-651,9,9,0,5,1,3,5,0,0,0,0,0,0,0
+fid-653,3,fid-653,fid-653,12,12,0,5,3,4,5,0,0,0,0,0,0,0
+fid-654,4,fid-654,fid-654,18,18,0,7,7,4,7,0,0,0,0,0,0,0
+fid-656,4,fid-656,fid-656,12,12,0,5,6,1,5,0,0,0,0,0,0,0
+fid-657,4,fid-657,fid-657,12,12,0,3,7,2,3,0,0,0,0,0,0,0
+fid-658,4,fid-658,fid-658,12,12,0,4,7,1,4,0,0,0,0,0,0,0
+fid-659,4,fid-659,fid-659,12,12,0,5,3,4,5,0,0,0,0,0,0,0
+fid-66,4,fid-66,fid-66,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-660,4,fid-660,fid-660,10,10,0,0,3,7,0,0,0,0,0,0,0,0
+fid-661,3,fid-661,fid-661,20,20,0,4,8,8,4,0,0,0,0,0,0,0
+fid-662,3,fid-662,fid-662,20,20,0,6,11,3,6,0,0,0,0,0,0,0
+fid-663,3,fid-663,fid-663,19,19,0,4,12,3,4,0,0,0,0,0,0,0
+fid-664,4,fid-664,fid-664,15,15,0,3,8,4,3,0,0,0,0,0,0,0
+fid-665,3,fid-665,fid-665,18,18,0,6,8,4,6,0,0,0,0,0,0,0
+fid-666,3,fid-666,fid-666,18,18,0,3,10,5,3,0,0,0,0,0,0,0
+fid-667,3,fid-667,fid-667,17,17,0,5,11,1,5,0,0,0,0,0,0,0
+fid-668,3,fid-668,fid-668,18,18,0,4,10,4,4,0,0,0,0,0,0,0
+fid-669,3,fid-669,fid-669,18,18,0,3,12,3,3,0,0,0,0,0,0,0
+fid-670,3,fid-670,fid-670,19,19,0,6,8,5,6,0,0,0,0,0,0,0
+fid-671,3,fid-671,fid-671,19,19,0,5,8,6,5,0,0,0,0,0,0,0
+fid-672,3,fid-672,fid-672,20,20,0,2,13,5,2,0,0,0,0,0,0,0
+fid-676,4,fid-676,fid-676,14,14,0,14,0,0,14,0,0,0,0,0,0,0
+fid-677,3,fid-677,fid-677,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+fid-681,4,fid-681,fid-681,9,9,0,6,3,0,6,0,0,0,0,0,0,0
+fid-683,4,fid-683,fid-683,15,15,0,11,4,0,11,0,0,0,0,0,0,0
+fid-684,4,fid-684,fid-684,10,10,0,9,1,0,9,0,0,0,0,0,0,0
+fid-685,4,fid-685,fid-685,10,10,0,9,1,0,9,0,0,0,0,0,0,0
+fid-686,4,fid-686,fid-686,10,10,0,8,2,0,8,0,0,0,0,0,0,0
+fid-687,4,fid-687,fid-687,10,10,0,9,1,0,9,0,0,0,0,0,0,0
+fid-688,4,fid-688,fid-688,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+fid-689,4,fid-689,fid-689,9,9,0,6,3,0,6,0,0,0,0,0,0,0
+fid-692,3,fid-692,fid-692,15,15,0,0,12,3,0,0,0,0,0,0,0,0
+fid-693,3,fid-693,fid-693,15,15,0,1,12,2,1,0,0,0,0,0,0,0
+fid-694,3,fid-694,fid-694,18,18,0,1,12,5,1,0,0,0,0,0,0,0
+fid-695,3,fid-695,fid-695,15,15,0,0,13,2,0,0,0,0,0,0,0,0
+fid-697,4,fid-697,fid-697,13,13,0,1,11,1,1,0,0,0,0,0,0,0
+fid-698,3,fid-698,fid-698,16,16,0,1,13,2,1,0,0,0,0,0,0,0
+fid-700,4,fid-700,fid-700,18,18,0,2,14,2,2,0,0,0,0,0,0,0
+fid-701,3,fid-701,fid-701,18,18,0,0,13,5,0,0,0,0,0,0,0,0
+fid-702,3,fid-702,fid-702,17,17,0,2,15,0,2,0,0,0,0,0,0,0
+fid-703,3,fid-703,fid-703,17,17,0,1,13,3,1,0,0,0,0,0,0,0
+fid-704,3,fid-704,fid-704,17,17,0,1,13,3,1,0,0,0,0,0,0,0
+fid-705,3,fid-705,fid-705,17,17,0,1,15,1,1,0,0,0,0,0,0,0
+fid-706,3,fid-706,fid-706,17,17,0,2,13,2,2,0,0,0,0,0,0,0
+fid-707,4,fid-707,fid-707,17,17,0,2,14,1,2,0,0,0,0,0,0,0
+fid-708,3,fid-708,fid-708,14,14,0,1,12,1,1,0,0,0,0,0,0,0
+fid-709,4,fid-709,fid-709,17,17,0,1,15,1,1,0,0,0,0,0,0,0
+fid-710,4,fid-710,fid-710,14,14,0,1,11,2,1,0,0,0,0,0,0,0
+fid-712,3,fid-712,fid-712,19,19,0,5,12,2,5,0,0,0,0,0,0,0
+fid-714,4,fid-714,fid-714,10,10,0,4,6,0,4,0,0,0,0,0,0,0
+fid-715,4,fid-715,fid-715,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+fid-716,4,fid-716,fid-716,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+fid-717,4,fid-717,fid-717,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+fid-718,4,fid-718,fid-718,7,7,0,2,5,0,2,0,0,0,0,0,0,0
+fid-720,4,fid-720,fid-720,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fid-721,4,fid-721,fid-721,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+fid-722,4,fid-722,fid-722,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+fid-74,3,fid-74,fid-74,15,15,0,3,12,0,3,0,0,0,0,0,0,0
+fid-75,3,fid-75,fid-75,19,19,0,3,16,0,3,0,0,0,0,0,0,0
+fid-90,3,fid-90,fid-90,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fina-nagu-1,4,Fina Nagu 1,Fina Nagu 1,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fina-nagu-2,4,Fina Nagu 2,Fina Nagu 2,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+fina-nagu-3,4,Fina Nagu 3,Fina Nagu 3,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+fina-nagu-4,4,Fina Nagu 4,Fina Nagu 4,3,3,0,3,0,0,2,1,0,1,0,0,0,0
+fonualei-south,3,Fonualei South,Fonualei South,8,8,0,7,1,0,7,0,0,0,0,0,0,0
+forecast-seamount,3,Forecast Seamount,Forecast Seamount,9,9,0,7,2,0,7,0,0,0,0,0,0,0
+fukutoku-seamount,3,Fukutoku Seamount,Fukutoku Seamount,4,4,0,2,2,0,2,0,0,0,0,0,0,0
+futagoyama,3,Futagoyama,Futagoyama,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+gajajima,3,Gajajima,Gajajima,9,9,0,2,6,1,2,0,0,0,0,0,0,0
+gamble-c1,3,Gamble C1,Gamble C1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+garove-island,3,Garove Island,ガロベ島,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+genroku-seamount,4,Genroku Seamount,Genroku Seamount,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+getsuyo-seamount,3,Getsuyo Seamount,Getsuyo Seamount,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+giljanes,4,Giljanes,Giljanes,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+gima-hill,3,Gima Hill,Gima Hill,10,10,0,3,7,0,3,0,0,0,0,0,0,0
+grover-seamount,3,Grover Seamount,Grover Seamount,9,9,0,5,4,0,5,0,0,0,0,0,0,0
+hachijo-kojima,3,Hachijo-Kojima,Hachijo-Kojima,15,15,0,5,10,0,5,0,0,0,0,0,0,0
+hatoma-knoll,3,Hatoma Knoll,Hatoma Knoll,11,11,0,2,9,0,2,0,0,0,0,0,0,0
+haungaroa,3,Haungaroa,Haungaroa,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+hautere,4,Hautere,Hautere,15,15,0,6,7,2,6,0,0,0,0,0,0,0
+havre-rock,3,Havre Rock,Havre Rock,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+havre-trough-29-91s,4,Havre Trough 29.91S,Havre Trough 29.91S,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+hazel-holme-bank,4,Hazel Holme Bank,Hazel Holme Bank,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healy-cone,3,Healy (Cone),Healy (Cone),0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healy-ne-caldera,3,Healy (NE Caldera),Healy (NE Caldera),0,0,0,0,0,0,0,0,0,0,0,0,0,0
+healy-sw-caldera,3,Healy (SW Caldera),Healy (SW Caldera),0,0,0,0,0,0,0,0,0,0,0,0,0,0
+higashi-shin-sone,3,Higashi-Shin Sone,Higashi-Shin Sone,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+hiki-sone,3,Hiki Sone,Hiki Sone,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+hinetapeka,3,Hinetapeka,Hinetapeka,4,4,0,1,3,0,1,0,0,0,0,0,0,0
+hirase,3,Hirase,Hirase,13,13,0,5,8,0,5,0,0,0,0,0,0,0
+hoei-seamount,4,Hoei Seamount,Hoei Seamount,4,4,0,1,3,0,1,0,0,0,0,0,0,0
+horeki-seamount,4,Horeki Seamount,Horeki Seamount,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+hsiaolanyu,4,Hsiaolanyu,小蘭嶼,11,11,0,2,9,0,2,0,0,0,0,0,0,0
+huapinghsu,3,Huapinghsu,Huapinghsu,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+humpback,4,Humpback,Humpback,16,16,0,3,11,2,3,0,0,0,0,0,0,0
+ie-bank,3,Ie Bank,Ie Bank,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+iheya-bank,3,Iheya Bank,Iheya Bank,13,13,0,4,9,0,4,0,0,0,0,0,0,0
+iheya-knolls,4,Iheya Knolls,Iheya Knolls,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+iheya-minor-ridge,4,Iheya Minor Ridge,Iheya Minor Ridge,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+iheya-north-knoll,3,Iheya North Knoll,Iheya North Knoll,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+inabajima,3,Inabajima,Inabajima,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+inaho-knoll,4,Inaho Knoll,Inaho Knoll,9,9,0,1,5,3,1,0,0,0,0,0,0,0
+irabu-knoll,3,Irabu Knoll,Irabu Knoll,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+iriomote-knoll,4,Iriomote Knoll,Iriomote Knoll,12,12,0,3,9,0,3,0,0,0,0,0,0,0
+ishigaki-knoll,4,Ishigaki Knoll,Ishigaki Knoll,12,12,0,3,9,0,3,0,0,0,0,0,0,0
+isla-darwin,4,Isla Darwin,Isla Darwin,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+isla-wolc,4,Isla Wolc,Isla Wolc,13,13,0,7,6,0,7,0,0,0,0,0,0,0
+izena-bank,3,Izena Bank,Izena Bank,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+izena-hole,3,Izena Hole,伊是名海穴,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+izena-knoll,4,Izena Knoll,Izena Knoll,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+izu-bonin-arc-28-57n,4,Izu-Bonin Arc 28.57N,Izu-Bonin Arc 28.57N,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+izu-bonin-arc-30-22n,4,Izu-Bonin Arc 30.22N,Izu-Bonin Arc 30.22N,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+izu-bonin-arc-31-04n,4,Izu-Bonin Arc 31.04N,Izu-Bonin Arc 31.04N,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+izu-bonin-arc-31-11n,4,Izu-Bonin Arc 31.11N,Izu-Bonin Arc 31.11N,13,13,0,3,10,0,3,0,0,0,0,0,0,0
+izu-bonin-arc-31-72n,4,Izu-Bonin Arc 31.72N,Izu-Bonin Arc 31.72N,16,16,0,6,10,0,6,0,0,0,0,0,0,0
+izu-bonin-arc-31-79n,4,Izu-Bonin Arc 31.79N,Izu-Bonin Arc 31.79N,18,18,0,5,13,0,5,0,0,0,0,0,0,0
+izu-bonin-arc-32-02n,4,Izu-Bonin Arc 32.02N,Izu-Bonin Arc 32.02N,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+izu-bonin-arc-32-43n,4,Izu-Bonin Arc 32.43N,Izu-Bonin Arc 32.43N,9,9,0,0,9,0,0,0,0,0,0,0,0,0
+izu-bonin-arc-32-47n,4,Izu-Bonin Arc 32.47N,Izu-Bonin Arc 32.47N,9,9,0,0,9,0,0,0,0,0,0,0,0,0
+izu-bonin-arc-32-67n,3,Izu-Bonin Arc 32.67N,Izu-Bonin Arc 32.67N,9,9,0,0,9,0,0,0,0,0,0,0,0,0
+jokyo-seamount,4,Jokyo Seamount,Jokyo Seamount,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+joo-seamount,4,Joo Seamount,Joo Seamount,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+kan-ei-seamount,4,Kan-Ei Seamount,Kan-Ei Seamount,9,9,0,0,9,0,0,0,0,0,0,0,0,0
+kan-none-knoll,3,Kan'none Knoll,Kan'none Knoll,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+kana-keoki,3,Kana Keoki,Kana Keoki,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+kana-keoki-west,3,Kana Keoki (West),Kana Keoki (West),10,10,0,6,4,0,6,0,0,0,0,0,0,0
+kanbun-seamount,4,Kanbun Seamount,Kanbun Seamount,6,6,0,1,5,0,1,0,0,0,0,0,0,0
+kappa-sone,3,Kappa Sone,Kappa Sone,10,10,0,3,7,0,3,0,0,0,0,0,0,0
+kappa-sone-caldera,3,Kappa Sone Caldera,Kappa Sone Caldera,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+kawalusu,3,Kawalusu,Kawalusu,15,15,0,5,10,0,5,0,0,0,0,0,0,0
+kawio-barat,3,Kawio Barat,Kawio Barat,9,9,0,4,4,1,4,0,0,0,0,0,0,0
+kayo-seamount,3,Kayo Seamount,火曜海山,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+keicho-seamount,4,Keicho Seamount,Keicho Seamount,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+kemp-caldera,3,Kemp Caldera,Kemp Caldera,14,14,0,2,12,0,2,0,0,0,0,0,0,0
+kenken-yama,3,Kenken Yama,Kenken Yama,15,15,0,3,12,0,3,0,0,0,0,0,0,0
+kermadec-arc-29-16s,3,Kermadec Arc 29.16S,Kermadec Arc 29.16S,7,7,0,5,2,0,5,0,0,0,0,0,0,0
+kermadec-arc-at-24-5s,3,Kermadec Arc at 24.5°S,Kermadec Arc at 24.5°S,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+kibblewhite,4,Kibblewhite,Kibblewhite,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+kinyo-seamount-ne-peak,4,Kinyo Seamount NE Peak,Kinyo Seamount NE Peak,9,9,0,5,4,0,5,0,0,0,0,0,0,0
+kinyo-seamount-sw-peak,4,Kinyo Seamount SW Peak,Kinyo Seamount SW Peak,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+kobisho,4,Kobisho,Kobisho,8,8,0,4,4,0,4,0,0,0,0,0,0,0
+kogajajima,3,Kogajajima,Kogajajima,9,9,0,3,5,1,3,0,0,0,0,0,0,0
+kubura-knoll,4,Kubura Knoll,Kubura Knoll,11,11,0,2,8,1,2,0,0,0,0,0,0,0
+kuiwai,3,Kuiwai,Kuiwai,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+kulo-lasi,3,Kulo Lasi,Kulo Lasi,10,10,0,7,3,0,7,0,0,0,0,0,0,0
+kume-hole,4,Kume Hole,Kume Hole,10,10,0,2,8,0,2,0,0,0,0,0,0,0
+kuril-arc-45-43n,3,Kuril Arc 45.43N,Kuril Arc 45.43N,18,18,0,0,8,10,0,0,0,0,0,0,0,0
+kuril-arc-49-47n,3,Kuril Arc 49.47N,Kuril Arc 49.47N,12,12,0,4,0,8,4,0,0,0,0,0,0,0
+kuril-arc-at-45-0n,3,Kuril Arc at 45.0°N,Kuril Arc at 45.0°N,13,13,0,0,7,6,0,0,0,0,0,0,0,0
+kurose-nishi-hole,3,Kurose Nishi Hole,黒瀬西海穴,15,15,0,1,14,0,1,0,0,0,0,0,0,0
+l-esperance-rock,3,L'Esperance Rock,L'Esperance Rock,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+lau-basin-18-29s,4,Lau Basin 18.29S,Lau Basin 18.29S,8,8,0,7,1,0,7,0,0,0,0,0,0,0
+lau-basin-18-73s,4,Lau Basin 18.73S,Lau Basin 18.73S,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+lau-basin-19-12s,4,Lau Basin 19.12S,Lau Basin 19.12S,8,8,0,7,1,0,7,0,0,0,0,0,0,0
+lau-basin-19-35s,4,Lau Basin 19.35S,Lau Basin 19.35S,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+lau-basin-21-34s,4,Lau Basin 21.34S,Lau Basin 21.34S,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+leskov-island,3,Leskov Island,Leskov Island,18,18,0,0,15,3,0,0,0,0,0,0,0,0
+liancourt-rocks-takeshima-dokdo,4,Liancourt Rocks (Takeshima/Dokdo),Liancourt Rocks (Takeshima/Dokdo),9,9,0,2,7,0,2,0,0,0,0,0,0,0
+lipang,3,Lipang,Lipang,11,11,0,5,6,0,5,0,0,0,0,0,0,0
+little-barrier,4,Little Barrier,Little Barrier,14,14,0,7,7,0,5,1,1,2,0,0,0,0
+mabudis-siayan,4,Mabudis-Siayan,Mabudis-Siayan,8,8,0,6,2,0,6,0,0,0,0,0,0,0
+manji-seamount,4,Manji Seamount,Manji Seamount,7,7,0,2,5,0,2,0,0,0,0,0,0,0
+meireki-seamount,4,Meireki Seamount,Meireki Seamount,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+menez-gwen,3,Menez Gwen,Menez Gwen,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+mienhuayu,3,Mienhuayu,Mienhuayu,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+mikura-seamount,3,Mikura Seamount,御蔵海山,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+minami-ensei-knoll,3,Minami-Ensei Knoll,南奄西海丘,5,5,0,2,2,1,2,0,0,0,0,0,0,0
+miyako-hole,4,Miyako Hole,Miyako Hole,15,15,0,5,10,0,5,0,0,0,0,0,0,0
+mokohinau-islands-east,4,Mokohinau Islands (East),Mokohinau Islands (East),14,14,0,7,7,0,7,0,0,0,0,0,0,0
+mokohinau-islands-west,4,Mokohinau Islands (West),Mokohinau Islands (West),14,14,0,7,7,0,7,0,0,0,0,0,0,0
+mokuyo-seamount,3,Mokuyo Seamount,木曜海山,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+moutohora-island,3,Moutohora Island,Moutohora Island,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+naka-no-sone,3,Naka-no-Sone,Naka-no-Sone,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+ne-anatahan,3,NE Anatahan,NE Anatahan,13,13,0,8,5,0,8,0,0,0,0,0,0,0
+new-hebrides-arc-16-99s,3,New Hebrides Arc 16.99S,New Hebrides Arc 16.99S,11,11,0,6,5,0,5,1,0,1,0,0,0,0
+new-hebrides-arc-17-16s,3,New Hebrides Arc 17.16S,New Hebrides Arc 17.16S,16,16,0,9,7,0,6,3,0,3,0,0,0,1
+new-hebrides-arc-17-42s,3,New Hebrides Arc 17.42S,New Hebrides Arc 17.42S,16,16,0,10,6,0,10,0,0,0,0,0,0,0
+new-world-seamount,4,New World Seamount,New World Seamount,9,9,0,7,2,0,7,0,0,0,0,0,0,0
+ngatoroirangi,3,Ngatoroirangi,Ngatoroirangi,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+nichiyo-seamount,4,Nichiyo Seamount,Nichiyo Seamount,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+nigori-sone,3,Nigori Sone,Nigori Sone,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+niijima-uranose-caldera,3,Niijima-Uranose Caldera,Niijima-Uranose Caldera,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+nishi-jokyo-seamount,4,Nishi-Jokyo Seamount,Nishi-Jokyo Seamount,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+nishi-joo-seamount,4,Nishi-Joo Seamount,Nishi-Joo Seamount,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+nishi-kurose-knolls,4,Nishi-Kurose Knolls,Nishi-Kurose Knolls,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+nishi-shin-sone,3,Nishi-Shin Sone,Nishi-Shin Sone,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+nishi-torishima-knolls-daiyon-daigo,4,"Nishi-Torishima Knolls (Daiyon, Daigo)","Nishi-Torishima Knolls (Daiyon, Daigo)",9,5,4,2,7,0,2,0,0,0,0,0,0,0
+north-fiji-basin-16-95s,4,North Fiji Basin 16.95S,North Fiji Basin 16.95S,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+north-fiji-basin-21-53s,4,North Fiji Basin 21.53S,North Fiji Basin 21.53S,5,5,0,3,2,0,3,0,0,0,0,0,0,0
+north-kawio,3,North Kawio,North Kawio,15,15,0,7,8,0,7,0,0,0,0,0,0,0
+nw-guam,4,NW Guam,NW Guam,6,6,0,4,2,0,4,0,0,0,0,0,0,0
+nw-zealandia,3,NW Zealandia,NW Zealandia,13,13,0,7,6,0,7,0,0,0,0,0,0,0
+ogoshi-spur,3,Ogoshi Spur,Ogoshi Spur,15,15,0,5,10,0,5,0,0,0,0,0,0,0
+okinoerabu-knoll,3,Okinoerabu Knoll,Okinoerabu Knoll,13,13,0,6,7,0,6,0,0,0,0,0,0,0
+oliver-speight,4,Oliver-Speight,Oliver-Speight,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+onoharajima,3,Onoharajima,Onoharajima,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+orca,3,Orca,Orca,18,18,0,1,13,4,1,0,0,0,0,0,0,0
+oshima-kojima,3,Oshima Kojima,Oshima Kojima,17,17,0,5,9,3,5,0,0,0,0,0,0,0
+pengchiahsu,3,Pengchiahsu,Pengchiahsu,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+penguin-island,3,Penguin Island,Penguin Island,16,16,0,2,7,7,1,0,1,1,0,0,0,0
+pika,4,Pika,Pika,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+pinta-bank,4,Pinta Bank,Pinta Bank,9,9,0,5,4,0,5,0,0,0,0,0,0,0
+poyo,4,Poyo,Poyo,8,8,0,4,4,0,4,0,0,0,0,0,0,0
+putoto,3,Putoto,Putoto,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+quest,3,Quest,Quest,12,12,0,1,10,1,1,0,0,0,0,0,0,0
+rakahore,3,Rakahore,Rakahore,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+raoul-sw,3,Raoul SW,Raoul SW,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+rapuhia,4,Rapuhia,Rapuhia,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+rikka-seamount,4,Rikka Seamount,Rikka Seamount,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+roca-redonda,3,Roca Redonda,Roca Redonda,9,9,0,6,3,0,6,0,0,0,0,0,0,0
+rose-atoll,4,Rose Atoll,Rose Atoll,9,9,0,6,3,0,5,1,0,1,0,0,0,0
+rumble-ii-east,4,Rumble II East,Rumble II East,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+rumble-ii-west,4,Rumble II West,Rumble II West,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+rumble-iv,3,Rumble IV,Rumble IV,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+rungapapa-knoll,3,Rungapapa Knoll,Rungapapa Knoll,10,10,0,6,4,0,6,0,0,0,0,0,0,0
+ryukyu-arc-27-44n,4,Ryukyu Arc 27.44N,Ryukyu Arc 27.44N,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+sango-sone,3,Sango Sone,Sango Sone,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+sarigan,3,Sarigan,Sarigan,13,13,0,8,5,0,8,0,0,0,0,0,0,0
+sawa-seamount,4,Sawa Seamount,Sawa Seamount,9,9,0,5,4,0,5,0,0,0,0,0,0,0
+seamount-jf6,4,Seamount JF6,Seamount JF6,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+seamount-x,3,Seamount X,Seamount X,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+senkaku-islands,4,Senkaku Islands,尖閣諸島,8,8,0,4,4,0,3,0,1,1,0,0,0,0
+seven-sisters,3,Seven Sisters,Seven Sisters,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+shirahama-bank,3,Shirahama Bank,Shirahama Bank,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+shiribeshi-seamount,4,Shiribeshi Seamount,Shiribeshi Seamount,9,9,0,0,5,4,0,0,0,0,0,0,0,0
+shoho-seamount,4,Shoho Seamount,Shoho Seamount,9,9,0,0,9,0,0,0,0,0,0,0,0,0
+shotoku-seamount,4,Shotoku Seamount,Shotoku Seamount,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+silent-ii-east,4,Silent II East,Silent II East,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+silent-ii-west,4,Silent II West,Silent II West,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+solwara-17,3,Solwara 17,Solwara 17,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+solwara-19,4,Solwara 19,Solwara 19,14,14,0,6,8,0,6,0,0,0,0,0,0,0
+sonne,4,Sonne,Sonne,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+soufu-seamount,3,Soufu Seamount,Soufu Seamount,9,9,0,1,8,0,1,0,0,0,0,0,0,0
+soufu-seamount-caldera,3,Soufu Seamount Caldera,孀婦海山カルデラ,9,9,0,2,7,0,2,0,0,0,0,0,0,0
+south-daikoku,3,South Daikoku,South Daikoku,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+southern-caldera,4,Southern Caldera,Southern Caldera,10,10,0,8,2,0,8,0,0,0,0,0,0,0
+suiyo-east-peak,4,Suiyo East Peak,Suiyo East Peak,5,5,0,2,3,0,2,0,0,0,0,0,0,0
+suiyo-seamount,3,Suiyo Seamount,水曜海山,5,5,0,1,4,0,1,0,0,0,0,0,0,0
+sun-ray-seamount,4,Sun Ray Seamount,Sun Ray Seamount,6,6,0,5,1,0,5,0,0,0,0,0,0,0
+sw-pagan,4,SW Pagan,SW Pagan,11,11,0,6,5,0,6,0,0,0,0,0,0,0
+sw-syoyo,4,SW Syoyo,SW Syoyo,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+syoyo-seamount,3,Syoyo Seamount,Syoyo Seamount,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tafahi,3,Tafahi,Tafahi,17,17,0,11,6,0,8,3,0,3,0,0,0,0
+tairajima,3,Tairajima,Tairajima,9,9,0,5,4,0,5,0,0,0,0,0,0,0
+takara-jima-caldera,3,Takara-jima Caldera,宝島カルデラ,9,9,0,6,3,0,5,1,0,1,0,0,0,1
+tangaroa,3,Tangaroa,Tangaroa,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tarama-knoll,3,Tarama Knoll,Tarama Knoll,9,9,0,3,6,0,3,0,0,0,0,0,0,0
+tawara-sone,3,Tawara Sone,Tawara Sone,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+ten-na-seamount,4,Ten'na Seamount,Ten'na Seamount,4,4,0,0,4,0,0,0,0,0,0,0,0,0
+thompson,4,Thompson,Thompson,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+tofua-arc-at-16-7s,3,Tofua Arc at 16.7°S,Tofua Arc at 16.7°S,14,14,0,8,6,0,8,0,0,0,0,0,0,0
+tofua-arc-at-17-6s,3,Tofua Arc at 17.6°S,Tofua Arc at 17.6°S,17,17,0,12,5,0,11,0,1,1,0,0,0,1
+tofua-arc-at-17-8s,3,Tofua Arc at 17.8°S,Tofua Arc at 17.8°S,17,17,0,12,5,0,12,0,0,0,0,0,0,0
+tofua-arc-at-19-9s,3,Tofua Arc at 19.9°S,Tofua Arc at 19.9°S,8,8,0,7,1,0,7,0,0,0,0,0,0,0
+tofua-arc-at-22-1s,3,Tofua Arc at 22.1°S,Tofua Arc at 22.1°S,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+tofua-arc-at-22-2s,3,Tofua Arc at 22.2°S,Tofua Arc at 22.2°S,7,7,0,4,3,0,4,0,0,0,0,0,0,0
+tofua-arc-at-22-5s,4,Tofua Arc at 22.5°S,Tofua Arc at 22.5°S,7,7,0,3,4,0,3,0,0,0,0,0,0,0
+tofua-arc-at-22-6s,3,Tofua Arc at 22.6°S,Tofua Arc at 22.6°S,7,7,0,1,6,0,1,0,0,0,0,0,0,0
+toku,3,Toku,Toku,14,14,0,9,5,0,9,0,0,0,0,0,0,0
+tonga-arc-16-54s,3,Tonga Arc 16.54S,Tonga Arc 16.54S,14,14,0,7,7,0,6,1,0,1,0,0,0,0
+tonga-arc-16-96s,3,Tonga Arc 16.96S,Tonga Arc 16.96S,14,14,0,9,5,0,9,0,0,0,0,0,0,0
+tonga-arc-17-25s,3,Tonga Arc 17.25S,Tonga Arc 17.25S,14,14,0,8,6,0,8,0,0,0,0,0,0,0
+tonga-arc-21-81s,3,Tonga Arc 21.81S,Tonga Arc 21.81S,7,7,0,6,1,0,6,0,0,0,0,0,0,0
+tonga-arc-22-97s,4,Tonga Arc 22.97S,Tonga Arc 22.97S,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+tonga-arc-23-85s,4,Tonga Arc 23.85S,Tonga Arc 23.85S,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+toto-caldera,4,TOTO Caldera,TOTO Caldera,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+tracey-seamount,4,Tracey Seamount,Tracey Seamount,9,9,0,6,3,0,6,0,0,0,0,0,0,0
+tuhua-mayor-island,3,Tuhua (Mayor Island),Tuhua (Mayor Island),14,14,0,9,5,0,8,1,0,1,0,0,0,0
+u-volcanic-center,3,U Volcanic Center,U Volcanic Center,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+udonejima,3,Udonejima,Udonejima,10,10,0,5,5,0,5,0,0,0,0,0,0,0
+uotsuri-knoll,4,Uotsuri Knoll,Uotsuri Knoll,8,8,0,4,3,1,4,0,0,0,0,0,0,0
+v-volcanic-center,3,V Volcanic Center,V Volcanic Center,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+vavilov-seamount,4,Vavilov Seamount,Vavilov Seamount,12,12,0,4,6,2,4,0,0,0,0,0,0,0
+volcano-14-east-caldera,3,Volcano 14 East caldera,Volcano 14 East caldera,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+volcano-14-west-caldera,3,Volcano 14 West caldera,Volcano 14 West caldera,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+volcano-15,4,Volcano 15,Volcano 15,3,3,0,2,1,0,2,0,0,0,0,0,0,0
+volcano-16,3,Volcano 16,Volcano 16,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+volcano-4,3,Volcano 4,Volcano 4,7,7,0,2,5,0,2,0,0,0,0,0,0,0
+volcano-d,3,Volcano D,Volcano D,8,8,0,7,1,0,6,0,1,1,0,0,0,0
+volcano-l,3,Volcano L,Volcano L,17,17,0,11,6,0,10,1,0,1,0,0,0,0
+volcano-op-east,4,Volcano OP East,Volcano OP East,3,3,0,1,2,0,1,0,0,0,0,0,0,0
+volcano-op-west,4,Volcano OP West,Volcano OP West,3,3,0,1,2,0,1,0,0,0,0,0,0,0
+volcano-q,4,Volcano Q,Volcano Q,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+west-diamante,3,West Diamante,West Diamante,6,6,0,2,4,0,2,0,0,0,0,0,0,0
+west-guguan,4,West Guguan,West Guguan,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+west-rota,3,West Rota,West Rota,6,6,0,5,1,0,5,0,0,0,0,0,0,0
+west-saipan,3,West Saipan,West Saipan,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+west-sarigan,3,West Sarigan,West Sarigan,13,13,0,10,3,0,10,0,0,0,0,0,0,0
+west-syoyo,4,West Syoyo,West Syoyo,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+west-tinian,3,West Tinian,West Tinian,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+west-zealandia,3,West Zealandia,West Zealandia,13,13,0,9,4,0,9,0,0,0,0,0,0,0
+whakatane-seamount,3,Whakatane Seamount,Whakatane Seamount,14,14,0,8,6,0,8,0,0,0,0,0,0,0
+wright,3,Wright,Wright,3,3,0,3,0,0,3,0,0,0,0,0,0,0
+y-ami-north,4,Y'Ami-North,Y'Ami-North,8,8,0,5,3,0,5,0,0,0,0,0,0,0
+yokosuka,4,Yokosuka,Yokosuka,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+yoron-hole,3,Yoron Hole,Yoron Hole,9,9,0,4,5,0,4,0,0,0,0,0,0,0
+yuze,3,Yuze,Yuze,13,13,0,3,10,0,1,1,1,2,0,0,0,1
+zenikame,3,Zenikame,Zenikame,12,12,0,8,2,2,7,1,0,1,0,0,0,1
+zephyr-shoal,3,Zephyr Shoal,Zephyr Shoal,10,10,0,8,2,0,7,1,0,1,0,0,0,0

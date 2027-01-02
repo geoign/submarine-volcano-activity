@@ -13,6 +13,9 @@ const july = "survey-2026-07.html";
 const june = "survey-2026-06.html";
 const may = "survey-2026-05.html";
 const april = "survey-2026-04.html";
+const march = "survey-2026-03.html";
+const february = "survey-2026-02.html";
+const january = "survey-2026-01.html";
 const august = "survey-2026-08.html";
 const september = "survey-2026-09.html";
 const october = "survey-2026-10.html";
@@ -107,6 +110,27 @@ function overview(rows, scores, areas, names) {
       el("div",{class:"jumps"},link(april+"#rungapapa-knoll_20260414_S2C_129",bi("14 April · Bay of Plenty","4月14日 · プレンティ湾")),
         link(april+"#new-hebrides-arc-16-99s_20260407_L8_081",bi("7 April · off Tongariki, Vanuatu","4月7日 · バヌアツのトンガリキ島沖")),
         link(april+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"march-2026"},
+      el("h3", {}, link(march,bi("March 2026 · Tier 3 and 4","2026年3月 · Tier 3・4の調査"))),
+      text("p",bi("48 candidates from 5,849 passes, without clear evidence of volcanic discoloration or pumice. Pale water off Bridgeman Island on 28 March left the shore, as on earlier days.",
+        "5,849通過のうち48件を判読しました。火山性の変色水や軽石と判断できる証拠は得られませんでした。3月28日のブリッジマン島の淡い水は、それまでの月と同じ岸から出ていました。"),"summary"),
+      el("div",{class:"jumps"},link(march+"#bridgeman-island_20260328_S2B_95",bi("28 March · Bridgeman Island","3月28日 · ブリッジマン島")),
+        link(march+"#fid-64_20260308_S2C_29",bi("8 March · fid-64","3月8日 · fid-64")),
+        link(march+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"february-2026"},
+      el("h3", {}, link(february,bi("February 2026 · Tier 3 and 4","2026年2月 · Tier 3・4の調査"))),
+      text("p",bi("36 candidates from 5,386 passes, without clear evidence of volcanic discoloration or pumice. Green filaments on two dates, one of them in the Lau Basin, are probably floating plankton or algae.",
+        "5,386通過のうち36件を判読しました。火山性の変色水や軽石と判断できる証拠は得られませんでした。ラウ海盆など2件に写る緑の筋は浮遊するプランクトンか藻類とみられます。"),"summary"),
+      el("div",{class:"jumps"},link(february+"#fid-60_20260213_L9_070",bi("13 February · Lau Basin","2月13日 · ラウ海盆")),
+        link(february+"#fid-456_20260213_L9_070",bi("13 February · fid-456","2月13日 · fid-456")),
+        link(february+"#files",bi("Coverage and tables","観測範囲とCSV")))),
+    el("div", {class:"card", id:"january-2026"},
+      el("h3", {}, link(january,bi("January 2026 · Tier 3 and 4","2026年1月 · Tier 3・4の調査"))),
+      text("p",bi("39 candidates from 6,295 passes, without clear evidence of volcanic discoloration or pumice. A ring 1.9 km across on the seabed shows through the sea at fid-433, in the northern Tonga arc.",
+        "6,295通過のうち39件を判読しました。火山性の変色水や軽石と判断できる証拠は得られませんでした。北トンガ弧のfid-433では、海底にある直径1.9 kmの輪が透けて写っています。"),"summary"),
+      el("div",{class:"jumps"},link(january+"#fid-433_20260121_L9_069",bi("21 January · fid-433","1月21日 · fid-433")),
+        link(january+"#fid-632_20260121_L8_102",bi("21 January · off Urup","1月21日 · ウルップ島沖")),
+        link(january+"#files",bi("Coverage and tables","観測範囲とCSV")))),
     el("div", {class:"card"},
       el("h3", {}, link("retrospective.html", bi("Four areas · 1972–2026", "4区域の遡及調査 · 1972–2026年"))),
       text("p", bi("Of 10,407 Landsat and Sentinel-2 passes, 149 were flagged and reviewed. None of the 83 new candidates was confirmed to be volcanic.",
@@ -194,6 +218,12 @@ function overview(rows, scores, areas, names) {
     ["2026-05/passes", "May 2026 · all passes", "2026年5月の全通過"],
     ["2026-04/candidates", "April 2026 · readings", "2026年4月の判読"],
     ["2026-04/passes", "April 2026 · all passes", "2026年4月の全通過"],
+    ["2026-03/candidates", "March 2026 · readings", "2026年3月の判読"],
+    ["2026-03/passes", "March 2026 · all passes", "2026年3月の全通過"],
+    ["2026-02/candidates", "February 2026 · readings", "2026年2月の判読"],
+    ["2026-02/passes", "February 2026 · all passes", "2026年2月の全通過"],
+    ["2026-01/candidates", "January 2026 · readings", "2026年1月の判読"],
+    ["2026-01/passes", "January 2026 · all passes", "2026年1月の全通過"],
     ["2026-12/candidates", "December 2026 · readings and decisions", "2026年12月の判読と裁定"],
     ["2026-12/passes", "December 2026 · all passes", "2026年12月の全通過"],
   ];
@@ -243,7 +273,7 @@ const shallows = {
   },
   "ata-caldera":{december:["Observer decision · Coastal shallows, 1 and 21 December","観測者裁定 · 沿岸の浅瀬（12月1・21日）"]}
 };
-function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData, apr) {
+function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData, apr, mar, feb, jan) {
   const section = clear($("validation"));
   section.hidden = false;
   add(section, text("h2", title()));
@@ -256,7 +286,10 @@ function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, 
     [jul,july,"july",bi("July 2026","2026年7月")],
     [jun,june,"june",bi("June 2026","2026年6月")],
     [mayData,may,"may",bi("May 2026","2026年5月")],
-    [apr,april,"april",bi("April 2026","2026年4月")]
+    [apr,april,"april",bi("April 2026","2026年4月")],
+    [mar,march,"march",bi("March 2026","2026年3月")],
+    [feb,february,"february",bi("February 2026","2026年2月")],
+    [jan,january,"january",bi("January 2026","2026年1月")]
   ]) {
     if (!s) continue;
     const href = page+"?area="+encodeURIComponent(id)+"#records";
@@ -271,6 +304,7 @@ function area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, 
       Number(s.haze)>0 && text("p",bi("Observer decision · Sunlit haze, excluded","観測者裁定 · 光を受けたもや。変色水から除外"),"summary"),
       month==="september" && Number(s.floating)>0 && link(september+"#fid-676_20260906_L9_001",bi("6 September · likely Sargassum","9月6日 · 浮遊物候補（ホンダワラ類が有力）")),
       month==="august" && Number(s.floating)>0 && link(august+"#fid-676_20260805_L9_001",bi("5 August · likely Sargassum","8月5日 · 浮遊物候補（ホンダワラ類が有力）")),
+      month==="february" && Number(s.floating)>0 && text("p",bi("Green filaments · probably floating plankton or algae","緑の筋 · 浮遊するプランクトンか藻類とみられます"),"summary"),
       shallows[id]?.[month] && text("p",bi(...shallows[id][month]),"summary"),
       Number(s.runoff)>0 && text("p",bi("Observer decision · Turbid water from mainland river runoff","観測者裁定 · 本土からの河川流出に伴う濁り"),"summary"),
       (Number(s.water_unknown)>0 || (month==="december" && Number(s.observer)>0 && !shallows[id])) && text("p",bi("Observer decision · Discoloured water of uncertain origin","観測者裁定 · 変色水、火山性不明"),"summary"),
@@ -322,11 +356,11 @@ async function start() {
   } else {
     const id = new URLSearchParams(location.search).get("id");
     const rows = (await csv("observations")).filter((x) => x.area_id === id);
-    const [survey, nov, oct, sep, aug, jul, jun, mayData, apr] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08","2026-07","2026-06","2026-05","2026-04"].map(async month =>
+    const [survey, nov, oct, sep, aug, jul, jun, mayData, apr, mar, feb, jan] = await Promise.all(["2026-12","2026-11","2026-10","2026-09","2026-08","2026-07","2026-06","2026-05","2026-04","2026-03","2026-02","2026-01"].map(async month =>
       (await csv(month+"/areas").catch(() => [])).find(r => r.area_id === id)));
-    if (!survey && !nov && !oct && !sep && !aug && !jul && !jun && !mayData && !apr && !rows.length && !Object.hasOwn(four, id)) return;
+    if (!survey && !nov && !oct && !sep && !aug && !jul && !jun && !mayData && !apr && !mar && !feb && !jan && !rows.length && !Object.hasOwn(four, id)) return;
     const [readings, focus, meta] = rows.length ? await Promise.all([csv("readings"), csv("focused"), loadJSON(DB + "meta.json")]) : [];
-    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData, apr);
+    const draw = () => area(id, rows, readings, focus, meta, survey, nov, oct, sep, aug, jul, jun, mayData, apr, mar, feb, jan);
     draw();
     onLang(draw);
     if (location.hash === "#validation") {
