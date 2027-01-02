@@ -725,14 +725,19 @@ This supplement covers 1–31 May UTC. The survey and annotations were compiled 
   all 71. The 33 Landsat passes include 17 that were negative in view A. A/B/C record the
   successive readings of separate readers, whose cause fields are in Japanese. The review
   column is their result before the comparison across dates. The final code follows that
-  comparison: coast, shoal, negative, mats (possible floating material) or blocked (unreadable).
+  comparison: coast, shoal, negative or blocked (unreadable). `owner` marks the pass that the
+  observer decided.
   The toa_products column identifies the top-of-atmosphere inputs. pixel_m is the pixel size of the review images.
 - `images.csv` links 293 views to 290 JPEG and 3 PNG files with SHA-256 digests.
   Comparison figures include dates outside May, which do not enter the May pass counts.
-- The `mats` pass of fid-568 (25 May) shows a pale raft, 84 km west of the erupting Titan Ridge.
+- The pass of fid-568 on 25 May shows a pale raft, 84 km west of the erupting Titan Ridge.
   Its median top-of-atmosphere reflectance exceeds the surrounding sea by 0.07 to 0.09 from green
   to 865 nm, by 0.05 at 1.6 µm and by 0.02 at 2.2 µm. This is nearly flat where floating algae
   would rise, and fits pumice. Rafts cover 1.2 km² inside the area at 10 m and about 100 km² in
   the 130 by 90 km around it at 100 m, where 35% is cloud. The mask takes pixels with a red
   reflectance of 0.075 to 0.19 that is close to green, near infrared at 55 to 85% of red and
-  1.6 µm below 58% of red. `volcanic_origin` stays unknown until the observer decides.
+  1.6 µm below 58% of red. On 2 January 2027 (JST) the observer identified the rafts as pumice
+  from that eruption: `observer_decision=pumice`, `volcanic_origin=known_eruption`. `source_area`
+  and `eruption_group` are those of the June survey. `review` and both notes keep the
+  interpretation before the decision. `areas.csv` and `days.csv` count the pass under `observer`
+  and `pumice`.

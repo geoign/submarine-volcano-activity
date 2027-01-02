@@ -59,15 +59,16 @@ def test_review_scope():
     assert len(flagged) == len(candidates) == 71
     assert len({x["area_id"] for x in candidates}) == 53
     assert Counter(x["reason"] for x in candidates) == {"dw": 67, "fl": 4}
-    assert Counter(x["final"] for x in candidates) == dict(shoal=12, coast=20, negative=34, blocked=4, mats=1)
+    assert Counter(x["final"] for x in candidates) == dict(shoal=12, coast=20, negative=34, blocked=4, owner=1)
     for x in candidates:
         ref = flagged[x["pass_id"]]
         assert all(ref[k] == x[k] for k in ref.keys() & x.keys())
         assert x["note_en"] and x["note_ja"] and x["toa_products"]
         assert all(x[k + "_match"] in {"none", "possible", "strong", "unusable"} for k in "ABC")
         assert all((x[k + "_match"] == "unusable") == (x[k + "_visibility"] == "blocked") for k in "ABC")
-        assert not x["observer_jst"] and not x["observer_decision"]
-        assert x["volcanic_origin"] == ("unknown" if x["final"] in {"water", "mats"} else "")
+        for k in ("observer_jst", "observer_decision", "observer_note_en", "observer_note_ja",
+                  "volcanic_origin", "source_area", "eruption_group"):
+            assert bool(x[k]) == (x["pass_id"] == RAFT)
     landsat = [r for r in candidates if r["sat"].startswith("L")]
     negative = [r for r in landsat if r["A_match"] == "none"]
     assert len(landsat) == 33 and len(negative) == 17
@@ -75,12 +76,15 @@ def test_review_scope():
     assert Counter(r["final"] for r in negative) == dict(negative=16, blocked=1)
     assert Counter(r["pixel_m"] for r in candidates) == {"20.0": 31, "30.0": 33, "40.0": 7}
     changed = {r["pass_id"]: (r["review"], r["final"]) for r in candidates if r["review"] != r["final"]}
-    assert changed == {"new-hebrides-arc-17-16s_20260527_S2B_101": ("coast", "shoal"), "moutohora-island_20260524_S2C_129": ("water", "coast"), "north-kawio_20260512_S2B_17": ("shoal", "coast"), "north-kawio_20260507_S2C_17": ("shoal", "coast"), "north-kawio_20260502_S2B_17": ("shoal", "coast")}
+    assert changed == {RAFT: ("mats", "owner"), "new-hebrides-arc-17-16s_20260527_S2B_101": ("coast", "shoal"), "moutohora-island_20260524_S2C_129": ("water", "coast"), "north-kawio_20260512_S2B_17": ("shoal", "coast"), "north-kawio_20260507_S2C_17": ("shoal", "coast"), "north-kawio_20260502_S2B_17": ("shoal", "coast")}
 
 
-def test_rafts():
-    mats = {r["pass_id"]: r for r in rows("candidates") if r["final"] == "mats"}
-    assert set(mats) == {RAFT}
+def test_observer_decision():
+    raft, = [r for r in rows("candidates") if r["final"] == "owner"]
+    assert raft["pass_id"] == RAFT and raft["review"] == "mats"
+    assert raft["observer_jst"] == "2027-01-02" and raft["observer_decision"] == "pumice"
+    assert raft["volcanic_origin"] == "known_eruption" and raft["source_area"] == "titan-ridge"
+    assert raft["eruption_group"] == "titan-ridge-202605"
     figure = [r for r in rows("images") if r["view"] == "wide"]
     assert [r["pass_id"] for r in figure] == [RAFT]
     assert figure[0]["compare_ids"].split("|")[0] == RAFT
